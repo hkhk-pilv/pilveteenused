@@ -6,9 +6,9 @@ tags:
   - Systems Manager
 ---
 
-# Loeng: EC2, IAM-roll ja Session Manager
+# Loeng: EC2 lähemalt, IAM-roll ja Session Manager
 
-K1-s tegid veebiserveri konsoolis ja AWS CLI-ga. Masinasse sisse ei saanud, sest SSH-võtit ega avatud porti 22 ei olnud. Täna saad masinasse sisse ilma SSH-ta: masin saab IAM-rolli kaudu õiguse ühenduda AWS Systems Manageriga ja sina avad terminali brauserist või CloudShellist. Lõpuks kirjeldad sama masina OpenTofu koodina.
+Esimeses praktikumis tegid veebiserveri konsoolis ja AWS CLI-ga. Masinasse sisse ei saanud, sest SSH-võtit ega avatud porti 22 ei olnud. Täna saad masinasse sisse ilma SSH-ta: masin saab IAM-rolli kaudu õiguse ühenduda AWS Systems Manageriga ja sina avad terminali brauserist või CloudShellist.
 
 ??? abstract "Õpiväljundid"
     Pärast loengut ja praktikumi oskad:
@@ -17,7 +17,7 @@ K1-s tegid veebiserveri konsoolis ja AWS CLI-ga. Masinasse sisse ei saanud, sest
     - eristada IAM-kasutajat, IAM-rolli ja poliitikat;
     - selgitada, kuidas masin saab rolli kaudu õigused ilma võtmeteta;
     - võrrelda SSH-d ja Session Managerit turvalisuse ja halduse järgi;
-    - luua sama masina konsoolis, AWS CLI-ga ja OpenTofuga ning selgitada nende kolme viisi erinevust.
+    - selgitada, miks sama masina saab luua konsoolis, CLI-ga ja koodina ning millal mida kasutada.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 135" role="img" aria-label="Sama masin kolmel viisil: konsoolis, AWS CLI-ga ja OpenTofuga" xmlns="http://www.w3.org/2000/svg">
@@ -134,7 +134,7 @@ SSH-ga sisselogimiseks peab masinal olema avatud port 22 ja igal administraatori
     | Logi | masina enda logis | CloudTrailis ja soovi korral S3-s ([auditeerimine](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-auditing.html)) |
     | Masinal on vaja | SSH-serverit ja avalikku aadressi | SSM Agenti, IAM-rolli ja väljaminevat HTTPS-ühendust |
 
-Amazon Linux 2023 AMI-s on SSM Agent juba paigaldatud ([eelpaigaldatud agent](https://docs.aws.amazon.com/systems-manager/latest/userguide/ami-preinstalled-agent.html)). Masin vajab ainult rolli. Ilma avaliku aadressita masin saab Session Manageriga ühenduda VPC lõpp-punktide kaudu ([PrivateLink](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-privatelink.html)), seda vaatad K4-s.
+Amazon Linux 2023 AMI-s on SSM Agent juba paigaldatud ([eelpaigaldatud agent](https://docs.aws.amazon.com/systems-manager/latest/userguide/ami-preinstalled-agent.html)). Masin vajab ainult rolli. Ilma avaliku aadressita masin saab Session Manageriga ühenduda VPC lõpp-punktide kaudu ([PrivateLink](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-privatelink.html)), seda vaatad K3-s.
 
 ??? question "Olukord: töötaja lahkus"
     Ettevõttes on 30 serverit. Töötaja, kes lahkus, oli kõigisse SSH-võtmega sisse loginud. Mida tuleb teha SSH puhul ja mida Session Manageri puhul?
@@ -157,7 +157,7 @@ Konsoolis näed kõiki valikuid ja saad aru, millest masin koosneb. CLI käsud s
     | Gitis | ei | skript | kood ja muudatuste ajalugu |
     | Sobib | õppimiseks ja vaatamiseks | ühekordseteks ülesanneteks | püsiva taristu jaoks |
 
-AWS-i provider ja ressursi kirjeldused on [OpenTofu registris](https://search.opentofu.org/provider/hashicorp/aws/latest/docs/resources/instance).
+K5-s kirjeldad kogu taristu OpenTofu koodina. AWS-i provider ja ressursi kirjeldused on [OpenTofu registris](https://search.opentofu.org/provider/hashicorp/aws/latest/docs/resources/instance).
 
 ??? abstract "Kokkuvõte"
     | Mõiste | Lühidalt |

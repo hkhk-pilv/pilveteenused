@@ -2,92 +2,125 @@
 
 Kursus tutvustab kolme suurimat avaliku pilve pakkujat: Amazon Web Services (AWS), Microsoft Azure ja Google Cloud. Mõisted ja teenused õpid kõigi kolme kohta. Käega töötad AWS-is, sest seal saab uue konto ilma krediitkaardita.
 
-DevOps Lite kursusel automatiseerisid oma virtuaalmasinaid. Siin on fookus teenustel: millised pilveteenused on olemas, millal mida valida, kuidas neid turvaliselt kasutada ja kui palju need maksavad. Automatiseerimisoskus tuleb kasuks, aga see ei ole kursuse eesmärk.
+DevOps Lite kursusel automatiseerisid oma virtuaalmasinaid Ansible'i, konteinerite ja GitHub Actionsiga. Siin kasutad samu oskusi pilves. Fookus on teenustel ja nende haldamisel: mida valida, kuidas seadistada turvaliselt, kuidas jälgida, varundada ja kulu kontrolli all hoida. Need on asjad, mida süsteemiadministraator pilves igapäevaselt teeb.
 
 ??? abstract "Kursuse õpiväljundid"
     Kursuse lõpuks oskad:
 
     - selgitada pilvandmetöötluse mõisteid, teenusemudeleid (IaaS, PaaS, SaaS) ja jagatud vastutuse mudelit;
     - valida ülesande jaoks sobiva arvutus-, salvestus-, andmebaasi- ja võrguteenuse ning põhjendada valikut;
-    - luua ja hallata AWS-i ressursse konsoolis ja käsureal ning koristada need pärast tööd;
-    - seadistada ligipääsu ja turvalisuse põhiasjad: IAM-kasutajad ja rollid, MFA, võrgu reeglid, logid;
-    - hinnata teenuste kulu ja seadistada kuluhoiatuse;
-    - võrrelda AWS-i, Azure'i ja Google Cloudi vastavaid teenuseid ning põhjendada pakkuja valikut.
+    - luua ja hallata pilveressursse konsoolis, käsureal ja koodina ning koristada need pärast tööd;
+    - seadistada ligipääsu ja turvalisuse põhiasjad: IAM-rollid, vähim õigus, saladused, võrgu reeglid, logid;
+    - jälgida teenuseid, varundada andmeid ja plaanida taastet;
+    - hinnata kulu ja võrrelda AWS-i, Azure'i ja Google Cloudi teenuseid.
 
 ## Teemad kohtumiste kaupa
 
-Igas kohtumises on loeng, praktikum AWS-is ja kodutöö. Iga teema juures vaatad, kuidas sama asi on lahendatud Azure'is ja Google Cloudis ([Kolm pilve kõrvuti](kolm-pilve.md)).
+Igas kohtumises on 4 akadeemilist tundi: lühike loeng (45–60 min) ja praktikum AWS-is (umbes 2 tundi). Kohtumiste vahel on umbes 13 tundi iseseisvat tööd: praktikumi lõpetamine, kodutöö, pakkuja tasuta kursuse moodulid ja lõputöö osa. Iga teema juures vaatad, kuidas sama asi on lahendatud Azure'is ja Google Cloudis ([Kolm pilve kõrvuti](kolm-pilve.md)).
 
-### K1 · Mis on pilv
+### K1 · Pilv ja esimene server
 
-Pilve omadused, oma serveriruum ja pilv, IaaS, PaaS ja SaaS, kolm suurt pakkujat, regioonid ja käideldavustsoonid, andmekeskused (ka Eestis), kulumudelid, konto turvamine. Praktikumis teed veebiserveri EC2-s konsoolis ja CLI-ga ning kustutad selle.
+**Loeng.** Pilve omadused, oma serveriruum ja pilv, IaaS, PaaS ja SaaS, jagatud vastutus, kolm pakkujat, regioonid ja tsoonid, andmekeskused ja riigipilv Eestis, hinnamudelid. EC2 osad (tüüp, AMI, EBS), IAM-kasutaja, roll ja poliitika, Session Manager SSH asemel.
 
-??? abstract "Õpiväljundid"
-    - selgitad pilve viit omadust ja teenusemudelite erinevust;
-    - nimetad, mille eest vastutab pakkuja ja mille eest klient;
-    - valid regiooni ja selgitad, miks see on oluline;
-    - lood ja kustutad EC2 masina konsoolis ja CLI-ga.
+**Praktikum.** Veebiserver user data skriptiga konsoolis ja CLI-ga. Masin IAM-rolliga ilma SSH-võtme ja avatud pordita, käsud Session Manageriga, ketta snapshot, koristus.
 
-### K2 · Arvutusteenus ja ligipääs
-
-EC2 masina osad (tüüp, AMI, EBS), varundus snapshot'iga, Elastic IP, IAM-kasutaja, roll ja poliitika, Session Manager SSH asemel. Lisaks näed, kuidas sama masin kirjeldatakse koodina.
+**Iseseisev töö.** Konto turvamine (MFA, IAM-administraator, kuluhoiatus Budgetsis). Kodutöö: skript, mis loob ja kustutab masina valitud regioonis. AWS Cloud Practitioner Essentials moodulid 1–3. Lõputöö: vali rakendus, mille arhitektuuri kursuse jooksul kirjeldad.
 
 ??? abstract "Õpiväljundid"
-    - valid masina tüübi ja selgitad, mille eest maksad ka seisatud masina puhul;
-    - eristad IAM-kasutajat, rolli ja poliitikat ning annad masinale õigused rolliga;
-    - avad masinas terminali Session Manageriga ilma avatud pordita;
-    - teed kettast varukoopia ja selgitad, millal seda vaja on.
+    - selgitad pilve omadusi, teenusemudeleid ja jagatud vastutust;
+    - valid regiooni ja masina tüübi ning selgitad, mille eest maksad;
+    - annad masinale õigused IAM-rolliga ja avad terminali Session Manageriga;
+    - lood, varundad ja kustutad masina konsoolis ja CLI-ga.
 
-### K3 · Salvestus ja andmebaasid
+### K2 · Salvestus, andmebaasid ja saladused
 
-Objektisalvestus S3: ämber, objekt, versioonid, salvestusklassid ja elutsükli reeglid, staatiline veebileht. Ketas, failisüsteem ja objekt. Hallatud andmebaas RDS võrreldes ise paigaldatud andmebaasiga, automaatne varundus. Azure'i ja Google Cloudi vasted.
+**Loeng.** Ketas, failisüsteem ja objekt (EBS, EFS, S3). S3 ämber, objekt, versioonid, salvestusklassid, elutsükli reeglid, ämbri poliitika ja avaliku ligipääsu blokeering. Hallatud andmebaas (RDS) ja masinasse paigaldatud andmebaas: kes uuendab, kes varundab. Relatsiooniline ja NoSQL (DynamoDB). Saladused: Parameter Store, Secrets Manager, KMS.
 
-??? abstract "Õpiväljundid"
-    - valid andmete jaoks sobiva salvestusviisi (ketas, failisüsteem, objekt);
-    - lood S3 ämbri, seadistad versioonid ja elutsükli reegli;
-    - avaldad staatilise veebilehe ja piirad ligipääsu ämbrile;
-    - võrdled hallatud andmebaasi ja masinasse paigaldatud andmebaasi vastutuse ja kulu järgi.
+**Praktikum.** Staatiline veebileht S3-s, versioonid ja kustutatud faili taastamine, elutsükli reegel. RDS PostgreSQL privaatselt, EC2 rakendus ühendub sellega, parool Parameter Store'ist rolli kaudu. Automaatne varukoopia ja taastamine ajapunkti.
 
-### K4 · Võrk ja turvalisus
-
-VPC, avalik ja privaatne alamvõrk, marsruuditabel, internetivärav ja NAT, security group ja võrgu ACL. Vähima õiguse põhimõte, MFA, CloudTrail ja kes mida tegi. Jagatud vastutus praktikas.
+**Iseseisev töö.** Kodutöö: varundusskript, mis laadib logid S3-sse ja vanad failid liiguvad odavamasse klassi. Cloud Practitioner Essentials moodulid 4–5. Lõputöö: andmete osa, kus ja kuidas andmeid hoitakse ja varundatakse.
 
 ??? abstract "Õpiväljundid"
-    - joonistad ja selgitad kaheosalise võrgu (avalik ja privaatne alamvõrk);
-    - lood VPC, kus andmebaas ei ole internetist kättesaadav;
-    - koostad IAM-poliitika, mis lubab ainult vajalikku;
-    - leiad CloudTrailist, kes ja millal ressursi muutis.
+    - valid andmete jaoks sobiva salvestusviisi ja andmebaasi;
+    - seadistad S3 ämbri versioonid, elutsükli ja ligipääsu;
+    - lood hallatud andmebaasi ja ühendad rakenduse ilma parooli koodi panemata;
+    - taastad kustutatud faili ja andmebaasi varasemasse olekusse.
 
-### K5 · Rakendus pilves: PaaS ja serverita
+### K3 · Võrk ja kõrge käideldavus
 
-Kui palju tööd jääb sinu teha IaaS-i, PaaS-i ja serverita teenuse puhul. Lambda ja API Gateway, konteinerid hallatud teenuses, sündmused ja järjekorrad (SQS, SNS). Rakenduse paigaldus GitHub Actionsist AWS-i ilma püsiva võtmeta.
+**Loeng.** VPC, alamvõrgud kahes tsoonis, avalik ja privaatne alamvõrk, internetivärav, NAT ja VPC lõpp-punktid (ja nende kulu), security group ja võrgu ACL. Koormusjaotur, Auto Scaling, tervisekontroll. DNS (Route 53) ja CDN (CloudFront) tutvustus.
 
-??? abstract "Õpiväljundid"
-    - valid rakenduse jaoks IaaS-i, PaaS-i või serverita lahenduse ja põhjendad valikut;
-    - lood Lambda funktsiooni ja avaldad selle API kaudu;
-    - selgitad, milleks on sõnumijärjekord ja millal seda kasutada;
-    - paigaldad rakenduse GitHub Actionsist AWS-i ajutiste õigustega.
+**Praktikum.** Oma VPC kahe tsooniga, rakendusserverid privaatses alamvõrgus Session Manageriga, Application Load Balancer ja Auto Scaling group. Ühe masina või tsooni kadumise katse: leht töötab edasi.
 
-### K6 · Kulu, jälgimine ja pakkuja valik
-
-Hinnakalkulaator, Budgets ja Cost Explorer, sildid kulude jaotamiseks. CloudWatchi mõõdikud, logid ja alarm. Kõrge käideldavus ja taaste: mitu tsooni, varukoopia, RPO ja RTO. Kolme pakkuja võrdlus ja sertifikaadid. Lõputöö esitlus.
+**Iseseisev töö.** Kodutöö: võrgu joonis ja security group'ide tabel oma lõputöö rakendusele. Azure'i ja Google Cloudi võrgu vasted. Lõputöö: võrgu ja käideldavuse osa.
 
 ??? abstract "Õpiväljundid"
-    - arvutad rakenduse kuukulu kolmes pilves ja võrdled tulemusi;
-    - seadistad kuluhoiatuse ja CloudWatchi alarmi;
-    - selgitad, kuidas rakendus jääb tööle, kui üks tsoon ei tööta;
+    - joonistad ja selgitad kahe tsooniga võrgu avaliku ja privaatse osaga;
+    - lood VPC, kus rakendus ja andmebaas ei ole internetist kättesaadavad;
+    - seadistad koormusjaoturi ja automaatse skaleerimise;
+    - selgitad, kuidas rakendus jääb tööle, kui üks tsoon ei tööta.
+
+### K4 · Konteinerid ja serverita
+
+**Loeng.** Kui palju tööd jääb sinu teha IaaS-i, PaaS-i ja serverita teenuse puhul. Konteineriregister (ECR) ja hallatud konteinerid (ECS Fargate, EKS). Lambda, API Gateway, sündmused ja järjekorrad (SQS, SNS, EventBridge). Vasted Azure'is ja Google Cloudis (Container Apps, Cloud Run, Functions).
+
+**Praktikum.** DevOps Lite rakenduse image ECR-i ja ECS Fargate'i. Lambda funktsioon API kaudu, mis loeb S3-st. Ajastatud Lambda (EventBridge), mis peatab õhtul sildiga masinad.
+
+**Iseseisev töö.** Kodutöö: sama rakenduse kulu võrdlus EC2-l, Fargate'il ja Lambdal. Google Skillsi labor Cloud Runiga. Lõputöö: arvutusteenuse valik ja põhjendus.
+
+??? abstract "Õpiväljundid"
+    - valid rakenduse jaoks EC2, konteineri või serverita lahenduse ja põhjendad valikut;
+    - käivitad konteineri hallatud teenuses;
+    - lood Lambda funktsiooni, mille käivitab API või ajastus;
+    - selgitad, milleks on sõnumijärjekord.
+
+### K5 · Taristu koodina ja automaatne tarne
+
+**Loeng.** Taristu koodina pilves: OpenTofu ja Terraform, CloudFormation. Provider, ressurss, muutujad, väljundid, olek S3-s lukustusega, moodulid, triiv. Tarne GitHub Actionsist AWS-i ilma püsiva võtmeta (OIDC ja IAM-roll). Kontrollid enne tarnet: `tofu plan` pull requestis, Checkov ja Trivy.
+
+**Praktikum.** K3 võrk ja rakendus OpenTofu koodina, olek S3-s. GitHub Actions teeb pull requestis plaani ja `main` harus rakendab. Masinasse käsitsi tehtud muudatus ja triivi leidmine.
+
+**Iseseisev töö.** Kodutöö: moodul, mis loob ühe veebirakenduse keskkonna, ja sama moodul kahe keskkonnaga (test ja toodang). Lõputöö: taristu kood või selle olulisim osa.
+
+??? abstract "Õpiväljundid"
+    - kirjeldad pilve taristu koodina ja hoiad olekut turvaliselt;
+    - seadistad GitHub Actionsi tarne AWS-i ajutiste õigustega;
+    - leiad koodi ja tegeliku oleku erinevuse;
+    - selgitad, millal valida OpenTofu ja millal pakkuja oma tööriista.
+
+### K6 · Opereerimine, kulu ja pakkuja valik
+
+**Loeng.** CloudWatchi mõõdikud, logid ja alarmid, CloudTrail ja kes mida tegi. Intsidendi käsitlus. Varundus 3-2-1, AWS Backup, RPO ja RTO, taaste teise regiooni. Kulu: Budgets, Cost Explorer, sildid, õige suurus, hinnamudelid. Vastavus: GDPR, andmete asukoht. Kolme pakkuja võrdlus ja algtaseme sertifikaadid.
+
+**Praktikum.** Alarm CPU ja veebilehe kättesaadavuse kohta, teavitus e-postile SNS-iga. Logidest vea leidmine. Rikkeharjutus: andmebaas taastatakse varukoopiast ja mõõdetakse aeg. Lõputöö esitlus.
+
+**Iseseisev töö.** Lõputöö valmimine. Sertifikaadi proovieksam (Cloud Practitioner, AZ-900 või Cloud Digital Leader).
+
+??? abstract "Õpiväljundid"
+    - seadistad mõõdikud, logid ja alarmi ning leiad logidest vea põhjuse;
+    - koostad varundus- ja taasteplaani ning testid seda;
+    - arvutad rakenduse kuukulu kolmes pilves ja leiad kokkuhoiu võimalused;
     - põhjendad pakkuja valikut tehniliste ja mittetehniliste kriteeriumide järgi.
 
 ## Lõputöö
 
-Lõputöös kirjeldad ühe rakenduse arhitektuuri pilves: joonis, valitud teenused ja põhjendus, turvalisus, kuukulu AWS-is, Azure'is ja Google Cloudis ning pakkuja valik. Esitled tööd K6-s.
+Lõputöös kirjeldad ühe rakenduse arhitektuuri pilves. Iga kohtumise järel lisad ühe osa:
+
+1. rakendus ja nõuded (K1);
+2. andmed ja varundus (K2);
+3. võrk ja käideldavus (K3);
+4. arvutusteenuse valik (K4);
+5. taristu kood (K5);
+6. jälgimine, taasteplaan, kuukulu AWS-is, Azure'is ja Google Cloudis ning pakkuja valik (K6).
+
+Esitled tööd K6-s.
 
 ## Iseseisev töö
 
-Igale kohtumisele järgneb kodutöö ja pakkujate tasuta kursused: [AWS Skill Builder](https://skillbuilder.aws/), [Microsoft Learn](https://learn.microsoft.com/training/) ja [Google Skills](https://www.skills.google/). Need valmistavad ette ka algtaseme sertifikaatideks: AWS Certified Cloud Practitioner, Microsoft Azure Fundamentals (AZ-900) ja Google Cloud Digital Leader.
+Kursusel on 80 tundi iseseisvat tööd, umbes 13 tundi kohtumise kohta. Pakkujate tasuta kursused: [AWS Skill Builder](https://skillbuilder.aws/), [Microsoft Learn](https://learn.microsoft.com/training/) ja [Google Skills](https://www.skills.google/). Need valmistavad ette algtaseme sertifikaatideks: AWS Certified Cloud Practitioner, Microsoft Azure Fundamentals (AZ-900) ja Google Cloud Digital Leader.
 
 ## Keskkond
 
-Igal õppijal on oma AWS-i konto Free planiga. Tee konto enne esimest kohtumist [AWS-i konto juhendi](aws-konto.md) järgi, sest kinnitamine võib võtta tunde. Free planil kaardilt raha ei võeta ja kogu kursuse töö kulutab krediidist mõne dollari.
+Igal õppijal on oma AWS-i konto Free planiga. Tee konto enne esimest kohtumist [AWS-i konto juhendi](aws-konto.md) järgi, sest kinnitamine võib võtta tunde. Free planil kaardilt raha ei võeta. Koormusjaotur, NAT ja andmebaas kulutavad krediiti tunni kaupa, seepärast koristad iga praktikumi lõpus kõik ära.
 
 Azure'i ja Google Cloudi kontot ei pea tegema. Mõlemad küsivad registreerimisel krediitkaarti. Kui sul on konto olemas, võid praktikumi sammud teha ka seal.

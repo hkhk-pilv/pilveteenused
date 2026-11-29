@@ -73,13 +73,12 @@ nav:
   - AWS-i konto: aws-konto.md
   - Kolm pilve kõrvuti: kolm-pilve.md
 - Kohtumised:
-  - K1 · Mis on pilv:
-    - Loeng: k01/loeng.md
-    - Praktikum: k01/lab.md
+  - K1 · Pilv ja esimene server:
+    - Loeng 1 · Mis on pilv: k01/loeng.md
+    - Praktikum 1 · Veebiserver: k01/lab.md
+    - Loeng 2 · EC2 ja IAM: k01/loeng-ec2.md
+    - Praktikum 2 · Session Manager: k01/lab-ssm.md
     - Kodutöö: k01/kodutoo.md
-  - K2 · EC2, IAM ja Session Manager:
-    - Loeng: k02/loeng.md
-    - Praktikum: k02/lab.md
 
 extra_css:
 - stylesheets/extra.css
