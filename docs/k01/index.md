@@ -40,8 +40,8 @@ Tee selles järjekorras:
 
 | Töö | Tunde |
 |---|---|
-| Praktikum 2 lõpetamine: koormusjaotur, rikkekatse, snapshot, koristus | 3 |
+| Praktikum 2 lõpetamine: koormusjaotur, rikkekatse, snapshot, koristus | 2 |
 | Loengu 1 kodused osad 2, 4, 6, 7 ja 9–12 | 3 |
 | [AWS Cloud Practitioner Essentials](https://skillbuilder.aws/), moodulid 1–3 | 4 |
 | Google Skillsi labor Compute Engine'iga ja Microsoft Learni pilve põhimõistete moodul | 2 |
-| Kodutöö: konto ülevaatus (MFA, kuluhoiatus, kustutamata ressursid) | 1 |
+| [Kodutöö](kodutoo.md): projekt `status` siltidega ja konto ülevaatus | 2 |
