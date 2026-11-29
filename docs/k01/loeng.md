@@ -1214,7 +1214,7 @@ Litsentse saab sageli pilve kaasa võtta (**BYOL**, bring your own license): nä
 
 Kui pilves on isikuandmed, kehtib ELi isikuandmete kaitse üldmäärus **GDPR** ([GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)). Isikuandmeid võib hoida ainult nii kaua, kui eesmärgiks vaja, ja inimene võib nõuda oma andmete kustutamist ([GDPR artikkel 5](https://gdpr-info.eu/art-5-gdpr/)). Andmed võivad olla ELi regioonis, näiteks Stockholmis. EList välja viimiseks on vaja lisatagatisi. Eestis teeb järelevalvet [Andmekaitse Inspektsioon](https://www.aki.ee/).
 
-Pilvepakkuja on **volitatud töötleja**: ta hoiab andmeid kliendi nimel ja tema lepingu järgi. Vastutus selle eest, milliseid andmeid koguda, kui kaua hoida ja kes neid näeb, jääb kliendile ([AWS ja GDPR](https://aws.amazon.com/compliance/gdpr-center/), [Microsoft ja GDPR](https://learn.microsoft.com/compliance/regulatory/gdpr)). Raamatupidamise andmeid peab aga seaduse järgi hoidma seitse aastat, nii et mõnikord on säilitamise tähtaeg pikk ja mõnikord lühike.
+Pilvepakkuja on **volitatud töötleja**: ta hoiab andmeid kliendi nimel ja tema lepingu järgi. Vastutus selle eest, milliseid andmeid koguda, kui kaua hoida ja kes neid näeb, jääb kliendile ([AWS ja GDPR](https://aws.amazon.com/compliance/gdpr-center/), [Microsoft ja GDPR](https://learn.microsoft.com/compliance/regulatory/gdpr)).
 
 ??? question "Kontrolli ennast"
     Kooli õppeinfosüsteemi varukoopiad on S3-s. Lõpetanud õpilane nõuab oma andmete kustutamist. Mida tuleb lisaks põhiandmebaasile kontrollida?
