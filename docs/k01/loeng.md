@@ -19,12 +19,17 @@ Kooli või ettevõtte serveriruumis teeb virtuaalmasina tavaliselt administraato
     - valid rakendusele regiooni ja põhjendad, miks masinad jagatakse mitmesse tsooni;
     - arvutad, mis maksab sama masina puhul, kui see töötab, seisab või on kustutatud.
 
+!!! info "Selles loengus"
+    Viis pilve omadust, kolm teenusemudelit, viis pilve tüüpi, kolm pakkujat, regioonid ja tsoonid, mis maksab, veebirakenduse osad pilves ning kodus lugemiseks Well-Architected, kolimine pilve ja GDPR.
+
 !!! tip "Klassis ja kodus"
     Klassis räägime osad 1, 3, 5 ja 8. Osad 2, 4, 6, 7 ja 9–12 loe kodus enne järgmist kohtumist.
 
 ## 1. Mis on pilv ja mis ei ole
 
 *Klassis.*
+
+**Põhiidee.** Pilv on rendi peale antud andmekeskuse võimsus, mida võtad ise ja maksad kasutuse järgi.
 
 Sõna „pilv“ on suuresti turundus. Selle taga on **andmekeskused**: hooned, kus on tuhandeid serveririiuleid, igas riiulis kümneid servereid, ning oma vool, jahutus ja võrk. Server on tavaline arvuti, mis on tehtud lamedaks, et seda saaks riiulisse paigaldada. Seda hallatakse võrgu kaudu ilma ekraanita.
 
@@ -234,9 +239,13 @@ NIST kirjeldab ka, kes pilves osaleb. **Tarbija** kasutab teenust, **pakkuja** h
     ??? success "Vastus"
         Puuduvad iseteenindus ja kiire elastsus. Ressurssi ei saa ise juurde võtta ja muudatus võtab päevi.
 
+**Kokkuvõte.** Kui teenusel puudub üks viiest omadusest, ei ole see pilv, vaid tavaline serveri rent.
+
 ## 2. Oma serveriruum ja pilv
 
 *Kodus.*
+
+**Põhiidee.** Oma serveriruumis ostad võimsuse ette, pilves maksad selle eest, mida parasjagu kasutad.
 
 Oma serveriruumis ostab ettevõte serverid ette, tavaliselt viieks kuni seitsmeks aastaks. Raha kulub enne, kui teenus tööle läheb, ja serverid tuleb osta suurima koormuse jaoks. Pilves makstakse kasutuse eest ja võimsust saab juurde võtta siis, kui seda on vaja.
 
@@ -418,9 +427,13 @@ Pakkujate selgitused: [AWS: pilve tüübid](https://docs.aws.amazon.com/whitepap
 
         Sageli on vastus hübriid: mis kõigub või vajab kiirust, läheb pilve, mis on stabiilne ja tundlik, jääb esialgu oma serverisse.
 
+**Kokkuvõte.** Pilv ei ole alati odavam, aga see on paindlikum. Paljud ettevõtted kasutavad mõlemat korraga.
+
 ## 3. IaaS, PaaS ja SaaS
 
 *Klassis.*
+
+**Põhiidee.** Mida rohkem haldab pakkuja, seda vähem on sul tööd ja seda vähem saad ise valida.
 
 Pilveteenused jagatakse kolme mudelisse selle järgi, kui suure osa haldab pakkuja. Joonisel 3.1 on lisaks serverita mudel, mida selgitab alaosa [Serverita](#serverita). **IaaS** annab virtuaalmasina, võrgu ja ketta, operatsioonisüsteemi ja rakenduse haldad ise. **PaaS** haldab ka operatsioonisüsteemi ja käituskeskkonda, sina annad ainult rakenduse koodi. **SaaS** on valmis rakendus, mida kasutad brauseris.
 
@@ -710,9 +723,13 @@ Teine tüüpiline kasutus on töö, mis tuleb teha siis, kui midagi juhtub. Süs
         2. Sobib masin, sest tarkvara vajab kindlat operatsioonisüsteemi.
         3. Sobib funktsioon või konteiner. Kümme kuud aastas on koormus peaaegu null ja serverita lahendus ei maksa siis peaaegu midagi.
 
+**Kokkuvõte.** Mida saad ise juhtida, selle eest vastutad ise.
+
 ## 4. Kolm suurt pakkujat
 
 *Kodus.*
+
+**Põhiidee.** Kolmel suurel pakkujal on samad põhiteenused eri nimedega ja igaühel oma tugevus.
 
 Pakkujate ajalugu näitab joonis 1.3. **Amazon Web Services** alustas 2006. aastal salvestusteenusega S3 ja virtuaalmasinatega EC2 ning on kõige vanem ja suurim pakkuja. **Microsoft Azure** tuli turule 2010. aastal ja on tugev ettevõtetes, mis kasutavad juba Windowsi serverit, Active Directoryt ja Microsoft 365. **Google Cloud** alustas 2008. aastal rakenduste platvormiga App Engine ning on tuntud andmeanalüüsi, masinõppe ja Kubernetese poolest, sest Kubernetes sündis Google'is.
 
@@ -764,9 +781,13 @@ AWS-il on üle kahesaja teenuse ja kõiki ei tunne keegi. Alustamiseks piisab ne
 
 Selle kursuse praktikumid on AWS-is, sest seal saab uue konto ilma krediitkaardita. Azure'it vaatad lähemalt K4-s, Google Cloudi lehel [Kolm pilve kõrvuti](../kolm-pilve.md), ning nende teenustega kirjeldad sama arhitektuuri.
 
+**Kokkuvõte.** Pakkuja valik sõltub vähem tehnikast ja rohkem sellest, mis ettevõttes juba olemas on.
+
 ## 5. Regioon ja käideldavustsoon
 
 *Klassis.*
+
+**Põhiidee.** Regioon on linn või piirkond, käideldavustsoon on eraldi andmekeskus selle sees.
 
 Pilve taga on andmekeskused kindlates kohtades. **Regioon** on geograafiline piirkond, kus pakkujal on mitu andmekeskust, näiteks AWS-i `eu-north-1` Stockholmis. Iga regioon on eraldi: Stockholmis loodud masinat Frankfurdi regioonis ei näe. **Käideldavustsoon** (Availability Zone, AZ) on regiooni sees üks või mitu andmekeskust, millel on oma vool, jahutus ja võrk.
 
@@ -899,11 +920,15 @@ Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioon
     ??? success "Vastus"
         Riigi andmete puhul on tähtis, millise riigi seadused neile kehtivad ja kes pääseb neile ligi. Riigipilves on andmed Eestis ja riigi kontrolli all. Mitte kõik riigi teenused ei vaja seda: avalikke andmeid võib hoida ka avalikus pilves.
 
+**Kokkuvõte.** Kaks tsooni kaitsevad andmekeskuse rikke eest, kaks regiooni terve piirkonna rikke eest.
+
 ## 6. Mille eest pilves maksad
 
 *Kodus.*
 
-Pilves maksad kasutuse eest: masina tööaja, salvestatud andmete ja internetti saadetud andmete eest. Seisvas olekus masin ei maksa protsessori eest, aga ketas ja avalik IP-aadress maksavad edasi. Kustutatud masin ei maksa midagi. Seepärast on igas praktikumis viimane osa koristus.
+**Põhiidee.** Pilves maksad iga töötava ressursi eest, ka siis, kui seda keegi ei kasuta.
+
+Arvel on masina tööaeg, salvestatud andmete ja internetti saadetud andmete eest. Seisvas olekus masin ei maksa protsessori eest, aga ketas ja avalik IP-aadress maksavad edasi. Kustutatud masin ei maksa midagi. Seepärast on igas praktikumis viimane osa koristus.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 290" role="img" aria-label="Mis maksab töötava, seisatud ja kustutatud masina puhul: tööaeg, ketas, avalik IP, snapshot ja andmeliiklus" xmlns="http://www.w3.org/2000/svg">
@@ -988,9 +1013,13 @@ Sama masina eest saab maksta mitmel viisil. Praktikumis kasutad **on-demand** hi
 
 Uus AWS-i konto saab tasuta plaani **Free plan**: 100 dollarit krediiti, ülesandeid tehes veel kuni 100 dollarit, ja kuus kuud aega. Kui krediit või aeg saab otsa, suletakse konto ja arvet ei tule. Tasuta plaani tingimused on lehel [AWS Free Tier](https://aws.amazon.com/free/). Täpsed hinnad näed [AWS Pricing Calculatoris](https://calculator.aws/) ja kulu kontol lehel **Billing and Cost Management**.
 
+**Kokkuvõte.** Kustutatud ressurss ei maksa, seisatud masina ketas maksab edasi.
+
 ## 7. Konto ja õigused
 
 *Kodus.*
+
+**Põhiidee.** Root-kasutaja on konto omanik, igapäevaseks tööks tehakse eraldi kasutaja.
 
 Konto loomisel tekib **root-kasutaja**, kes saab kontoga teha kõike ja kelle õigusi ei saa piirata. Root'iga logid sisse ainult konto seadete ja arvete jaoks. Igapäevaseks tööks teed **IAM**-kasutaja, kelle õigusi saab muuta ja kelle saab vajaduse korral kustutada. Mõlemal on teine kinnitusviis (**MFA**): paroolile lisaks küsitakse koodi telefonist.
 
@@ -1014,9 +1043,13 @@ AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptora
 <figcaption>Joonis 7.1. Root, IAM-kasutaja ja roll (Talvik, 2026).</figcaption>
 </figure>
 
+**Kokkuvõte.** Esimene asi uuel kontol on MFA ja kuluhoiatus.
+
 ## 8. Veebirakendus pilves
 
 *Klassis.*
+
+**Põhiidee.** Pilves on veebirakendus mitu teenust, millest igaüks teeb ühte asja.
 
 Pilves ei ole veebirakendus üks server. Kasutaja päring läbib mitu teenust ja igaüks teeb oma tööd. Kõik need osad on olemas ka kooli serveriruumis, pilves on need teenused, mida saab mõne minutiga tellida.
 
@@ -1100,9 +1133,13 @@ Igas regioonis on konto loomisel olemas **vaikimisi VPC** (default VPC): igas ts
     ??? success "Vastus"
         Andmebaasi kasutab ainult veebiserver. Kui andmebaas on internetist kättesaamatu, ei saa keegi väljast selle parooli ära arvata ega viga ära kasutada. Turvagrupp lubab ühendused ainult veebiserveri turvagrupist.
 
+**Kokkuvõte.** Kaks serverit eri tsoonides koormusjaoturi taga ja privaatne andmebaas on tavaline algus.
+
 ## 9. Hästi ehitatud pilv
 
 *Kodus.*
+
+**Põhiidee.** Well-Architected on kontrollnimekiri, mille järgi hinnatakse pilvesüsteemi.
 
 AWS-i **Well-Architected Framework** on kontrollnimekiri, mille järgi hinnatakse, kas pilvesüsteem on hästi ehitatud. Sellel on kuus sammast ja kursuse praktikumid katavad neid järjest ([Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)). Azure'il ja Google Cloudil on samasugused raamistikud.
 
@@ -1116,9 +1153,13 @@ AWS-i **Well-Architected Framework** on kontrollnimekiri, mille järgi hinnataks
     | Kulu (cost optimization) | kas maksad ainult vajaliku eest? | K1 kulu, K6 õige suurus |
     | Jätkusuutlikkus (sustainability) | kas kasutad energiat ja riistvara säästlikult? | K1 andmekeskused |
 
+**Kokkuvõte.** Kuus sammast on hea küsimuste loetelu iga uue süsteemi jaoks.
+
 ## 10. Kolimine pilve
 
 *Kodus.*
+
+**Põhiidee.** Olemasolevat süsteemi saab pilve kolida seitsmel viisil, kõige lihtsam on kolida see samal kujul.
 
 Olemasoleva süsteemi kolimiseks on seitse strateegiat, lühidalt **7 R** ([kolimise strateegiad](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)). Kolm levinumat: **rehost** (masin kolib pilve samal kujul, näiteks Application Migration Service'iga), **replatform** (väike muudatus, näiteks andmebaas läheb RDS-i) ja **refactor** (rakendus kirjutatakse ümber pilveteenuste jaoks). Lisaks saab rakenduse asendada SaaS-iga (repurchase), alles jätta (retain) või ära kaotada (retire). Kolimise plaanimiseks on AWS-il raamistik **Cloud Adoption Framework** ([CAF](https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html)).
 
@@ -1130,9 +1171,13 @@ Litsentse saab sageli pilve kaasa võtta (**BYOL**, bring your own license): nä
     ??? success "Vastus"
         Rehost: masinad kolitakse samal kujul. Hiljem, kui kõik töötab, saab neid järk-järgult muuta, näiteks andmebaasi RDS-i viia (replatform).
 
+**Kokkuvõte.** Kolimine algab tavaliselt samal kujul ja süsteemi muudetakse hiljem järk-järgult.
+
 ## 11. Andmed, seadused ja rollid
 
 *Kodus.*
+
+**Põhiidee.** Pilves olevad isikuandmed on sinu vastutus, mitte pakkuja oma.
 
 ### Isikuandmed ja seadused
 
@@ -1176,9 +1221,13 @@ Pakkujad kirjeldavad oma klientide lugusid. Kolm näidet:
 
 Lugusid lugedes pane tähele, miks valiti just see pakkuja: hind, olemasolevad oskused, teenused või kiirus.
 
+**Kokkuvõte.** Pakkuja hoiab andmeid, aga seda, mida ja kui kaua hoitakse, otsustab klient.
+
 ## 12. Pilv ühel pildil
 
 *Kodus.*
+
+**Põhiidee.** Pilve valik käib neljas kihis: nõuded, pilve tüüp, teenusemudel ja pakkuja.
 
 Pilve valikul on neli kihti. Kõigepealt nõuded: mida rakendus vajab, kui palju see tohib maksta ja kus andmed peavad asuma. Siis pilve tüüp, teenusemudel ja lõpuks pakkuja. Kolme suure kõrval on Euroopas ka väiksemaid pakkujaid, näiteks Hetzner ja OVHcloud, ning Eestis Telia ja teised andmekeskused.
 
