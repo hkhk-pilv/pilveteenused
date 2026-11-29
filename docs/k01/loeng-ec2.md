@@ -11,13 +11,13 @@ tags:
 Esimeses praktikumis tegid konsoolis masina. Masinasse sisse ei saanud, sest SSH-võtit ega avatud porti 22 ei olnud. Täna saad masinasse sisse ilma SSH-ta: masin saab IAM-rolli kaudu õiguse ühenduda AWS Systems Manageriga ja sina avad terminali brauserist või CloudShellist.
 
 ??? abstract "Õpiväljundid"
-    Pärast loengut ja praktikumi oskad:
+    Pärast loengut ja praktikumi:
 
-    - valida EC2 masina tüübi, AMI ja ketta ning selgitada, mis neist maksab;
-    - eristada IAM-kasutajat, IAM-rolli ja poliitikat;
-    - selgitada, kuidas masin saab rolli kaudu õigused ilma võtmeteta;
-    - võrrelda SSH-d ja Session Managerit turvalisuse ja halduse järgi;
-    - selgitada, miks sama masina saab luua konsoolis, CLI-ga ja koodina ning millal mida kasutada.
+    - valid masina tüübi ja arvutad, mis selle masina juures maksab;
+    - eristad tabelis IAM-kasutajat, IAM-rolli ja poliitikat;
+    - annad masinale õigused rolliga, ilma pääsuvõtmeta;
+    - põhjendad, miks Session Manager on turvalisem kui SSH;
+    - põhjendad, millal luua masin konsoolis, CLI-ga või koodina.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 135" role="img" aria-label="Sama masin kolmel viisil: konsoolis, AWS CLI-ga ja OpenTofuga" xmlns="http://www.w3.org/2000/svg">

@@ -11,16 +11,20 @@ Töökohas küsitakse süsteemiadministraatorilt sageli: kas kolime oma serverid
 Kooli või ettevõtte serveriruumis teeb virtuaalmasina tavaliselt administraator ja sina saad selle valmis kujul. Pilves teed masina ise mõne minutiga, maksad ainult töötatud aja eest ja kustutad selle, kui seda enam vaja ei ole. Täna vaatad, mis teeb teenusest pilve, mille poolest pilv erineb oma serveriruumist ja kes on kolm suurt pakkujat.
 
 ??? abstract "Õpiväljundid"
-    Pärast loengut ja praktikumi oskad:
+    Pärast loengut ja praktikumi:
 
-    - selgitada pilve viie omaduse abil, mis on pilv ja mis ei ole;
-    - võrrelda oma serveriruumi ja pilve kulu, vastutuse ja kontrolli järgi;
-    - eristada IaaS-i, PaaS-i ja SaaS-i ning öelda, mida igaühe puhul ise haldad;
-    - nimetada kolm suurt pakkujat ja nende teenuste vasteid;
-    - valida regiooni ja selgitada, miks masinad jaotatakse käideldavustsoonidesse;
-    - öelda, mille eest pilves maksad ja kuidas Free plan kulu piirab.
+    - selgitad pilve viie omaduse abil, miks etteantud teenus on või ei ole pilv;
+    - võrdled oma serveriruumi ja pilve kulu, vastutuse ja kontrolli järgi;
+    - selgitad näite varal, mille eest vastutab klient IaaS-, PaaS- ja SaaS-teenuse puhul;
+    - valid rakendusele regiooni ja põhjendad, miks masinad jagatakse mitmesse tsooni;
+    - arvutad, mis maksab sama masina puhul, kui see töötab, seisab või on kustutatud.
+
+!!! tip "Klassis ja kodus"
+    Klassis räägime osad 1, 3, 5 ja 8. Osad 2, 4, 6, 7 ja 9 loe kodus enne järgmist kohtumist.
 
 ## 1. Mis on pilv ja mis ei ole
+
+*Klassis.*
 
 Sõna „pilv“ on suuresti turundus. Selle taga on **andmekeskused**: hooned, kus on tuhandeid serveririiuleid, igas riiulis kümneid servereid, ning oma vool, jahutus ja võrk. Server on tavaline arvuti, mis on tehtud lamedaks, et seda saaks riiulisse paigaldada. Seda hallatakse võrgu kaudu ilma ekraanita.
 
@@ -232,6 +236,8 @@ NIST kirjeldab ka, kes pilves osaleb. **Tarbija** kasutab teenust, **pakkuja** h
 
 ## 2. Oma serveriruum ja pilv
 
+*Kodus.*
+
 Oma serveriruumis ostab ettevõte serverid ette, tavaliselt viieks kuni seitsmeks aastaks. Raha kulub enne, kui teenus tööle läheb, ja serverid tuleb osta suurima koormuse jaoks. Pilves makstakse kasutuse eest ja võimsust saab juurde võtta siis, kui seda on vaja.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
@@ -414,6 +420,8 @@ Pakkujate selgitused: [AWS: pilve tüübid](https://docs.aws.amazon.com/whitepap
 
 ## 3. IaaS, PaaS ja SaaS
 
+*Klassis.*
+
 Pilveteenused jagatakse kolme mudelisse selle järgi, kui suure osa haldab pakkuja. Joonisel 3.1 on lisaks serverita mudel, mida selgitab alaosa [Serverita](#serverita). **IaaS** annab virtuaalmasina, võrgu ja ketta, operatsioonisüsteemi ja rakenduse haldad ise. **PaaS** haldab ka operatsioonisüsteemi ja käituskeskkonda, sina annad ainult rakenduse koodi. **SaaS** on valmis rakendus, mida kasutad brauseris.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
@@ -521,7 +529,7 @@ Sama asja saab vaadata ka teistpidi: kes teenust kasutab. Püramiidi tipus on va
     | Oma veebirakendus ilma serverita | PaaS | Azure App Service, Heroku, Google App Engine | operatsioonisüsteemi paikama |
     | Oma server pilves | IaaS | AWS EC2, Azure VM, Google Compute Engine | riistvara ostma ja vahetama |
 
-Mida rohkem haldab pakkuja, seda vähem on sul tööd ja seda vähem saad ise valida. IaaS-masinasse paigaldad ise uuendused ja tulemüüri, PaaS-is seda teha ei saa ega pea. Rusikareegel on lihtne: mida saad ise juhtida, selle eest vastutad ise. Turvavigade eest vastutavad pakkuja ja klient koos: AWS kaitseb andmekeskust ja riistvara, klient oma andmeid, õigusi ja masinate seadistust ([jagatud vastutuse mudel](https://aws.amazon.com/compliance/shared-responsibility-model/)).
+Mida rohkem haldab pakkuja, seda vähem on sul tööd ja seda vähem saad ise valida. IaaS-masinasse paigaldad ise uuendused ja tulemüüri, PaaS-is seda teha ei saa ega pea. Rusikareegel on lihtne: mida saad ise juhtida, selle eest vastutad ise. Turvavigade eest vastutavad pakkuja ja klient koos: AWS kaitseb andmekeskust ja riistvara, klient oma andmeid, õigusi ja masinate seadistust ([jagatud vastutuse mudel](https://aws.amazon.com/compliance/shared-responsibility-model/)). Joonisel 3.6 on see jaotus lahti kirjutatud.
 
 Enamik ettevõtteid kasutab kõiki kolme korraga: e-post ja dokumendid on SaaS-is, oma rakendus PaaS-is ja erinõuetega süsteemid virtuaalmasinates. Mida rohkem mudel peidab, seda kiiremini saab alustada ja seda vähem saab ise muuta. Selgitus koos joonisega: [Microsoft: IaaS, PaaS ja SaaS](https://azure.microsoft.com/resources/cloud-computing-dictionary/types-of-cloud-computing), [Google Cloud: PaaS, IaaS ja SaaS](https://cloud.google.com/learn/paas-vs-iaas-vs-saas).
 
@@ -550,12 +558,24 @@ Enamik ettevõtteid kasutab kõiki kolme korraga: e-post ja dokumendid on SaaS-i
 <figcaption>Joonis 3.3. Jagatud vastutus (Talvik, 2026).</figcaption>
 </figure>
 
+??? question "Kontrolli ennast: kes vastutab?"
+    1. Ettevõtte S3 ämber oli kogemata avalik ja kliendiandmed lekkisid.
+    2. Stockholmi andmekeskuses põles toiteplokk ja masin taaskäivitus teises serveris.
+    3. EC2 masinas oli kaks aastat paikamata operatsioonisüsteem ja see murti sisse.
+    4. Microsoft 365 postkastid ei töötanud kolm tundi.
+
+    ??? success "Vastus"
+        1. Klient: ämbri ligipääsu seadistab klient.
+        2. Pakkuja: riistvara ja andmekeskus on pakkuja vastutus.
+        3. Klient: IaaS-is paikab operatsioonisüsteemi klient.
+        4. Pakkuja: SaaS-teenuse töö on pakkuja vastutus, klient saab SLA järgi hüvitist.
+
 ??? note "Tabel 3.2. Sama mudel kolme pakkuja juures"
     | Mudel | AWS | Azure | Google Cloud |
     |---|---|---|---|
     | IaaS: virtuaalmasin | EC2 | Virtual Machines | Compute Engine |
     | PaaS: rakendus ilma serverita | Elastic Beanstalk, Lambda | App Service, Functions | App Engine, Cloud Run |
-    | SaaS | Amazon WorkMail | Microsoft 365 | Google Workspace |
+    | SaaS | Amazon WorkMail, vähe teenuseid | Microsoft 365 | Google Workspace |
 
 PaaS teeb rohkem kui annab masina. Kui külastajaid tuleb juurde, lisab platvorm ise masinaid ja võtab need hiljem ära. Andmebaasi, vahemälu või e-posti saad teenusena, mida ei pea ise paigaldama ega uuendama. Selle eest pead rakenduse platvormi reeglitega sobitama: näiteks üleslaaditud faile ei hoita veebiserveri kettal, vaid eraldi salvestusteenuses, sest masin võib iga hetk kaduda.
 
@@ -692,6 +712,8 @@ Teine tüüpiline kasutus on töö, mis tuleb teha siis, kui midagi juhtub. Süs
 
 ## 4. Kolm suurt pakkujat
 
+*Kodus.*
+
 Pakkujate ajalugu näitab joonis 1.3. **Amazon Web Services** alustas 2006. aastal salvestusteenusega S3 ja virtuaalmasinatega EC2 ning on kõige vanem ja suurim pakkuja. **Microsoft Azure** tuli turule 2010. aastal ja on tugev ettevõtetes, mis kasutavad juba Windowsi serverit, Active Directoryt ja Microsoft 365. **Google Cloud** alustas 2008. aastal rakenduste platvormiga App Engine ning on tuntud andmeanalüüsi, masinõppe ja Kubernetese poolest, sest Kubernetes sündis Google'is.
 
 Amazon kasvas raamatupoest kõike müüvaks e-poeks ja ehitas selleks kümnetest tuhandetest serveritest koosneva taristu. Selle haldamiseks tuli serverite loomine ja hooldus standardiseerida ning automatiseerida. Sama süsteemi hakkas Amazon müüma ka teistele: arendaja ei pea enam ostma servereid suurima koormuse jaoks, vaid võtab neid juurde siis, kui külastajaid on palju.
@@ -743,6 +765,8 @@ AWS-il on üle kahesaja teenuse ja kõiki ei tunne keegi. Alustamiseks piisab ne
 Selle kursuse praktikumid on AWS-is, sest seal saab uue konto ilma krediitkaardita. Azure'it vaatad lähemalt K4-s, Google Cloudi lehel [Kolm pilve kõrvuti](../kolm-pilve.md), ning nende teenustega kirjeldad sama arhitektuuri.
 
 ## 5. Regioon ja käideldavustsoon
+
+*Klassis.*
 
 Pilve taga on andmekeskused kindlates kohtades. **Regioon** on geograafiline piirkond, kus pakkujal on mitu andmekeskust, näiteks AWS-i `eu-north-1` Stockholmis. Iga regioon on eraldi: Stockholmis loodud masinat Frankfurdi regioonis ei näe. **Käideldavustsoon** (Availability Zone, AZ) on regiooni sees üks või mitu andmekeskust, millel on oma vool, jahutus ja võrk.
 
@@ -877,6 +901,8 @@ Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioon
 
 ## 6. Mille eest pilves maksad
 
+*Kodus.*
+
 Pilves maksad kasutuse eest: masina tööaja, salvestatud andmete ja internetti saadetud andmete eest. Seisvas olekus masin ei maksa protsessori eest, aga ketas ja avalik IP-aadress maksavad edasi. Kustutatud masin ei maksa midagi. Seepärast on igas praktikumis viimane osa koristus.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
@@ -915,13 +941,15 @@ Pilves maksad kasutuse eest: masina tööaja, salvestatud andmete ja internetti 
 <figcaption>Joonis 6.1. Mis maksab masina eri olekutes (Talvik, 2026).</figcaption>
 </figure>
 
-??? note "Tabel 6.1. Mis maksab AWS-is"
+??? note "Tabel 6.1. Mis maksab AWS-is (hinnad eu-north-1, november 2026)"
     | Ressurss | Millal maksab | Näide |
     |---|---|---|
     | EC2 masin | Iga sekund, kui masin töötab | `t3.micro` umbes 1 sent tunnis |
     | Avalik IPv4-aadress | Iga tund, kui aadress on masinal või reserveeritud | 0,5 senti tunnis |
     | Ketas (EBS) | Iga kuu gigabaidi kohta, ka siis, kui masin seisab | 8 GB umbes 70 senti kuus |
     | Andmeliiklus internetti | Iga gigabaidi kohta pärast tasuta piiri | Praktikumis peaaegu null |
+
+    Hinnad muutuvad. Kehtivad hinnad on [EC2 hinnalehel](https://aws.amazon.com/ec2/pricing/on-demand/).
 
 Sama masina eest saab maksta mitmel viisil. Praktikumis kasutad **on-demand** hinda: masin töötab nii kaua, kui vaja, ja tasu arvestatakse sekundi kaupa. Kui ettevõte teab, et vajab serverit terve aasta, saab ta pikema lubaduse eest soodsama hinna.
 
@@ -948,19 +976,21 @@ Sama masina eest saab maksta mitmel viisil. Praktikumis kasutad **on-demand** hi
 </figure>
 
 ??? note "Tabel 6.2. EC2 hinnamudelid"
-    | Mudel | Mida lubad | Soodustus on-demand hinnast | Sobib |
+    | Mudel | Mida lubad | Maksad on-demand hinnast | Sobib |
     |---|---|---|---|
-    | On-demand | mitte midagi, maksad kasutuse eest | 0 | katsetamine, kõikuv koormus |
-    | Savings Plans | kindel kulu tunnis 1 või 3 aastat | kuni ~70% | pidev koormus, masina tüüp võib muutuda |
-    | Reserved Instances | kindel masina tüüp 1 või 3 aastat | kuni ~70% | pidevalt töötav server |
-    | Spot | mitte midagi, AWS võib masina 2 minuti hoiatusega ära võtta | kuni 90% | katkestatavad arvutused |
-    | Dedicated Host | terve füüsiline server ainult sulle | ei ole | litsentsid, mis on seotud füüsilise serveriga |
+    | On-demand | mitte midagi, maksad kasutuse eest | 100% | katsetamine, kõikuv koormus |
+    | Savings Plans | kindel kulu tunnis 1 või 3 aastat | alates ~30% | pidev koormus, masina tüüp võib muutuda |
+    | Reserved Instances | kindel masina tüüp 1 või 3 aastat | alates ~30% | pidevalt töötav server |
+    | Spot | mitte midagi, AWS võib masina 2 minuti hoiatusega ära võtta | alates ~10% | katkestatavad arvutused |
+    | Dedicated Host | terve füüsiline server ainult sulle | üle 100% | litsentsid, mis on seotud füüsilise serveriga |
 
     Allikas: [EC2 hinnad](https://aws.amazon.com/ec2/pricing/).
 
 Uus AWS-i konto saab tasuta plaani **Free plan**: 100 dollarit krediiti, ülesandeid tehes veel kuni 100 dollarit, ja kuus kuud aega. Kui krediit või aeg saab otsa, suletakse konto ja arvet ei tule. Tasuta plaani tingimused on lehel [AWS Free Tier](https://aws.amazon.com/free/). Täpsed hinnad näed [AWS Pricing Calculatoris](https://calculator.aws/) ja kulu kontol lehel **Billing and Cost Management**.
 
 ## 7. Konto ja õigused
+
+*Kodus.*
 
 Konto loomisel tekib **root-kasutaja**, kes saab kontoga teha kõike ja kelle õigusi ei saa piirata. Root'iga logid sisse ainult konto seadete ja arvete jaoks. Igapäevaseks tööks teed **IAM**-kasutaja, kelle õigusi saab muuta ja kelle saab vajaduse korral kustutada. Mõlemal on teine kinnitusviis (**MFA**): paroolile lisaks küsitakse koodi telefonist.
 
@@ -985,6 +1015,8 @@ AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptora
 </figure>
 
 ## 8. Veebirakendus pilves
+
+*Klassis.*
 
 Pilves ei ole veebirakendus üks server. Kasutaja päring läbib mitu teenust ja igaüks teeb oma tööd. Kõik need osad on olemas ka kooli serveriruumis, pilves on need teenused, mida saab mõne minutiga tellida.
 
@@ -1025,7 +1057,7 @@ Pilves ei ole veebirakendus üks server. Kasutaja päring läbib mitu teenust ja
     | Failid | S3 | hoiab pilte ja varukoopiaid | failiserver | K2 |
     | Jälgimine | CloudWatch | mõõdikud, logid, alarmid | Prometheus, Zabbix | K6 |
 
-Kaks veebiserverit eri tsoonides tähendab, et ühe andmekeskuse rike ei peata rakendust. Koormusjaotur kontrollib serverite tervist ja saadab päringud ainult töötavatele. Turvagrupp on iga ressursi ümber: koormusjaotur võtab vastu porti 443 internetist, veebiserver ainult koormusjaoturilt ja andmebaas ainult veebiserverilt. Juhend: [AWS: veebirakenduse majutus pilves](https://docs.aws.amazon.com/whitepapers/latest/web-application-hosting-best-practices/an-aws-cloud-architecture-for-web-hosting.html).
+Kaks veebiserverit eri tsoonides tähendab, et ühe andmekeskuse rike ei peata rakendust. Koormusjaotur kontrollib serverite tervist ja saadab päringud ainult töötavatele. Turvagrupp on iga ressursi ümber: koormusjaotur võtab vastu porti 443 (HTTPS) internetist, veebiserver ainult koormusjaoturilt ja andmebaas ainult veebiserverilt. Praktikumis kasutame lihtsuse mõttes porti 80 ilma HTTPS-ita, töökohas kasutatakse alati 443. Juhend: [AWS: veebirakenduse majutus pilves](https://docs.aws.amazon.com/whitepapers/latest/web-application-hosting-best-practices/an-aws-cloud-architecture-for-web-hosting.html).
 
 ### Oma võrk pilves: VPC
 
@@ -1069,6 +1101,8 @@ Igas regioonis on konto loomisel olemas **vaikimisi VPC** (default VPC): igas ts
         Andmebaasi kasutab ainult veebiserver. Kui andmebaas on internetist kättesaamatu, ei saa keegi väljast selle parooli ära arvata ega viga ära kasutada. Turvagrupp lubab ühendused ainult veebiserveri turvagrupist.
 
 ## 9. Pilv ühel pildil
+
+*Kodus.*
 
 Pilve valikul on neli kihti. Kõigepealt nõuded: mida rakendus vajab, kui palju see tohib maksta ja kus andmed peavad asuma. Siis pilve tüüp, teenusemudel ja lõpuks pakkuja. Kolme suure kõrval on Euroopas ka väiksemaid pakkujaid, näiteks Hetzner ja OVHcloud, ning Eestis Telia ja teised andmekeskused.
 
