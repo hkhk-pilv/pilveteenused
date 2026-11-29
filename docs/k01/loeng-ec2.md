@@ -306,8 +306,12 @@ K5-s kirjeldad kogu taristu OpenTofu koodina. AWS-i provider ja ressursi kirjeld
 ??? abstract "Kokkuvõte"
     | Mõiste | Lühidalt |
     |---|---|
-    | Masina tüüp, AMI, EBS | protsessor ja mälu, mall, ketas, mis jääb seiskamisel alles |
-    | Snapshot ja Elastic IP | ketta varukoopia, püsiv avalik aadress |
-    | IAM-roll | õigused ilma püsiva võtmeta, masin saab need instance profile kaudu |
-    | Session Manager | terminal ilma SSH-võtme ja avatud pordita, logitakse CloudTrailis |
-    | Konsool, CLI, OpenTofu | vaatamiseks, ühekordseks tööks, püsivaks ja korratavaks taristuks |
+    | Masina tüüp, AMI, EBS | protsessor ja mälu, mall, ketas, mis jääb seisatud masina juures alles |
+    | Tüübi nimi | `t4g.small`: perekond, põlvkond, `g` tähendab ARM-i, suurus |
+    | Avalik IP | muutub igal käivitusel, kasutajale antakse nimi või koormusjaoturi aadress |
+    | Snapshot | esimene on terve ketas, järgmised ainult muudetud plokid |
+    | IAM-kasutaja, roll, poliitika | püsiv parool, ajutised õigused ilma võtmeta, JSON-dokument õigustega |
+    | Rolli kaks poolt | usalduspoliitika ütleb, kes tohib rolli võtta, õiguste poliitika ütleb, mida tohib teha |
+    | Session Manager | terminal ilma SSH-võtme ja avatud pordita, õigused IAM-ist, seansid CloudTrailis |
+    | Session Manageri eeldused | SSM Agent, roll poliitikaga `AmazonSSMManagedInstanceCore`, väljuv HTTPS |
+    | Konsool, CLI, OpenTofu | õppimiseks, ühekordseks tööks, püsivaks ja korratavaks taristuks |
