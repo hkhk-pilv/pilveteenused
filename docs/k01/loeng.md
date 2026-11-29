@@ -435,6 +435,23 @@ Pakkujate selgitused: [AWS: pilve tüübid](https://docs.aws.amazon.com/whitepap
 
         Sageli on vastus hübriid: mis kõigub või vajab kiirust, läheb pilve, mis on stabiilne ja tundlik, jääb esialgu oma serverisse.
 
+### Kogukulu
+
+Pilve hinda võrreldakse sageli ainult serveri hinnaga, aga see on vaid osa kulust. **Kogukulu** (TCO, total cost of ownership) arvestab kõike, mis teenuse pidamiseks vaja: riistvara, elekter ja jahutus, litsentsid, hooldus, varundus, riistvara vahetus ja inimesed, kes seda haldavad. Pilves kaob suur osa riistvara kuludest, aga inimesi on endiselt vaja, sest pilve tuleb seadistada, jälgida ja kulu kontrollida.
+
+Pilve kasutamisel tekib ka uusi probleeme. Iseteenindus tähendab, et töötajad saavad ise masinaid luua, ja kui keegi neid ei jälgi, tekivad unustatud ressursid ja ootamatud arved. Mida rohkem teenuseid, seda raskem on ülevaadet hoida ja seda suurem on rünnatav pind. Sellepärast on sildid, kuluhoiatused ja koristus kursusel igas praktikumis.
+
+??? note "Tabel 2.3. Avalik pilv, oma privaatpilv ja hallatud privaatpilv"
+    | | Avalik pilv | Oma privaatpilv | Hallatud privaatpilv |
+    |---|---|---|---|
+    | Kes omab riistvara | pakkuja, jagatud | sina | pakkuja, ainult sinule |
+    | Alguskulu | puudub | suur: serverid, ruum, võrk | väike |
+    | Igakuine kulu | kasutuse järgi, võib kõikuda | elekter, hooldus, inimesed | kindel kuutasu |
+    | Skaleerimine | minutitega | aeglane ja kallis | pakkuja kaudu, päevadega |
+    | Kontroll | väiksem | täielik | keskmine |
+    | Sobib | kõikuv koormus, kiire algus | ranged nõuded, suur pidev koormus | tundlikud andmed ilma oma meeskonnata |
+    | Näide | AWS, Azure, Google Cloud | OpenStack, Proxmox oma serveriruumis | riigipilv, Telia hallatud privaatpilv |
+
 **Kokkuvõte.** Pilv ei ole alati odavam, aga see on paindlikum. Paljud ettevõtted kasutavad mõlemat korraga.
 
 ## 3. IaaS, PaaS ja SaaS
