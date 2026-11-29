@@ -1,6 +1,6 @@
 # Pilveteenused
 
-Kursus tutvustab kolme suurimat avaliku pilve pakkujat: Amazon Web Services (AWS), Microsoft Azure ja Google Cloud. Mõisted ja teenused õpid kõigi kolme kohta. Käega töötad AWS-is, sest seal saab uue konto ilma krediitkaardita.
+Kursus tutvustab kolme suurimat avaliku pilve pakkujat: Amazon Web Services (AWS), Microsoft Azure ja Google Cloud. Mõisted ja teenused õpid kõigi kolme kohta. Praktikumid on AWS-is, sest seal saab uue konto ilma krediitkaardita. Azure'is töötad K4-s õpetaja tellimuses.
 
 DevOps Lite kursusel automatiseerisid oma virtuaalmasinaid Ansible'i, konteinerite ja GitHub Actionsiga. Siin kasutad samu oskusi pilves. Fookus on teenustel ja nende haldamisel: mida valida, kuidas seadistada turvaliselt, kuidas jälgida, varundada ja kulu kontrolli all hoida. Need on asjad, mida süsteemiadministraator pilves igapäevaselt teeb.
 
@@ -24,18 +24,18 @@ Kursuse maht on 4 EKAP ehk 104 tundi: 24 tundi kontaktõpet (6 kohtumist, igaük
     | | Klassis 180 min | Iseseisev töö |
     |---|---|---|
     | K1 · Pilv ja esimene server | loeng 50, praktikum 1 60, loeng 2 20, praktikum 2 algus 40, kokkuvõte 10 | 13 h |
-    | K2 · Salvestus ja andmebaasid | loeng 50, praktikum 120, kokkuvõte 10 | 13 h |
-    | K3 · Võrk ja käideldavus | loeng 50, praktikum 120, kokkuvõte 10 | 13 h |
+    | K2 · Salvestus, andmebaasid ja saladused | loeng 50, praktikum 120, kokkuvõte 10 | 13 h |
+    | K3 · Võrk ja kõrge käideldavus | loeng 50, praktikum 120, kokkuvõte 10 | 13 h |
     | K4 · Azure | loeng 60, praktikum 110, kokkuvõte 10 | 13 h |
-    | K5 · Käsurida ja kood | loeng 45, praktikum 125, kokkuvõte 10 | 14 h |
-    | K6 · Opereerimine ja valik | loeng 50, praktikum 120, kokkuvõte ja lõpuülesande tutvustus 10 | 14 h |
+    | K5 · Haldus käsurealt ja taristu koodina | loeng 45, praktikum 125, kokkuvõte 10 | 14 h |
+    | K6 · Opereerimine, kulu ja pakkuja valik | loeng 50, praktikum 120, kokkuvõte ja lõpuülesande tutvustus 10 | 14 h |
     | Kokku | 24 akadeemilist tundi | 80 h |
 
     Loengus räägitakse põhiosad, ülejäänud loengu osad loed kodus. Praktikum, mis klassis pooleli jääb, lõpetatakse iseseisva töö ajal. Iseseisev töö on arvestatud järgmise kohtumiseni, K6 järel tehakse lõpuülesanne.
 
 Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on lahendatud Azure'is ja Google Cloudis ([Kolm pilve kõrvuti](kolm-pilve.md)).
 
-??? note "Tabel 1. Mis ressursid kursuse jooksul tekivad ja kuidas neid hallatakse"
+??? note "Tabel 2. Mis ressursid kursuse jooksul tekivad ja kuidas neid hallatakse"
     | Ressurss | Lood | Haldad CLI ja SSM-iga | Impordid koodi |
     |---|---|---|---|
     | IAM-roll ja instance profile | K1 konsoolis | K5 | K5 |
@@ -43,7 +43,7 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
     | S3 ämber, Parameter Store | K2 konsoolis | K5 | K5 |
     | Andmebaas RDS | K2 konsoolis, kustutad tunni lõpus | K5 taastad snapshot'ist | K5 kirjutad koodi |
     | VPC, alamvõrgud, marsruudid | K3 konsoolis | K5 | K5 |
-    | Koormusjaotur | K3 konsoolis, kustutad tunni lõpus | | K5 kirjutad koodi |
+    | Koormusjaotur | K3 konsoolis, kustutad tunni lõpus | ei halda, see on kustutatud | K5 kirjutad koodi |
 
     Masinad, ämber, VPC ja rollid jäävad kohtumiste vahel alles, masin on seisatud. Andmebaas ja koormusjaotur maksavad iga tunni eest, seepärast kustutad need tunni lõpus ja teed hiljem uuesti.
 
@@ -137,18 +137,18 @@ Lõpuülesanne on lühike ja tehakse pärast K6. Võta K1–K3 veebirakendus, mi
 
 - joonis: millised teenused rakenduses on ja kuidas päring liigub;
 - iga teenuse juures üks lause, miks just see teenus;
-- kuukulu AWS-is ja Azure'is hinnakalkulaatoriga, ekraanipilt või link;
+- kuukulu AWS-is, Azure'is ja Google Cloudis hinnakalkulaatoriga, ekraanipilt või link;
 - kumba pakkujat soovitaksid ja miks, 3–5 lauset.
 
 ## Iseseisev töö
 
-Kursusel on 80 tundi iseseisvat tööd, umbes 13 tundi kohtumise kohta (tabel 1). Pakkujate kursused võtavad sellest umbes 25 tundi ja lõpuülesanne 6 tundi. Pakkujate tasuta kursused: [AWS Skill Builder](https://skillbuilder.aws/), [Microsoft Learn](https://learn.microsoft.com/training/) ja [Google Skills](https://www.skills.google/). Need valmistavad ette algtaseme sertifikaatideks: AWS Certified Cloud Practitioner, Microsoft Azure Fundamentals (AZ-900) ja Google Cloud Digital Leader.
+Kursusel on 80 tundi iseseisvat tööd, umbes 13 tundi kohtumise kohta (tabel 1). Pakkujate kursused ja proovieksam võtavad sellest umbes 30 tundi ja lõpuülesanne 6 tundi. Pakkujate tasuta kursused: [AWS Skill Builder](https://skillbuilder.aws/), [Microsoft Learn](https://learn.microsoft.com/training/) ja [Google Skills](https://www.skills.google/). Need valmistavad ette algtaseme sertifikaatideks: AWS Certified Cloud Practitioner, Microsoft Azure Fundamentals (AZ-900) ja Google Cloud Digital Leader.
 
 ## Keskkond
 
 Igal õppijal on oma AWS-i konto Free planiga. Konsooli avalehel on plokk **Explore AWS → Earn AWS credits**: viis tegevust annavad igaüks 20 dollarit lisakrediiti. Need tulevad kursuse jooksul niikuinii ette: eelarve Budgetsis (K1), RDS-i andmebaas, DynamoDB tabel ja Lambda veebirakendus (K2) ning keelemudel Bedrocki katsekeskkonnas (lisaülesanne). Tee konto enne esimest kohtumist [AWS-i konto juhendi](aws-konto.md) järgi, sest kinnitamine võib võtta tunde. Free planil kaardilt raha ei võeta. Andmebaas ja koormusjaotur kulutavad krediiti tunni kaupa, seepärast kustutad need tunni lõpus. Masin on kohtumiste vahel seisatud. Kuluhoiatus annab teada, kui kulu ületab 10 dollarit.
 
-Azure'i ja Google Cloudi kontot ei pea tegema, sest mõlemad küsivad registreerimisel krediit- või deebetkaarti. Raha kaardilt ei võeta, kaardile tehakse ainult ajutine kuni 1-dollariline broneering. Kui sul on kaart ja tahad proovida, tee konto:
+Oma Azure'i ja Google Cloudi kontot ei pea tegema. K4-s töötad Azure'is õpetaja tellimuses ning Google Cloudi proovid Google Skillsi laborites. Mõlemad küsivad oma konto registreerimisel krediit- või deebetkaarti. Raha kaardilt ei võeta, kaardile tehakse ainult ajutine kuni 1-dollariline broneering. Kui sul on kaart ja tahad proovida, tee konto:
 
 - **Azure:** [Azure'i tasuta konto](https://azure.microsoft.com/pricing/purchase-options/azure-account), 200 dollarit krediiti 30 päevaks ja osa teenuseid tasuta 12 kuud;
 - **Google Cloud:** [Free Trial](https://docs.cloud.google.com/free/docs/free-cloud-features), 300 dollarit krediiti 90 päevaks. Tasuta e2-micro masin on ainult USA regioonides.
