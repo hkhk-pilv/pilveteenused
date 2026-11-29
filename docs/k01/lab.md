@@ -147,6 +147,48 @@ Ava **EC2**, vasakult **Instances**, ja vajuta **Launch instance**. Täida välj
 - **Network settings**: vajuta **Edit**. **Auto-assign public IP** peab olema **Enable**, muidu pole masinal avalikku aadressi. Vali **Create security group**, nimi `veeb-sg`, kirjeldus „Veebiserver“. Eemalda SSH reegel ja lisa reegel **HTTP**, allikas **Anywhere**;
 - **Advanced details**, väli **User data**: kleebi skript sammust 3.1.
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 400" role="img" aria-label="Launch instance vormi plokid ülevalt alla ja mida igasse kirjutad: nimi, AMI, tüüp, võtmepaar, võrk, ketas ja user data" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="10" width="440" height="380" rx="8"/>
+<rect x="10" y="10" width="440" height="30" rx="8" fill="#232f3e"/>
+<text x="25" y="30" style="font-size:13px;fill:#fff;font-weight:700">Launch an instance</text>
+<rect class="box" x="25" y="52" width="410" height="32" rx="4"/>
+<text class="b" x="35" y="73" text-anchor="start">Name and tags</text>
+<line class="a d" x1="440" y1="68" x2="478" y2="68"/>
+<text class="s" x="485" y="73" text-anchor="start">veeb-1</text>
+<rect class="box" x="25" y="92" width="410" height="32" rx="4"/>
+<text class="b" x="35" y="113" text-anchor="start">Application and OS Images</text>
+<line class="a d" x1="440" y1="108" x2="478" y2="108"/>
+<text class="s" x="485" y="113" text-anchor="start">Amazon Linux 2023</text>
+<rect class="box" x="25" y="132" width="410" height="32" rx="4"/>
+<text class="b" x="35" y="153" text-anchor="start">Instance type</text>
+<line class="a d" x1="440" y1="148" x2="478" y2="148"/>
+<text class="s" x="485" y="153" text-anchor="start">t3.micro</text>
+<rect class="box" x="25" y="172" width="410" height="32" rx="4"/>
+<text class="b" x="35" y="193" text-anchor="start">Key pair</text>
+<line class="a d" x1="440" y1="188" x2="478" y2="188"/>
+<text class="s" x="485" y="193" text-anchor="start">Proceed without a key pair</text>
+<rect class="box" x="25" y="212" width="410" height="32" rx="4"/>
+<text class="b" x="35" y="233" text-anchor="start">Network settings</text>
+<line class="a d" x1="440" y1="228" x2="478" y2="228"/>
+<text class="s" x="485" y="233" text-anchor="start">avalik IP sees, veeb-sg port 80</text>
+<rect class="box" x="25" y="252" width="410" height="32" rx="4"/>
+<text class="b" x="35" y="273" text-anchor="start">Configure storage</text>
+<line class="a d" x1="440" y1="268" x2="478" y2="268"/>
+<text class="s" x="485" y="273" text-anchor="start">8 GiB gp3, vaikimisi</text>
+<rect class="box" x="25" y="292" width="410" height="32" rx="4"/>
+<text class="b" x="35" y="313" text-anchor="start">Advanced details</text>
+<line class="a d" x1="440" y1="308" x2="478" y2="308"/>
+<text class="s" x="485" y="313" text-anchor="start">User data: skript 3.1</text>
+<rect x="300" y="340" width="0" height="0"/>
+<rect x="280" y="340" width="155" height="34" rx="6" fill="#ec7211"/>
+<text x="357" y="362" text-anchor="middle" style="font-size:14px;fill:#fff;font-weight:700">Launch instance</text>
+</svg>
+<figcaption>Joonis 3.1. Launch instance vorm: mida kuhu kirjutad (Talvik, 2026).</figcaption>
+</figure>
+
 Vajuta **Launch instance**. Juhend piltidega on AWS-i dokumentatsioonis: [EC2 masina käivitamine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html).
 
 ??? success "Oodatav tulemus"
@@ -216,6 +258,27 @@ Ava vaheleht **Status and alarms**, siis **Monitoring**. Ava leht brauseris küm
 
 Kirjuta üles masina avalik IP. Vali **Instance state → Stop instance**, oota olekut **Stopped**, siis **Start instance** ([masina elutsükkel](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)).
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 212" role="img" aria-label="Ilma Elastic IP-ta saab masin pärast seiskamist uue avaliku IP; Elastic IP-ga jääb aadress samaks" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="t" x="120" y="22" text-anchor="middle">Ilma Elastic IP-ta</text>
+<text class="t" x="500" y="22" text-anchor="middle">Elastic IP-ga</text>
+<rect class="ok" x="20" y="40" width="120" height="50" rx="6"/><text class="b" x="80.0" y="62.0" text-anchor="middle">Running</text><text class="s" x="80.0" y="78.0" text-anchor="middle">13.48.10.5</text>
+<line class="a" x1="140" y1="65" x2="168" y2="65" marker-end="url(#lxa)"/>
+<rect class="box" x="170" y="40" width="110" height="50" rx="6"/><text class="b" x="225.0" y="62.0" text-anchor="middle">Stopped</text><text class="s" x="225.0" y="78.0" text-anchor="middle">IP vabastatud</text>
+<line class="a" x1="225" y1="90" x2="170" y2="118" marker-end="url(#lxa)"/>
+<rect class="bad" x="80" y="120" width="130" height="50" rx="6"/><text class="b" x="145.0" y="142.0" text-anchor="middle">Running</text><text class="s" x="145.0" y="158.0" text-anchor="middle">16.170.22.9</text>
+<rect class="ok" x="400" y="40" width="120" height="50" rx="6"/><text class="b" x="460.0" y="62.0" text-anchor="middle">Running</text><text class="s" x="460.0" y="78.0" text-anchor="middle">13.53.1.1</text>
+<line class="a" x1="520" y1="65" x2="548" y2="65" marker-end="url(#lxa)"/>
+<rect class="box" x="550" y="40" width="110" height="50" rx="6"/><text class="b" x="605.0" y="62.0" text-anchor="middle">Stopped</text><text class="s" x="605.0" y="78.0" text-anchor="middle">IP jääb</text>
+<line class="a" x1="605" y1="90" x2="550" y2="118" marker-end="url(#lxa)"/>
+<rect class="ok" x="460" y="120" width="130" height="50" rx="6"/><text class="b" x="525.0" y="142.0" text-anchor="middle">Running</text><text class="s" x="525.0" y="158.0" text-anchor="middle">13.53.1.1</text>
+<text class="s" x="345" y="200" text-anchor="middle">Ketas ja masina ID jäävad mõlemal juhul samaks. Elastic IP maksab ka siis, kui masin seisab.</text>
+</svg>
+<figcaption>Joonis 5.1. Mis juhtub IP-aadressiga seiskamisel (Talvik, 2026).</figcaption>
+</figure>
+
 **Mõtle enne:** mis on pärast käivitamist teistsugune?
 
 ??? success "Oodatav tulemus"
@@ -254,6 +317,26 @@ Metaandmete teenuses on masina tüüp aadressil `http://169.254.169.254/latest/m
     ```
 
 Kontrolli, et turvagrupp `veeb-sg` tuli kaasa, ja vajuta **Launch instance**.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 215" role="img" aria-label="Masin veeb-1 tsoonis a ja veeb-2 tsoonis b, kolmas tsoon c on vaba" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="10" width="670" height="170" rx="10"/>
+<text class="t" x="28" y="32" text-anchor="start">eu-north-1</text>
+<rect class="box" x="30" y="45" width="200" height="120" rx="8" style="fill-opacity:.3"/>
+<text class="b" x="130" y="65" text-anchor="middle">eu-north-1a</text>
+<rect class="ok" x="60" y="80" width="140" height="56" rx="6"/><text class="b" x="130.0" y="105.0" text-anchor="middle">veeb-1</text><text class="s" x="130.0" y="121.0" text-anchor="middle">Tere pilvest! · a</text>
+<rect class="box" x="245" y="45" width="200" height="120" rx="8" style="fill-opacity:.3"/>
+<text class="b" x="345" y="65" text-anchor="middle">eu-north-1b</text>
+<rect class="hi" x="275" y="80" width="140" height="56" rx="6"/><text class="b" x="345.0" y="105.0" text-anchor="middle">veeb-2</text><text class="s" x="345.0" y="121.0" text-anchor="middle">Tere pilvest! · b</text>
+<rect class="box" x="460" y="45" width="200" height="120" rx="8" style="fill-opacity:.3"/>
+<text class="b" x="560" y="65" text-anchor="middle">eu-north-1c</text>
+<text class="s" x="560" y="115" text-anchor="middle">vaba tsoon</text>
+<text class="s" x="345" y="205" text-anchor="middle">Sama user data skript, aga leht näitab oma tsooni. K3-s tuleb mõlema ette koormusjaotur.</text>
+</svg>
+<figcaption>Joonis 6.1. Kaks masinat eri tsoonides (Talvik, 2026).</figcaption>
+</figure>
 
 ??? success "Oodatav tulemus"
     `veeb-2` leht näitab teist masina ID-d, teist tsooni, masina tüüpi `t3.micro` ja sinu lauset. K3-s paned mõlema ette koormusjaoturi, nii et kasutaja näeb ühte aadressi.
