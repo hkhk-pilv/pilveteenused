@@ -253,14 +253,58 @@ Oma serveriruumis ostab ettevõte serverid ette, tavaliselt viieks kuni seitsmek
 <figcaption>Joonis 2.1. Võimsus oma serveriruumis ja pilves (Talvik, 2026).</figcaption>
 </figure>
 
+Teine suur erinevus on see, kes riistvara kasutab. Oma serveriruumis on üks omanik ja ligipääs käib ettevõtte võrgu kaudu, kodust VPN-iga. Pilves on sama riistvara peal palju kliente ehk **rentnikke** (multi-tenancy), nende andmed ja võrgud on üksteisest eraldatud ning ligipääs käib interneti kaudu igast seadmest.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 295" role="img" aria-label="Oma serveriruumis on serverid ja töötajad ühes kontoris tulemüüri taga ja kodust tullakse VPN-iga; pilves jõuavad mitu ettevõtet interneti kaudu samale riistvarale, kus nende andmed on eraldatud" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<line class="a d" x1="345" y1="10" x2="345" y2="290"/>
+<text class="t" x="172" y="26" text-anchor="middle">Oma serveriruum</text>
+<text class="t" x="517" y="26" text-anchor="middle">Pilv</text>
+<rect class="box" x="20" y="40" width="300" height="150" rx="10"/>
+<text class="s" x="35" y="60" text-anchor="start">Ettevõtte kontor</text>
+<g transform="translate(40,70) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="24" height="8" rx="1"/><rect x="8" y="16" width="24" height="8" rx="1"/><rect x="8" y="26" width="24" height="8" rx="1"/><path d="M12 10 h2 M12 20 h2 M12 30 h2"/></g>
+<text class="s" x="60" y="128" text-anchor="middle">serverid</text>
+<g transform="translate(150,70) scale(1)" stroke="#c62828" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="28" height="24"/><path d="M6 16 h28 M6 24 h28 M15 8 v8 M25 16 v8 M15 24 v8"/></g>
+<text class="s" x="170" y="128" text-anchor="middle">tulemüür</text>
+<g transform="translate(250,70) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="22" height="15" rx="1"/><path d="M5 30 h30 l-3-5 h-24z"/></g>
+<text class="s" x="270" y="128" text-anchor="middle">töötaja</text>
+<text class="s" x="170" y="170" text-anchor="middle">üks omanik, kõik on ühes majas</text>
+<g transform="translate(150,215) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="22" height="15" rx="1"/><path d="M5 30 h30 l-3-5 h-24z"/></g>
+<text class="s" x="170" y="272" text-anchor="middle">kodus: VPN-iga sisse</text>
+<line class="a" x1="170" y1="212" x2="170" y2="192" marker-end="url(#lxa)"/>
+<g transform="translate(380,45) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="22" height="15" rx="1"/><path d="M5 30 h30 l-3-5 h-24z"/></g>
+<text class="s" x="400" y="102" text-anchor="middle">ettevõte A</text>
+<g transform="translate(470,45) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="22" height="15" rx="1"/><path d="M5 30 h30 l-3-5 h-24z"/></g>
+<text class="s" x="490" y="102" text-anchor="middle">ettevõte B</text>
+<g transform="translate(560,45) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="12" r="6"/><path d="M8 34 c0-12 24-12 24 0"/></g>
+<text class="s" x="580" y="102" text-anchor="middle">sina kodus</text>
+<line class="a" x1="400" y1="108" x2="490" y2="135" marker-end="url(#lxa)"/>
+<line class="a" x1="490" y1="108" x2="505" y2="135" marker-end="url(#lxa)"/>
+<line class="a" x1="580" y1="108" x2="520" y2="135" marker-end="url(#lxa)"/>
+<g transform="translate(492,138) scale(0.8)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="6" ry="14"/><path d="M6 20 h28 M9 12 h22 M9 28 h22"/></g>
+<text class="s" x="560" y="158" text-anchor="start">internet</text>
+<line class="a" x1="508" y1="172" x2="508" y2="190" marker-end="url(#lxa)"/>
+<rect class="ok" x="370" y="192" width="290" height="70" rx="10" style="fill-opacity:.08"/>
+<rect class="box" x="385" y="205" width="120" height="44" rx="6"/><text class="b" x="445.0" y="224.0" text-anchor="middle">A andmed</text><text class="s" x="445.0" y="240.0" text-anchor="middle">eraldatud</text>
+<rect class="box" x="525" y="205" width="120" height="44" rx="6"/><text class="b" x="585.0" y="224.0" text-anchor="middle">B andmed</text><text class="s" x="585.0" y="240.0" text-anchor="middle">eraldatud</text>
+<text class="s" x="517" y="280" text-anchor="middle">sama riistvara, mitu rentnikku</text>
+</svg>
+<figcaption>Joonis 2.2. Üks omanik või mitu rentnikku (Talvik, 2026).</figcaption>
+</figure>
+
 ??? note "Tabel 2.1. Oma serveriruum ja pilv"
     | | Oma serveriruum | Pilv |
     |---|---|---|
-    | Kulu | Suur ostukulu ette, siis elekter, jahutus ja hooldus | Igakuine arve kasutuse järgi |
+    | Kulu | Kapitalikulu (CapEx): suur ostukulu ette, siis elekter, jahutus ja hooldus | Tegevuskulu (OpEx): igakuine arve kasutuse järgi |
+    | Kasutajad | Üks omanik | Palju rentnikke samal riistvaral, andmed eraldatud |
+    | Ligipääs | Ettevõtte võrgust, kodust VPN-iga | Interneti kaudu igast seadmest, õigused IAM-iga |
     | Võimsus | Ostetakse suurima koormuse jaoks, enamiku ajast osa seisab | Võetakse juurde ja antakse ära vastavalt koormusele |
     | Uus server | Nädalad: tellimine, tarne, paigaldus | Minutid |
     | Vastutus | Kõik on sinu: riistvara, võrk, ruum, varundus | Jagatud: pakkuja vastutab riistvara ja andmekeskuse eest |
     | Kontroll | Täielik: tead, kus andmed on ja mis riistvara see on | Väiksem: valid regiooni, aga riistvara ei näe |
+    | Turve | Kõik turvameetmed teed ise | Pakkujal on krüpteerimine, kasutajahaldus ja logid valmis, aga need tuleb õigesti seadistada |
     | Sõltuvus | Riistvaratootjast | Pakkuja teenustest, teise pakkuja juurde kolimine võtab aega |
 
 Serveriruumi kulu on nagu jäämägi: serverite ost on näha, aga suurem osa kulust on peidus. Pilves on kuuarve suurem osa, peidus on vähem.
@@ -287,7 +331,7 @@ Serveriruumi kulu on nagu jäämägi: serverite ost on näha, aga suurem osa kul
 <text class="s" x="620" y="150" text-anchor="start">seadistus</text>
 <text class="s" x="620" y="168" text-anchor="start">oskused</text>
 </svg>
-<figcaption>Joonis 2.2. Mis kulu on näha ja mis peidus (Talvik, 2026).</figcaption>
+<figcaption>Joonis 2.3. Mis kulu on näha ja mis peidus (Talvik, 2026).</figcaption>
 </figure>
 
 Pilv ei ole alati odavam. Pidevalt sama koormusega süsteem võib oma serveris maksta vähem, eriti kui serverid ja oskused on juba olemas. Pilv võidab siis, kui koormus kõigub, teenus peab kiiresti valmima või ettevõttel pole serveriruumi hoidmiseks inimesi. Paljud ettevõtted kasutavad mõlemat korraga, sellest täpsemalt alaosas [Pilve tüübid](#pilve-tuubid). Hübriidpilves on kasutajad ja serverid ühiselt hallatud: serveriruumi Active Directory kasutajad logivad pilve sisse sama parooliga ja serveriruumi servereid hallatakse pilve konsoolist ([Hübriidpilv ja kasutajahaldus](../kolm-pilve.md#hubriidpilv-ja-kasutajahaldus)). Pakkujate selgitused: [AWS: What is cloud computing?](https://aws.amazon.com/what-is-cloud-computing/), [Microsoft: What is cloud computing?](https://azure.microsoft.com/resources/cloud-computing-dictionary/what-is-cloud-computing), [Google: What is cloud computing?](https://cloud.google.com/learn/what-is-cloud-computing).
@@ -340,7 +384,7 @@ Pilved jagatakse selle järgi, kellele taristu kuulub ja kes seda kasutab. **Ava
 <text class="s" x="600" y="254" text-anchor="middle">ühine haldus</text>
 <line class="a d" x1="425" y1="230" x2="305" y2="230" marker-end="url(#lxa)"/>
 </svg>
-<figcaption>Joonis 2.3. Avalik, privaatne ja hübriidpilv (Talvik, 2026).</figcaption>
+<figcaption>Joonis 2.4. Avalik, privaatne ja hübriidpilv (Talvik, 2026).</figcaption>
 </figure>
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
@@ -376,7 +420,7 @@ Pilved jagatakse selle järgi, kellele taristu kuulub ja kes seda kasutab. **Ava
 <rect class="ok" x="572" y="180" width="90" height="44" rx="6"/><text class="b" x="617.0" y="199.0" text-anchor="middle">Google</text><text class="s" x="617.0" y="215.0" text-anchor="middle">BigQuery</text>
 <text class="s" x="516.0" y="236" text-anchor="middle">mitu avalikku pilve, igaüks oma tööks</text>
 </svg>
-<figcaption>Joonis 2.4. Kõik pilve tüübid (Talvik, 2026).</figcaption>
+<figcaption>Joonis 2.5. Kõik pilve tüübid (Talvik, 2026).</figcaption>
 </figure>
 
 ??? note "Tabel 2.2. Pilve tüübid"
