@@ -76,7 +76,7 @@ Igas kohtumises on 4 akadeemilist tundi: lühike loeng (45–60 min) ja praktiku
 
 ### K4 · Haldus CLI ja Systems Manageriga
 
-**Loeng.** Miks konsoolist ei piisa, kui masinaid on palju. AWS CLI: päringud (`--query`), sildid, ootamine, skriptid. Systems Manager: Fleet Manager, Run Command, State Manager, Patch Manager, inventuur, Parameter Store. Ansible SSM-i kaudu ilma SSH-ta. Lambda ja EventBridge ajastatud tööde jaoks.
+**Loeng.** Miks konsoolist ei piisa, kui masinaid on palju. AWS CLI: päringud (`--query`), sildid, ootamine, skriptid. Systems Manager: Fleet Manager, Run Command, State Manager, Patch Manager, inventuur, Parameter Store. Ansible SSM-i kaudu ilma SSH-ta. Hübriidhaldus: serveriruumi masin Systems Manageri alla, Azure Arc, kasutajad Active Directoryst Entra ID kaudu ja ühekordne sisselogimine AWS-i. Lambda ja EventBridge ajastatud tööde jaoks.
 
 **Praktikum, CLI ja SSM.** K1–K3 taristu ülevaade CLI-ga ja siltide lisamine. Käsk mitmes masinas korraga Run Commandiga, paigad Patch Manageriga, logid S3-sse. Andmebaas taastatakse snapshot'ist CLI-ga. Lambda, mis õhtul peatab kõik masinad sildiga `Keskkond=test`.
 

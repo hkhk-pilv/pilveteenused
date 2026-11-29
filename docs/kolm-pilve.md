@@ -147,6 +147,7 @@ Relatsiooniline andmebaas ja NoSQL ei ole parem ja halvem variant. Relatsioonili
     |---|---|---|---|
     | Kasutajad ja õigused | IAM, IAM Identity Center | Microsoft Entra ID, Azure RBAC | Cloud IAM |
     | Saladused | Secrets Manager | Key Vault | Secret Manager |
+    | Valmis tehisaru teenused (pilt, kõne, tõlge, keelemudelid) | Rekognition, Transcribe, Translate, Bedrock | Azure AI services, Azure OpenAI | Vision AI, Speech-to-Text, Translation, Gemini |
     | Masinasse ilma SSH-võtmeta | Systems Manager Session Manager | Bastion | IAP TCP forwarding |
     | Mõõdikud, logid, alarmid | CloudWatch | Azure Monitor | Cloud Monitoring, Cloud Logging |
     | Tegevuste logi | CloudTrail | Activity Log | Cloud Audit Logs |
@@ -177,6 +178,62 @@ Relatsiooniline andmebaas ja NoSQL ei ole parem ja halvem variant. Relatsioonili
     | Andmebaasi kolimine pilve | Database Migration Service | Azure Database Migration Service | Database Migration Service |
 
     Andmeinseneri töös on need teenused sama olulised kui virtuaalmasinad. Dokumentatsioon: [AWS analüütika](https://aws.amazon.com/big-data/datalakes-and-analytics/), [Azure analüütika](https://azure.microsoft.com/products/category/analytics), [Google Cloud andmeanalüüs](https://cloud.google.com/solutions/data-analytics-and-ai).
+
+## Hübriidpilv ja kasutajahaldus
+
+Enamik ettevõtteid ei koli korraga pilve. Osa servereid jääb oma serveriruumi, osa läheb pilve ja kasutajad on mõlemas samad. Selles on Azure tugevam kui teised, sest paljudes ettevõtetes on juba Windowsi domeen ja **Active Directory** (AD), kus on kõik kasutajad, grupid ja arvutid.
+
+**Microsoft Entra ID** (varem Azure Active Directory) on pilves töötav kasutajahaldus. Sellega logitakse sisse Microsoft 365-sse, Azure'i portaali ja paljudesse teistesse teenustesse. **Microsoft Entra Connect** sünkroniseerib serveriruumi AD kasutajad Entra ID-sse, nii et töötajal on üks kasutajanimi ja parool nii arvutis kui pilves ([Entra ID](https://learn.microsoft.com/entra/fundamentals/whatis), [Entra Connect](https://learn.microsoft.com/entra/identity/hybrid/connect/whatis-azure-ad-connect)). Entra ID kaudu saab sisse logida ka AWS-i ja Google Cloudi. Seda nimetatakse **ühekordseks sisselogimiseks** (single sign-on, SSO) ([SSO](https://learn.microsoft.com/entra/identity/enterprise-apps/what-is-single-sign-on)).
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 275" role="img" aria-label="Ettevõtte Active Directory kasutajad sünkroniseeritakse Entra ID-sse, mille kaudu logitakse sisse Microsoft 365-sse, Azure'i, AWS-i ja Google Cloudi; serveriruum on pilvega ühendatud VPN-i või ExpressRoute'i kaudu" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="10" width="220" height="230" rx="10"/>
+<text class="t" x="24" y="32" text-anchor="start">Ettevõtte serveriruum</text>
+<rect class="box" x="25" y="45" width="190" height="50" rx="6"/><text class="b" x="120.0" y="67.0" text-anchor="middle">Active Directory</text><text class="s" x="120.0" y="83.0" text-anchor="middle">kasutajad, grupid, paroolid</text>
+<rect class="box" x="25" y="110" width="190" height="50" rx="6"/><text class="b" x="120.0" y="132.0" text-anchor="middle">Entra Connect</text><text class="s" x="120.0" y="148.0" text-anchor="middle">sünkroniseerib kasutajad</text>
+<line class="a" x1="120" y1="95" x2="120" y2="108" marker-end="url(#lxa)"/>
+<rect class="box" x="25" y="175" width="190" height="50" rx="6"/><text class="b" x="120.0" y="197.0" text-anchor="middle">Serverid</text><text class="s" x="120.0" y="213.0" text-anchor="middle">Azure Arc, SSM Agent</text>
+<rect class="hi" x="290" y="95" width="170" height="60" rx="6"/><text class="b" x="375.0" y="122.0" text-anchor="middle">Microsoft Entra ID</text><text class="s" x="375.0" y="138.0" text-anchor="middle">pilve kasutajahaldus</text>
+<line class="a" x1="215" y1="135" x2="288" y2="125" marker-end="url(#lxa)"/><text class="s" x="251.5" y="124.0" text-anchor="middle">sünkroon</text>
+<rect class="ok" x="520" y="20" width="160" height="44" rx="6"/><text class="b" x="600.0" y="39.0" text-anchor="middle">Microsoft 365</text><text class="s" x="600.0" y="55.0" text-anchor="middle">e-post, Teams</text>
+<rect class="ok" x="520" y="80" width="160" height="44" rx="6"/><text class="b" x="600.0" y="99.0" text-anchor="middle">Azure</text><text class="s" x="600.0" y="115.0" text-anchor="middle">portaal, VM-id</text>
+<rect class="ok" x="520" y="140" width="160" height="44" rx="6"/><text class="b" x="600.0" y="159.0" text-anchor="middle">AWS, Google Cloud</text><text class="s" x="600.0" y="175.0" text-anchor="middle">SSO sisselogimine</text>
+<line class="a" x1="460" y1="112" x2="518" y2="45" marker-end="url(#lxa)"/>
+<line class="a" x1="460" y1="122" x2="518" y2="102" marker-end="url(#lxa)"/>
+<line class="a" x1="460" y1="132" x2="518" y2="160" marker-end="url(#lxa)"/>
+<rect class="box" x="290" y="190" width="170" height="44" rx="6"/><text class="b" x="375.0" y="209.0" text-anchor="middle">VPN või ExpressRoute</text><text class="s" x="375.0" y="225.0" text-anchor="middle">võrguühendus</text>
+<line class="a" x1="230" y1="212" x2="288" y2="212" marker-end="url(#lxa)"/>
+<text class="s" x="345" y="265" text-anchor="middle">Üks kasutajanimi ja parool kõikjal. Lahkunud töötaja blokeeritakse AD-s ja ligipääs kaob igalt poolt.</text>
+</svg>
+<figcaption>Joonis 3. Hübriidpilv ja ühine kasutajahaldus (Talvik, 2026).</figcaption>
+</figure>
+
+
+Kasutajate kõrval on töötajate arvutid ja telefonid. **Microsoft Intune** haldab seadmeid pilvest: paigaldab rakendusi ja uuendusi, nõuab ketta krüpteerimist ja ekraaniluku ning saab kadunud sülearvuti kustutada. Uus sülearvuti seadistub ise, kui töötaja logib esimest korda sisse oma Entra ID kontoga (Windows Autopilot). Entra ID kontrollib enne sisselogimist, kas seade vastab Intune'i reeglitele, ja nõuetele mittevastav seade ei pääse ettevõtte andmetele ligi. Intune asendab paljudes ettevõtetes serveriruumi rühmapoliitikad ja SCCM-i ([Intune](https://learn.microsoft.com/intune/intune-service/fundamentals/what-is-intune), [seadmehaldus](https://learn.microsoft.com/intune/intune-service/fundamentals/what-is-device-management)). AWS-il ja Google Cloudil sarnast teenust ei ole. Google'i vaste on Google Workspace'i seadmehaldus, mis on Workspace'i osa.
+
+Teine pool on serverid. **Azure Arc** näitab serveriruumi ja teiste pilvede servereid Azure'i portaalis samamoodi nagu Azure'i masinaid: neile saab rakendada samu reegleid, paiku ja jälgimist ([Azure Arc](https://learn.microsoft.com/azure/azure-arc/overview)). **Azure Local** (varem Azure Stack HCI) on Microsofti tarkvara oma serveritele, mida hallatakse Azure'ist ([Azure Local](https://learn.microsoft.com/azure/azure-local/overview)). Võrgud ühendab **VPN Gateway** interneti kaudu või **ExpressRoute** eraldi liiniga ([VPN Gateway](https://learn.microsoft.com/azure/vpn-gateway/vpn-gateway-about-vpngateways), [ExpressRoute](https://learn.microsoft.com/azure/expressroute/expressroute-introduction)).
+
+??? note "Tabel 8. Hübriidteenused kolmes pilves"
+    | Mida vajad | AWS | Azure | Google Cloud |
+    |---|---|---|---|
+    | Pilve kasutajahaldus | IAM Identity Center | Microsoft Entra ID | Cloud Identity |
+    | Serveriruumi AD kasutajad pilve | [AD Connector](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html), Identity Center [välise IdP-ga](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html) | Entra Connect | [Google Cloud Directory Sync](https://support.google.com/a/answer/106368) |
+    | Hallatud AD pilves | AWS Managed Microsoft AD | Microsoft Entra Domain Services | Managed Service for Microsoft AD |
+    | Serveriruumi serverid pilve halduses | [Systems Manager hübriidaktiveerimine](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-hybrid-multicloud.html) | Azure Arc | [GKE Enterprise](https://docs.cloud.google.com/kubernetes-engine/enterprise/docs) |
+    | Töötajate seadmete haldus | sarnast teenust pole | Microsoft Intune | Google Workspace'i seadmehaldus |
+    | Pilve riistvara oma serveriruumis | [AWS Outposts](https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html) | Azure Local | Google Distributed Cloud |
+    | Võrguühendus interneti kaudu | Site-to-Site VPN | VPN Gateway | Cloud VPN |
+    | Eraldi liin | Direct Connect | ExpressRoute | [Cloud Interconnect](https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview) |
+
+Kui ettevõttes on juba Windowsi domeen ja Microsoft 365, on Entra ID olemas ja Azure on sageli esimene pilv. AWS-i ja Google Cloudi ei pea selleks vältima, sest kasutajad tulevad sinna samast Entra ID-st SSO kaudu.
+
+??? question "Olukord: töötaja lahkub"
+    Ettevõttes on AD, Microsoft 365, Azure ja AWS. Töötaja lahkub. Kus tuleb tema ligipääs ära võtta?
+
+    ??? success "Vastus"
+        Kui AD on Entra ID-ga sünkroniseeritud ja AWS-i sisselogimine käib Entra ID kaudu, piisab kasutaja blokeerimisest AD-s. Sünkroon viib muudatuse Entra ID-sse ja ligipääs kaob Microsoft 365-st, Azure'ist ja AWS-ist. Eraldi tuleb kontrollida kontosid, mis ei käi Entra ID kaudu, näiteks AWS-i IAM-kasutajaid pääsuvõtmetega.
 
 ## Kuidas valida
 
