@@ -140,6 +140,107 @@ Pilve teenuse kättesaadavust lubab pakkuja **SLA**-s (Service Level Agreement):
     ??? success "Vastus"
         IaaS. PaaS-is haldab operatsioonisüsteemi ja veebiserverit pakkuja ning neid ise seadistada ei saa.
 
+### Serverita
+
+**Serverita** (serverless) ei tähenda, et servereid pole. Serverid on olemas, aga sina neid ei näe, ei vali nende suurust ega maksa nende tööaja eest. Maksad ainult tehtud töö eest: päringute, millisekundite ja salvestatud gigabaitide järgi. Kui keegi rakendust ei kasuta, on kulu null ([AWS: serverless](https://aws.amazon.com/serverless/)).
+
+Kõige tuntum serverita teenus on **funktsioon**: väike kood, mis käivitub sündmuse peale, teeb oma töö ära ja lõpetab. AWS-is on see **Lambda**, Azure'is **Functions**, Google Cloudis **Cloud Run functions** ([Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html), [Azure Functions](https://learn.microsoft.com/azure/azure-functions/functions-overview), [Cloud Run functions](https://cloud.google.com/functions/docs/concepts/overview)). Sündmus võib olla HTTP-päring, uus fail ämbris, sõnum järjekorras või kellaaeg.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 190" role="img" aria-label="EC2 masin töötab ja maksab terve päeva, Lambda funktsioon töötab ja maksab ainult päringute ajal" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="t" x="345" y="22" text-anchor="middle">Masin töötab terve päeva või kood ainult päringu ajal</text>
+<text class="b" x="20" y="60" text-anchor="start">EC2</text>
+<rect class="hi" x="110" y="45" width="560" height="22" rx="4"/>
+<text class="s" x="390" y="61" text-anchor="middle">maksad iga tunni eest, ka siis, kui päringuid pole</text>
+<text class="b" x="20" y="110" text-anchor="start">Lambda</text>
+<rect class="ok" x="130" y="95" width="8" height="22" rx="2"/>
+<rect class="ok" x="180" y="95" width="8" height="22" rx="2"/>
+<rect class="ok" x="195" y="95" width="8" height="22" rx="2"/>
+<rect class="ok" x="300" y="95" width="8" height="22" rx="2"/>
+<rect class="ok" x="470" y="95" width="8" height="22" rx="2"/>
+<rect class="ok" x="480" y="95" width="8" height="22" rx="2"/>
+<rect class="ok" x="490" y="95" width="8" height="22" rx="2"/>
+<rect class="ok" x="600" y="95" width="8" height="22" rx="2"/>
+<text class="s" x="390" y="140" text-anchor="middle">maksad ainult nende millisekundite eest, kui kood töötab</text>
+<line class="a" x1="110" y1="160" x2="670" y2="160"/>
+<text class="s" x="110" y="178" text-anchor="start">00:00</text>
+<text class="s" x="390" y="178" text-anchor="middle">12:00</text>
+<text class="s" x="670" y="178" text-anchor="end">24:00</text>
+</svg>
+<figcaption>Joonis 3.2. Masin ja funktsioon ühe päeva jooksul (Talvik, 2026).</figcaption>
+</figure>
+
+Serverita on ka teised teenused, mille suurust sa ei vali: objektisalvestus S3, andmebaas DynamoDB, järjekord SQS ja API Gateway. Neist saab kokku panna terve rakenduse, kus ühtegi masinat pole.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 290" role="img" aria-label="Serverita veebirakendus: leht S3-st, päringud API Gateway kaudu Lambdasse, andmed DynamoDB-s, aeglane töö SQS-i kaudu teise Lambdasse" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="70" width="110" height="50" rx="6"/><text class="b" x="65.0" y="100.0" text-anchor="middle">Brauser</text>
+<line class="a" x1="120" y1="95" x2="158" y2="60" marker-end="url(#lxa)"/><text class="s" x="139.0" y="71.5" text-anchor="middle">leht</text>
+<line class="a" x1="120" y1="95" x2="158" y2="135" marker-end="url(#lxa)"/><text class="s" x="139.0" y="128" text-anchor="middle">API</text>
+<rect class="ok" x="160" y="30" width="150" height="50" rx="6"/><text class="b" x="235.0" y="52.0" text-anchor="middle">S3</text><text class="s" x="235.0" y="68.0" text-anchor="middle">HTML, CSS, pildid</text>
+<rect class="ok" x="160" y="110" width="150" height="50" rx="6"/><text class="b" x="235.0" y="132.0" text-anchor="middle">API Gateway</text><text class="s" x="235.0" y="148.0" text-anchor="middle">aadress, võtmed</text>
+<line class="a" x1="310" y1="135" x2="348" y2="135" marker-end="url(#lxa)"/>
+<rect class="hi" x="350" y="110" width="140" height="50" rx="6"/><text class="b" x="420.0" y="132.0" text-anchor="middle">Lambda</text><text class="s" x="420.0" y="148.0" text-anchor="middle">sinu kood</text>
+<line class="a" x1="490" y1="135" x2="528" y2="135" marker-end="url(#lxa)"/>
+<rect class="ok" x="530" y="110" width="150" height="50" rx="6"/><text class="b" x="605.0" y="132.0" text-anchor="middle">DynamoDB</text><text class="s" x="605.0" y="148.0" text-anchor="middle">andmed</text>
+<rect class="ok" x="350" y="200" width="140" height="46" rx="6"/><text class="b" x="420.0" y="220.0" text-anchor="middle">SQS</text><text class="s" x="420.0" y="236.0" text-anchor="middle">järjekord</text>
+<line class="a" x1="420" y1="160" x2="420" y2="198" marker-end="url(#lxa)"/>
+<rect class="hi" x="530" y="200" width="150" height="46" rx="6"/><text class="b" x="605.0" y="220.0" text-anchor="middle">Lambda</text><text class="s" x="605.0" y="236.0" text-anchor="middle">saadab kirja</text>
+<line class="a" x1="490" y1="223" x2="528" y2="223" marker-end="url(#lxa)"/>
+<text class="s" x="345" y="278" text-anchor="middle">Ühtegi masinat pole: iga ploki eest maksad päringute ja andmete järgi.</text>
+</svg>
+<figcaption>Joonis 3.3. Serverita veebirakendus (Talvik, 2026).</figcaption>
+</figure>
+
+Teine tüüpiline kasutus on töö, mis tuleb teha siis, kui midagi juhtub. Süsteemiadministraatori jaoks on see sageli väike automaatika: pisipildid, logide teisaldamine, masinate peatamine õhtul, teavitus, kui keegi muudab turvagruppi.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 150" role="img" aria-label="Pildi üleslaadimine S3-sse käivitab Lambda funktsiooni, mis teeb pisipildi teise kausta" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="50" width="130" height="56" rx="6"/><text class="b" x="75.0" y="75.0" text-anchor="middle">Kasutaja</text><text class="s" x="75.0" y="91.0" text-anchor="middle">laadib pildi</text>
+<line class="a" x1="140" y1="78" x2="178" y2="78" marker-end="url(#lxa)"/>
+<rect class="ok" x="180" y="50" width="140" height="56" rx="6"/><text class="b" x="250.0" y="75.0" text-anchor="middle">S3 ämber</text><text class="s" x="250.0" y="91.0" text-anchor="middle">originaalid/</text>
+<line class="a" x1="320" y1="78" x2="368" y2="78" marker-end="url(#lxa)"/><text class="s" x="344.0" y="72.0" text-anchor="middle">sündmus</text>
+<rect class="hi" x="370" y="50" width="140" height="56" rx="6"/><text class="b" x="440.0" y="75.0" text-anchor="middle">Lambda</text><text class="s" x="440.0" y="91.0" text-anchor="middle">teeb pisipildi</text>
+<line class="a" x1="510" y1="78" x2="548" y2="78" marker-end="url(#lxa)"/>
+<rect class="ok" x="550" y="50" width="130" height="56" rx="6"/><text class="b" x="615.0" y="75.0" text-anchor="middle">S3 ämber</text><text class="s" x="615.0" y="91.0" text-anchor="middle">pisipildid/</text>
+<text class="s" x="345" y="140" text-anchor="middle">Kui pilte pole, ei tööta midagi. 1000 pilti korraga: 1000 funktsiooni korraga.</text>
+</svg>
+<figcaption>Joonis 3.4. Sündmus käivitab funktsiooni (Talvik, 2026).</figcaption>
+</figure>
+
+??? note "Tabel 3.2. Masin, konteiner ja funktsioon"
+    | | EC2 masin | Konteiner (ECS Fargate) | Funktsioon (Lambda) |
+    |---|---|---|---|
+    | Mida annad | masina ja operatsioonisüsteemi | konteineri image'i | koodi |
+    | Kes paikab operatsioonisüsteemi | sina | AWS | AWS |
+    | Kaua võib töötada | lõputult | lõputult | kuni 15 minutit ühe käivituse kohta |
+    | Kui päringuid pole | maksab edasi | maksab, kui konteiner töötab | ei maksa |
+    | Järsk koormus | lisa masinaid (Auto Scaling) | lisa konteinereid | AWS käivitab ise rohkem koopiaid |
+    | Esimese päringu viivitus | ei ole | ei ole | külmkäivitus, kuni sekund |
+    | Sobib | vana tarkvara, pidev koormus, erinõuded | veebirakendus, API, DevOps Lite rakendus | sündmused, automaatika, kõikuv koormus |
+    | Azure | Virtual Machines | Container Apps | Functions |
+    | Google Cloud | Compute Engine | Cloud Run | Cloud Run functions |
+
+**Külmkäivitus** (cold start) tähendab, et kui funktsiooni pole mõnda aega kasutatud, peab pakkuja selle enne esimest päringut käivitama ja see võtab kuni sekundi. Lambda piirangud, näiteks 15 minutit ja mälu, on kirjas [Lambda kvootides](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). Pikk arvutus, pidevalt koormatud teenus või tarkvara, mis vajab kindlat operatsioonisüsteemi, sobivad paremini masinasse või konteinerisse.
+
+??? question "Olukord: kolm ülesannet"
+    Milline variant sobib igale ülesandele: masin, konteiner või funktsioon?
+
+    1. Igal öösel kell 2 tuleb kustutada S3-st üle 30 päeva vanad logid.
+    2. Ettevõtte raamatupidamistarkvara, mis töötab ainult Windows Serveris.
+    3. Kooli veebipood, mida kasutatakse ainult septembris.
+
+    ??? success "Vastus"
+        1. Funktsioon. Töö kestab sekundeid, ülejäänud aja ei maksa midagi. Lihtsamal juhul teeb sama S3 elutsükli reegel ilma koodita.
+        2. Masin. Tarkvara vajab kindlat operatsioonisüsteemi.
+        3. Funktsioon või konteiner. Kümme kuud aastas on koormus peaaegu null ja serverita lahendus ei maksa siis peaaegu midagi.
+
 ## 4. Kolm suurt pakkujat
 
 **Amazon Web Services** alustas 2006. aastal salvestusteenusega S3 ja virtuaalmasinatega EC2 ning on kõige vanem ja suurim pakkuja. **Microsoft Azure** tuli turule 2010. aastal ja on tugev ettevõtetes, mis kasutavad juba Windowsi serverit, Active Directoryt ja Microsoft 365. **Google Cloud** alustas 2008. aastal rakenduste platvormiga App Engine ning on tuntud andmeanalüüsi, masinõppe ja Kubernetese poolest, sest Kubernetes sündis Google'is.
@@ -369,6 +470,7 @@ Igas regioonis on konto loomisel olemas **vaikimisi VPC** (default VPC): igas ts
     | Pilv | Iseteenindus, ligipääs võrgu kaudu, ühine varu, kiire elastsus, mõõdetud kasutus |
     | Oma serveriruum ja pilv | Ostukulu ette ja täielik kontroll või kasutuse järgi arve ja jagatud vastutus |
     | IaaS, PaaS, SaaS | Mida rohkem haldab pakkuja, seda vähem saad ise valida |
+    | Serverita | Maksad tehtud töö eest ja masinat ei näe. Funktsioon käivitub sündmuse peale |
     | AWS, Azure, Google Cloud | Samad põhiteenused eri nimedega |
     | Regioon ja AZ | Regioonid on eraldi, tsoonid regiooni sees kaitsevad andmekeskuse rikke eest |
     | Kulu | Töötav masin, ketas, avalik IP ja andmeliiklus. Kustutatud ressurss ei maksa |
