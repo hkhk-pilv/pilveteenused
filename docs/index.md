@@ -38,7 +38,7 @@ Igas kohtumises on 4 akadeemilist tundi: lühike loeng (45–60 min) ja praktiku
 
 **Praktikum, konsoolis.** Konto turvamine: MFA, IAM-administraator, kuluhoiatus. Veebiserver user data skriptiga, turvagrupp pordiga 80, IAM-roll ja Session Manager ilma SSH-võtmeta. Ketta snapshot. Masin jääb alles ja seisatakse.
 
-**Iseseisev töö.** Joonista, mis su kontol praegu on ja kuidas osad on seotud. AWS Cloud Practitioner Essentials moodulid 1–3. Lõputöö: vali rakendus, mille arhitektuuri kursuse jooksul kirjeldad.
+**Iseseisev töö.** Joonista, mis su kontol praegu on ja kuidas osad on seotud. AWS Cloud Practitioner Essentials moodulid 1–3. Google Skillsis tasuta labor, kus teed Compute Engine'i masina ajutises Google Cloudi projektis, ja Microsoft Learnis Azure'i põhimõistete moodul. Lõputöö: vali rakendus, mille arhitektuuri kursuse jooksul kirjeldad.
 
 ??? abstract "Õpiväljundid"
     - selgitad pilve omadusi, teenusemudeleid ja jagatud vastutust;
@@ -94,7 +94,7 @@ Igas kohtumises on 4 akadeemilist tundi: lühike loeng (45–60 min) ja praktiku
 
 **Praktikum, OpenTofu.** K1–K3 ressursid imporditakse koodi, kuni `tofu plan` ütleb `No changes`. Andmebaas ja koormusjaotur kirjutatakse koodi ja luuakse uuesti. Muudatus tehakse koodis, käsitsi tehtud muudatus leitakse triivina. GitHub Actions teeb pull requestis plaani ja `main` harus rakendab.
 
-**Iseseisev töö.** Kodutöö: test- ja toodangukeskkond samast koodist muutujatega. Lõputöö: taristu kood või selle olulisim osa.
+**Iseseisev töö.** Kodutöö: sama veebiserver OpenTofu koodina Azure'is (`azurerm`) ja Google Cloudis (`google`): võrk, tulemüür, masin ja käivitusskript, `tofu validate` õnnestub. Kui sul on Azure'i või Google Cloudi ligipääs (Azure for Students, Google Skillsi labor), rakenda kood seal ja kustuta. Lõputöö: taristu kood või selle olulisim osa.
 
 ??? abstract "Õpiväljundid"
     - impordid käsitsi loodud ressursid OpenTofu koodi ja oleku;
