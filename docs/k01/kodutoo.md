@@ -6,7 +6,7 @@ tags:
 
 # Kodutöö: pilve mõisted kolme pakkuja juures
 
-Praktikumis tegid veebiserveri AWS-is. Kodus loed, kuidas sama asja kirjeldavad kolm pakkujat, joonistad oma konto ja valid rakenduse lõputöö jaoks.
+Praktikumis tegid veebiserveri AWS-is. Kodus loed, kuidas sama asja kirjeldavad kolm pakkujat, joonistad oma konto ja vaatad oma konto üle.
 
 ## Osa 1 · Pakkujate kursused
 
@@ -25,17 +25,17 @@ Joonista, mis su kontol praegu on: masin, turvagrupp, roll, ketas ja snapshot. M
 ??? tip "Vihje: mida joonisel peab olema"
     Brauser, turvagrupp `veeb-sg` pordiga 80, masin `veeb-1`, roll `veeb-roll`, ketas ja snapshot `veeb-1-k1`, Session Manager. Lisa iga osa juurde, kas see maksab seisatud masina ajal.
 
-## Osa 3 · Lõputöö rakendus
+## Osa 3 · Konto ülevaatus
 
-Vali rakendus, mille arhitektuuri kursuse jooksul kirjeldad: näiteks e-pood, broneerimissüsteem, kooli õppeinfosüsteem või sinu töökoha rakendus. Kirjuta faili `loputoo/01-rakendus.md`:
+Kontrolli, et konto on turvaline ja midagi ei maksa ootamatult:
 
-- mida rakendus teeb ja kes seda kasutab;
-- mitu kasutajat ja kui palju andmeid umbes on;
-- mis juhtub, kui rakendus on tund aega maas;
-- millised andmed on isikuandmed.
+- root-kasutajal on MFA ja sisse logid IAM-kasutajaga `admin`;
+- **Budgets** all on kuluhoiatus;
+- **EC2 → Instances** all on ainult `veeb-1` olekus **Stopped**;
+- **Billing and Cost Management** näitab, kui palju krediiti on kulunud.
 
 ## Töö esitamine
 
-Repositooriumis on `kodu/k01-joonis.png` ja `loputoo/01-rakendus.md`.
+Repositooriumis on `kodu/k01-joonis.png`.
 
 Tulemuse näed Classroom 50-s.

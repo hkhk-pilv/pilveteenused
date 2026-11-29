@@ -23,15 +23,15 @@ Kursuse maht on 4 EKAP ehk 104 tundi: 24 tundi kontaktõpet (6 kohtumist, igaük
 ??? note "Tabel 1. Töömaht kohtumiste kaupa"
     | | Klassis 180 min | Iseseisev töö |
     |---|---|---|
-    | K1 · Pilv ja esimene server | loeng 50, praktikum 1 60, loeng 2 20, praktikum 2 algus 40, kokkuvõte 10 | 14 h |
+    | K1 · Pilv ja esimene server | loeng 50, praktikum 1 60, loeng 2 20, praktikum 2 algus 40, kokkuvõte 10 | 13 h |
     | K2 · Salvestus ja andmebaasid | loeng 50, praktikum 120, kokkuvõte 10 | 13 h |
     | K3 · Võrk ja käideldavus | loeng 50, praktikum 120, kokkuvõte 10 | 13 h |
     | K4 · Azure | loeng 60, praktikum 110, kokkuvõte 10 | 13 h |
     | K5 · Käsurida ja kood | loeng 45, praktikum 125, kokkuvõte 10 | 14 h |
-    | K6 · Opereerimine ja valik | loeng 40, praktikum 80, lõputööde esitlused 60 | 13 h |
+    | K6 · Opereerimine ja valik | loeng 50, praktikum 120, kokkuvõte ja lõpuülesande tutvustus 10 | 14 h |
     | Kokku | 24 akadeemilist tundi | 80 h |
 
-    Loengus räägitakse põhiosad, ülejäänud loengu osad loed kodus. Praktikum, mis klassis pooleli jääb, lõpetatakse iseseisva töö ajal. Iseseisev töö on arvestatud järgmise kohtumiseni, K6 järel lõpetatakse lõputöö.
+    Loengus räägitakse põhiosad, ülejäänud loengu osad loed kodus. Praktikum, mis klassis pooleli jääb, lõpetatakse iseseisva töö ajal. Iseseisev töö on arvestatud järgmise kohtumiseni, K6 järel tehakse lõpuülesanne.
 
 Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on lahendatud Azure'is ja Google Cloudis ([Kolm pilve kõrvuti](kolm-pilve.md)).
 
@@ -53,7 +53,7 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 
 **Praktikum, konsoolis.** Konto turvamine: MFA, IAM-administraator, kuluhoiatus. Veebiserver user data skriptiga, turvagrupp pordiga 80, IAM-roll ja Session Manager ilma SSH-võtmeta. Ketta snapshot. Masin jääb alles ja seisatakse.
 
-**Iseseisev töö, 14 h.** Praktikum 2 lõpetamine (2 h). Loengu osad 4–7 lugemine (2 h). Joonis oma kontost (1 h). AWS Cloud Practitioner Essentials moodulid 1–3 (4 h). Google Skillsi labor Compute Engine'iga ja Microsoft Learni pilve põhimõistete moodul (2 h). Konto ülevaatus: MFA, kuluhoiatus, kustutamata ressursid (1 h). Lõputöö: rakendus ja nõuded (2 h).
+**Iseseisev töö, 13 h.** Praktikum 2 lõpetamine (2 h). Loengu osad 4–7 lugemine (3 h). Joonis oma kontost (1 h). AWS Cloud Practitioner Essentials moodulid 1–3 (4 h). Google Skillsi labor Compute Engine'iga ja Microsoft Learni pilve põhimõistete moodul (2 h). Konto ülevaatus: MFA, kuluhoiatus, kustutamata ressursid (1 h).
 
 ??? abstract "Õpiväljundid"
     - selgitad pilve omadusi, teenusemudeleid ja jagatud vastutust;
@@ -67,7 +67,7 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 
 **Praktikum, konsoolis.** S3 ämber rakenduse failidele ja varukoopiatele, versioonid, kustutatud faili taastamine, elutsükli reegel. RDS PostgreSQL, veebiserver ühendub sellega, parool Parameter Store'is, masina roll saab seda lugeda. Andmebaasi snapshot ja kustutamine tunni lõpus. Lambda, mis teeb ämbrisse laaditud pildist pisipildi.
 
-**Iseseisev töö, 13 h.** Praktikumi lõpetamine (2 h). Loengu lugemine ning Azure'i ja Google Cloudi salvestuse vasted (2 h). Kodutöö: varundusskript, mis laadib logid S3-sse, ja elutsükli reegel (3 h). Cloud Practitioner Essentials moodulid 4–5 (4 h). Lõputöö: andmed ja varundus (2 h).
+**Iseseisev töö, 13 h.** Praktikumi lõpetamine (2 h). Loengu lugemine ning Azure'i ja Google Cloudi salvestuse vasted (3 h). Kodutöö: varundusskript, mis laadib logid S3-sse, ja elutsükli reegel (4 h). Cloud Practitioner Essentials moodulid 4–5 (4 h).
 
 ??? abstract "Õpiväljundid"
     - valid andmete jaoks sobiva salvestusviisi ja andmebaasi;
@@ -81,7 +81,7 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 
 **Praktikum, konsoolis.** Oma VPC kahe tsooniga. Veebiserver kolib uude VPC-sse, teine server teise tsooni, mõlemad Session Manageriga. Application Load Balancer ja tervisekontroll. Ühe serveri peatamise katse: leht töötab edasi. Koormusjaotur kustutatakse tunni lõpus.
 
-**Iseseisev töö, 13 h.** Praktikumi lõpetamine (2 h). Loengu lugemine ning Azure'i ja Google Cloudi võrgu vasted (2 h). Kodutöö: võrgu joonis ja turvagruppide tabel oma rakendusele (3 h). Cloud Practitioner Essentials moodulid 6–7 (3 h). Lõputöö: võrk ja käideldavus (3 h).
+**Iseseisev töö, 13 h.** Praktikumi lõpetamine (2 h). Loengu lugemine ning Azure'i ja Google Cloudi võrgu vasted (3 h). Kodutöö: võrgu joonis ja turvagruppide tabel K3 rakendusele (3 h). Google Skillsi labor VPC võrguga (2 h). Cloud Practitioner Essentials moodulid 6–7 (3 h).
 
 ??? abstract "Õpiväljundid"
     - joonistad ja selgitad kahe tsooniga võrgu avaliku ja privaatse osaga;
@@ -95,7 +95,7 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 
 **Praktikum, Azure'i portaalis ja Cloud Shellis.** Õpetaja Azure'i tellimuses on igal õppijal oma ressursirühm ja külaliskasutaja ([Entra B2B](https://learn.microsoft.com/entra/external-id/what-is-b2b)). Ressursirühma tehakse sama veebiserver nagu K1-s: VNet, NSG pordiga 80, Linuxi VM `custom data` skriptiga ja hallatud identiteet. Sama rakendus App Service'is ilma masinata. Võrdlustabel: mis on AWS-is ja Azure'is sama, mis erineb. Lõpus kustutatakse kogu ressursirühm ühe käsuga.
 
-**Iseseisev töö, 13 h.** Microsoft Learni õpitee [Azure Fundamentals: Describe Azure architecture and services](https://learn.microsoft.com/training/paths/azure-fundamentals-describe-azure-architecture-services/) (5 h). Praktikumi lõpetamine (2 h). Kodutöö: sama veebiserver Azure CLI (`az`) käskudega (3 h). Hübriidpilve lugemine (1 h). Lõputöö: kas ja miks sobiks rakendusele Azure (2 h).
+**Iseseisev töö, 13 h.** Microsoft Learni õpitee [Azure Fundamentals: Describe Azure architecture and services](https://learn.microsoft.com/training/paths/azure-fundamentals-describe-azure-architecture-services/) (6 h). Praktikumi lõpetamine (2 h). Kodutöö: sama veebiserver Azure CLI (`az`) käskudega (3 h). Hübriidpilve ja Microsoft 365 lugemine (2 h).
 
 ??? abstract "Õpiväljundid"
     - selgitad Azure'i tenanti, tellimuse ja ressursirühma rolli ning võrdled neid AWS-i kontoga;
@@ -109,7 +109,7 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 
 **Praktikum, CLI, SSM ja OpenTofu.** K1–K3 taristu ülevaade CLI-ga ja sildid. Käsk mitmes masinas korraga Run Commandiga. Ressursid imporditakse OpenTofu koodi, kuni `tofu plan` ütleb `No changes`. Andmebaas ja koormusjaotur kirjutatakse koodi ja luuakse uuesti. Käsitsi tehtud muudatus leitakse triivina. GitHub Actionsi tarne seadistus algab klassis ja lõpetatakse kodus.
 
-**Iseseisev töö, 14 h.** Praktikumi lõpetamine: GitHub Actions teeb pull requestis plaani ja `main` harus rakendab, ilma püsiva võtmeta (4 h). Kodutöö: K4 Azure'i veebiserver OpenTofu koodina (`azurerm`), `tofu validate` õnnestub (3 h). Cloud Practitioner Essentials ülejäänud moodulid (2 h). Lõputöö: taristu kood, kuukulu kolmes pilves ja esitlus (5 h). Lisaülesanne: Lambda, mis õhtul peatab masinad sildiga `Keskkond=test`.
+**Iseseisev töö, 14 h.** Praktikumi lõpetamine: GitHub Actions teeb pull requestis plaani ja `main` harus rakendab, ilma püsiva võtmeta (4 h). Kodutöö: K4 Azure'i veebiserver OpenTofu koodina (`azurerm`), `tofu validate` õnnestub (3 h). Lambda, mis õhtul peatab masinad sildiga `Keskkond=test` (2 h). Cloud Practitioner Essentials ülejäänud moodulid (3 h). Loengu lugemine (2 h).
 
 ??? abstract "Õpiväljundid"
     - leiad ja muudad ressursse AWS CLI-ga ja käivitad käsu mitmes masinas korraga ilma SSH-ta;
@@ -121,9 +121,9 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 
 **Loeng.** CloudWatchi mõõdikud, logid ja alarmid, CloudTrail. Intsidendi käsitlus. Varundus 3-2-1, AWS Backup, RPO ja RTO, taaste teise regiooni. Kulu: Budgets, Cost Explorer, sildid, õige suurus, hinnamudelid. Vastavus: GDPR, andmete asukoht. Kolme pakkuja võrdlus ja algtaseme sertifikaadid.
 
-**Praktikum, 80 min.** Alarm CPU ja lehe kättesaadavuse kohta, teavitus e-postile SNS-iga. Vea leidmine logidest. Rikkeharjutus: kogu taristu luuakse koodist teise regiooni ja andmebaas taastatakse varukoopiast, aeg mõõdetakse. Lõpus `tofu destroy`. **Lõputööde esitlused, 60 min:** igaüks 3–4 minutit, joonis, valik ja kuukulu.
+**Praktikum.** Alarm CPU ja lehe kättesaadavuse kohta, teavitus e-postile SNS-iga. Vea leidmine logidest. Rikkeharjutus: kogu taristu luuakse koodist teise regiooni ja andmebaas taastatakse varukoopiast, aeg mõõdetakse. Lõpus `tofu destroy` ja kontroll, et kontole ei jäänud midagi.
 
-**Iseseisev töö, 13 h.** Lõputöö parandamine esitlusel saadud tagasiside järgi ja lõplik esitamine (6 h). Sertifikaadi proovieksam ja kordamine: Cloud Practitioner, AZ-900 või Cloud Digital Leader (5 h). Konto koristus ja kontroll, et midagi ei maksa (1 h). Eneseanalüüs (1 h).
+**Iseseisev töö, 14 h.** Lõpuülesanne (6 h). Sertifikaadi proovieksam ja kordamine: Cloud Practitioner, AZ-900 või Cloud Digital Leader (6 h). Konto koristus ja kontroll, et midagi ei maksa (1 h). Eneseanalüüs (1 h).
 
 ??? abstract "Õpiväljundid"
     - seadistad mõõdikud, logid ja alarmi ning leiad logidest vea põhjuse;
@@ -131,22 +131,18 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
     - arvutad rakenduse kuukulu kolmes pilves ja leiad kokkuhoiu võimalused;
     - põhjendad pakkuja valikut tehniliste ja mittetehniliste kriteeriumide järgi.
 
-## Lõputöö
+## Lõpuülesanne
 
-Lõputöös kirjeldad ühe rakenduse arhitektuuri pilves. Iga kohtumise järel lisad ühe osa:
+Lõpuülesanne on lühike ja tehakse pärast K6. Võta K1–K3 veebirakendus, mille tegid AWS-is, ja kirjuta ühele lehele:
 
-1. rakendus ja nõuded (K1);
-2. andmed ja varundus (K2);
-3. võrk ja käideldavus (K3);
-4. Azure'i sobivus (K4);
-5. igapäevane haldus ja taristu kood (K5);
-6. jälgimine, taasteplaan, kuukulu AWS-is, Azure'is ja Google Cloudis ning pakkuja valik (K6).
-
-Esitled tööd K6-s.
+- joonis: millised teenused rakenduses on ja kuidas päring liigub;
+- iga teenuse juures üks lause, miks just see teenus;
+- kuukulu AWS-is ja Azure'is hinnakalkulaatoriga, ekraanipilt või link;
+- kumba pakkujat soovitaksid ja miks, 3–5 lauset.
 
 ## Iseseisev töö
 
-Kursusel on 80 tundi iseseisvat tööd, umbes 13 tundi kohtumise kohta (tabel 1). Lõputöö võtab sellest umbes 20 tundi ja pakkujate kursused umbes 20 tundi. Pakkujate tasuta kursused: [AWS Skill Builder](https://skillbuilder.aws/), [Microsoft Learn](https://learn.microsoft.com/training/) ja [Google Skills](https://www.skills.google/). Need valmistavad ette algtaseme sertifikaatideks: AWS Certified Cloud Practitioner, Microsoft Azure Fundamentals (AZ-900) ja Google Cloud Digital Leader.
+Kursusel on 80 tundi iseseisvat tööd, umbes 13 tundi kohtumise kohta (tabel 1). Pakkujate kursused võtavad sellest umbes 25 tundi ja lõpuülesanne 6 tundi. Pakkujate tasuta kursused: [AWS Skill Builder](https://skillbuilder.aws/), [Microsoft Learn](https://learn.microsoft.com/training/) ja [Google Skills](https://www.skills.google/). Need valmistavad ette algtaseme sertifikaatideks: AWS Certified Cloud Practitioner, Microsoft Azure Fundamentals (AZ-900) ja Google Cloud Digital Leader.
 
 ## Keskkond
 
