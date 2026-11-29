@@ -351,6 +351,20 @@ Laadi fail `02-ssm.txt` oma repositooriumi kausta `logid` (**Add file → Upload
 - lisaketas `/andmed` (käsk `df -h /andmed`);
 - jaoturi päringutest kaks erinevat hostinime, mis algavad `ip-`.
 
+
+Repositooriumi teeb Classroom 50, kui võtad ülesande vastu. Aadressi leiad GitHubis nupu **Code** alt. Faili saad repositooriumi kahel viisil: GitHubi veebis **Add file → Upload files** või käsurealt:
+
+```bash
+git clone <sinu-repositooriumi-aadress> k01
+cd k01
+cp ~/Downloads/02-ssm.txt logid/
+git add logid/02-ssm.txt
+git commit -m "K1: 02-ssm.txt"
+git push
+```
+
+Automaatkontroll käivitub iga push'i järel.
+
 Tulemuse näed Classroom 50-s.
 
 ## Lisaülesanded

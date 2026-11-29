@@ -309,6 +309,20 @@ Ava **Billing and Cost Management → Free plan** ja vaata, kui palju krediiti k
 
 Ava oma repositoorium GitHubis, kaust `logid`, **Add file → Upload files** ja lohista sinna ekraanipilt nimega `01-masinad.png`.
 
+
+Repositooriumi teeb Classroom 50, kui võtad ülesande vastu. Aadressi leiad GitHubis nupu **Code** alt. Faili saad repositooriumi kahel viisil: GitHubi veebis **Add file → Upload files** või käsurealt:
+
+```bash
+git clone <sinu-repositooriumi-aadress> k01
+cd k01
+cp ~/Downloads/01-masinad.png logid/
+git add logid/01-masinad.png
+git commit -m "K1: 01-masinad.png"
+git push
+```
+
+Automaatkontroll käivitub iga push'i järel.
+
 Tulemuse näed Classroom 50-s.
 
 ## Lisaülesanded
