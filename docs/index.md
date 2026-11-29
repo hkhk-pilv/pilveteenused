@@ -91,7 +91,7 @@ Kursus on 4 EKAP ehk 104 tundi: kuus kohtumist, igaüks 4 akadeemilist tundi, ja
 <line class="a" x1="564" y1="71" x2="573" y2="71" marker-end="url(#lxa)"/>
 <rect class="bad" x="575" y="40" width="102" height="62" rx="6"/><text class="b" x="626.0" y="68.0" text-anchor="middle">K6 · jälgimine</text><text class="s" x="626.0" y="84.0" text-anchor="middle">kulu, valik</text>
 <line class="a" x1="10" y1="122" x2="337" y2="122"/>
-<text class="s" x="173" y="140" text-anchor="middle">1 · ehitad käsitsi, hiirega</text>
+<text class="s" x="173" y="140" text-anchor="middle">1 · ehitad veebikonsoolis</text>
 <line class="a d" x1="349" y1="122" x2="450" y2="122"/>
 <text class="s" x="400" y="140" text-anchor="middle">2 · võrdled</text>
 <line class="a" x1="462" y1="122" x2="676" y2="122"/>

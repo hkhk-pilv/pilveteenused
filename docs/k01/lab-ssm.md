@@ -178,7 +178,7 @@ Ava brauseris `http://<avalik-IP>`. Turvagrupp `veeb-sg` lubab porti 80 juba esi
         - Avalik IP muutus, kui masin oli vahepeal seisatud. Vaata uus aadress vahelehelt **Details**.
         - Vahelehel **Security** peab grupis olema reegel `HTTP`, port 80, allikas `0.0.0.0/0`.
 
-Vali terminalis kogu väljund hiirega, kopeeri (`Ctrl+C`) ja salvesta oma arvutis faili `02-ssm.txt`.
+Märgi terminalis kogu väljund, kopeeri (`Ctrl+C`) ja salvesta oma arvutis faili `02-ssm.txt`.
 
 ### 1.5 Lisaketas kasutusele
 

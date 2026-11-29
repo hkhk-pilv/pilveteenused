@@ -7,7 +7,7 @@ tags:
 
 # Praktikum: esimene masin konsoolis
 
-Täna teed AWS-i konsoolis brauseris hiirega oma esimese virtuaalmasina `veeb-1`. Põhiosas ühtegi käsku ei kirjuta. Vaatad, kust masina saab, millest see koosneb, mida see maksab ja mis juhtub, kui seda seisata. Proovid masina suuruse muutmist, lisaketast ja automaatset taastamist.
+Täna lood AWS-i veebikonsoolis oma esimese virtuaalmasina `veeb-1`. Käsurida põhiosas vaja ei ole. Vaatad, kust masina saab, millest see koosneb, mida see maksab ja mis juhtub, kui seda seisata. Proovid masina suuruse muutmist, lisaketast ja automaatset taastamist.
 
 ## Algseis ja tulemus
 
