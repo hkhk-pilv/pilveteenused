@@ -235,6 +235,60 @@ Kui ettevõttes on juba Windowsi domeen ja Microsoft 365, on Entra ID olemas ja 
     ??? success "Vastus"
         Kui AD on Entra ID-ga sünkroniseeritud ja AWS-i sisselogimine käib Entra ID kaudu, piisab kasutaja blokeerimisest AD-s. Sünkroon viib muudatuse Entra ID-sse ja ligipääs kaob Microsoft 365-st, Azure'ist ja AWS-ist. Eraldi tuleb kontrollida kontosid, mis ei käi Entra ID kaudu, näiteks AWS-i IAM-kasutajaid pääsuvõtmetega.
 
+## Pilve kõrval: Cloudflare ja servavõrgud
+
+Kolme suure kõrval on veebi jaoks oluline veel üks teenuste liik: **servavõrk** (edge network). See on sadade linnade andmekeskustest koosnev võrk, mis on kasutaja ja sinu serveri vahel. Tuntuim sõltumatu pakkuja on **Cloudflare**, suurte pilvede omad on AWS CloudFront, Azure Front Door ja Google Cloud CDN.
+
+Servavõrk teeb kolme asja. **Sisuedastusvõrk** (CDN) hoiab lehe pilte, faile ja lehti vahemälus kasutaja lähedal, nii et leht avaneb kiiresti ka Tokyos, kuigi server on Stockholmis. **Kaitse** peatab ummistusrünnaku (DDoS) ja veebirakenduse tulemüür (WAF) pahatahtlikud päringud enne, kui need serverini jõuavad. **DNS** annab domeeninime järgi aadressi, Cloudflare'i avalik DNS-server on `1.1.1.1` ([Cloudflare'i dokumentatsioon](https://developers.cloudflare.com/fundamentals/), [WAF](https://developers.cloudflare.com/waf/), [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)).
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 295" role="img" aria-label="Kasutajad Tallinnas ja Tokyos saavad lehe lähimast servast vahemälust; rünnak peatatakse servas; päritolu server AWS-is saab ainult päringud, mida vahemälus pole" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<g transform="translate(20,20) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><circle cx="28" cy="13" r="4"/><circle cx="20" cy="11" r="4.5"/><path d="M4 32 c0-8 16-8 16 0 M20 32 c0-8 16-8 16 0 M11 30 c0-9 18-9 18 0"/></g>
+<text class="s" x="40" y="76" text-anchor="middle">Tallinn</text>
+<g transform="translate(20,110) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><circle cx="28" cy="13" r="4"/><circle cx="20" cy="11" r="4.5"/><path d="M4 32 c0-8 16-8 16 0 M20 32 c0-8 16-8 16 0 M11 30 c0-9 18-9 18 0"/></g>
+<text class="s" x="40" y="166" text-anchor="middle">Tokyo</text>
+<g transform="translate(20,200) scale(1)" stroke="#c62828" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4 l-12 18 h9 l-3 14 l12-18 h-9z"/></g>
+<text class="s" x="40" y="256" text-anchor="middle">rünnak</text>
+<rect class="hi" x="150" y="25" width="150" height="50" rx="6"/><text class="b" x="225.0" y="47.0" text-anchor="middle">Serv Helsingis</text><text class="s" x="225.0" y="63.0" text-anchor="middle">vahemälu</text>
+<rect class="hi" x="150" y="115" width="150" height="50" rx="6"/><text class="b" x="225.0" y="137.0" text-anchor="middle">Serv Tokyos</text><text class="s" x="225.0" y="153.0" text-anchor="middle">vahemälu</text>
+<rect class="bad" x="150" y="205" width="150" height="50" rx="6"/><text class="b" x="225.0" y="227.0" text-anchor="middle">Serv</text><text class="s" x="225.0" y="243.0" text-anchor="middle">DDoS ja WAF peatavad</text>
+<line class="a" x1="62" y1="45" x2="148" y2="50" marker-end="url(#lxa)"/>
+<line class="a" x1="62" y1="135" x2="148" y2="140" marker-end="url(#lxa)"/>
+<line class="a" x1="62" y1="225" x2="148" y2="230" marker-end="url(#lxa)"/>
+<rect class="box" x="140" y="10" width="170" height="255" rx="10" style="fill:none;stroke-dasharray:5 4"/>
+<text class="s" x="225" y="285" text-anchor="middle">Cloudflare, CloudFront, Front Door</text>
+<line class="a" x1="300" y1="50" x2="478" y2="120" marker-end="url(#lxa)"/>
+<line class="a" x1="300" y1="140" x2="478" y2="140" marker-end="url(#lxa)"/>
+<text class="s" x="390" y="112" text-anchor="middle">ainult see, mida</text>
+<text class="s" x="390" y="128" text-anchor="middle">vahemälus pole</text>
+<g transform="translate(480,105) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="24" height="8" rx="1"/><rect x="8" y="16" width="24" height="8" rx="1"/><rect x="8" y="26" width="24" height="8" rx="1"/><path d="M12 10 h2 M12 20 h2 M12 30 h2"/></g>
+<rect class="ok" x="530" y="100" width="150" height="70" rx="6"/><text class="b" x="605.0" y="132.0" text-anchor="middle">Päritolu</text><text class="s" x="605.0" y="148.0" text-anchor="middle">veeb-1 AWS-is</text>
+<text class="s" x="580" y="210" text-anchor="middle">Päritolu aadressi kasutajad ei näe.</text>
+<text class="s" x="580" y="226" text-anchor="middle">Rünnak jõuab ainult servani.</text>
+</svg>
+<figcaption>Joonis 4. Servavõrk kasutaja ja serveri vahel (Talvik, 2026).</figcaption>
+</figure>
+
+Cloudflare pakub ka arendajale teenuseid: **Workers** on serverita funktsioonid, mis töötavad servas kasutaja lähedal, ja **R2** on S3-ga ühilduv objektisalvestus, kus andmete väljaviimise eest ei maksa ([Workers](https://developers.cloudflare.com/workers/), [R2](https://developers.cloudflare.com/r2/)). Tasuta plaan sobib väikesele veebilehele, seepärast kasutavad Cloudflare'i paljud Eesti ettevõtted ja koolid oma lehe ees ka siis, kui server on mujal.
+
+??? note "Tabel 9. Servavõrgu teenused"
+    | Mida vajad | Cloudflare | AWS | Azure | Google Cloud |
+    |---|---|---|---|---|
+    | Sisuedastusvõrk | CDN | CloudFront | Front Door | Cloud CDN |
+    | DNS | Cloudflare DNS | Route 53 | Azure DNS | Cloud DNS |
+    | Ummistusrünnaku kaitse | DDoS Protection | Shield | DDoS Protection | Cloud Armor |
+    | Veebirakenduse tulemüür | WAF | AWS WAF | Front Door WAF | Cloud Armor |
+    | Funktsioon kasutaja lähedal | Workers | Lambda@Edge, CloudFront Functions | Front Door Rules | Cloud CDN edge |
+    | Objektisalvestus | R2 | S3 | Blob Storage | Cloud Storage |
+
+??? question "Kontrolli ennast"
+    Ettevõtte veebileht on Stockholmi regioonis. Pärast reklaamikampaaniat tuleb külastajaid kogu maailmast ja server jääb aeglaseks. Mida aitaks servavõrk ja mida mitte?
+
+    ??? success "Vastus"
+        Servavõrk teenindab pildid, failid ja muutumatud lehed vahemälust ning server saab palju vähem päringuid. Sisselogimine, ostukorv ja muud iga kasutaja jaoks erinevad päringud lähevad ikka serverisse. Nende jaoks on vaja rohkem servereid või paremat andmebaasi.
+
 ## Kuidas valida
 
 Kõik kolm sobivad tavalise veebirakenduse jaoks. Valiku teevad tavaliselt muud asjad kui tehnika: mida ettevõte juba kasutab, kus on vajalik regioon, mida oskavad töötajad ja milline on hind. Microsoft 365 ja Active Directoryga ettevõttele on Azure lihtsam. Andmeanalüüsi ja BigQuery pärast valitakse sageli Google Cloud. AWS-is on kõige rohkem teenuseid ja kõige rohkem juhendeid ning näiteid.
