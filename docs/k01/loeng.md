@@ -20,7 +20,7 @@ Kooli või ettevõtte serveriruumis teeb virtuaalmasina tavaliselt administraato
     - arvutad, mis maksab sama masina puhul, kui see töötab, seisab või on kustutatud.
 
 !!! tip "Klassis ja kodus"
-    Klassis räägime osad 1, 3, 5 ja 8. Osad 2, 4, 6, 7, 9, 10 ja 11 loe kodus enne järgmist kohtumist.
+    Klassis räägime osad 1, 3, 5 ja 8. Osad 2, 4, 6, 7 ja 9–12 loe kodus enne järgmist kohtumist.
 
 ## 1. Mis on pilv ja mis ei ole
 
@@ -1130,7 +1130,53 @@ Litsentse saab sageli pilve kaasa võtta (**BYOL**, bring your own license): nä
     ??? success "Vastus"
         Rehost: masinad kolitakse samal kujul. Hiljem, kui kõik töötab, saab neid järk-järgult muuta, näiteks andmebaasi RDS-i viia (replatform).
 
-## 11. Pilv ühel pildil
+## 11. Andmed, seadused ja rollid
+
+*Kodus.*
+
+### Isikuandmed ja seadused
+
+Kui pilves on isikuandmed, kehtib ELi isikuandmete kaitse üldmäärus **GDPR** ([GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)). Isikuandmeid võib hoida ainult nii kaua, kui eesmärgiks vaja, ja inimene võib nõuda oma andmete kustutamist ([GDPR artikkel 5](https://gdpr-info.eu/art-5-gdpr/)). Andmed võivad olla ELi regioonis, näiteks Stockholmis. EList välja viimiseks on vaja lisatagatisi. Eestis teeb järelevalvet [Andmekaitse Inspektsioon](https://www.aki.ee/).
+
+Pilvepakkuja on **volitatud töötleja**: ta hoiab andmeid kliendi nimel ja tema lepingu järgi. Vastutus selle eest, milliseid andmeid koguda, kui kaua hoida ja kes neid näeb, jääb kliendile ([AWS ja GDPR](https://aws.amazon.com/compliance/gdpr-center/), [Microsoft ja GDPR](https://learn.microsoft.com/compliance/regulatory/gdpr)). Raamatupidamise andmeid peab aga seaduse järgi hoidma seitse aastat, nii et mõnikord on säilitamise tähtaeg pikk ja mõnikord lühike.
+
+??? question "Kontrolli ennast"
+    Kooli õppeinfosüsteemi varukoopiad on S3-s. Lõpetanud õpilane nõuab oma andmete kustutamist. Mida tuleb lisaks põhiandmebaasile kontrollida?
+
+    ??? success "Vastus"
+        Varukoopiaid, logisid ja teste, kus võivad olla sama inimese andmed. Selleks seatakse varukoopiatele elutsükli reegel, mis kustutab vanad koopiad ise (K2).
+
+### Sõltuvus pakkujast
+
+Mida rohkem kasutad pakkuja omapäraseid teenuseid, seda raskem on hiljem mujale kolida. Seda nimetatakse **sõltuvuseks pakkujast** (vendor lock-in). Virtuaalmasin, konteiner ja PostgreSQL liiguvad pilvede vahel kergesti, DynamoDB, Lambda ja pakkuja tehisaru teenused raskelt. Sõltuvust vähendavad avatud standardid, konteinerid ja OpenTofu (K5).
+
+### Rollid pilves
+
+Pilvesüsteemi teeb ja hoiab tavaliselt mitu inimest:
+
+??? note "Tabel 11.1. Rollid"
+    | Roll | Mida teeb |
+    |---|---|
+    | Pilvearhitekt | valib teenused ja joonistab arhitektuuri |
+    | Pilveinsener, süsteemiadministraator | ehitab ja haldab taristut, varundab, paikab |
+    | DevOps-insener | automatiseerib tarne ja taristu koodina |
+    | Turbespetsialist | seadistab õigused, kontrollib logisid ja vastavust |
+    | Andmeinsener | ehitab andmevoogusid ja analüütikat |
+    | Kuluhaldur (FinOps) | jälgib kulu ja otsib kokkuhoidu |
+
+Selle kursuse praktikumid on süsteemiadministraatori ja pilveinseneri töö.
+
+### Näited ettevõtetest
+
+Pakkujad kirjeldavad oma klientide lugusid. Kolm näidet:
+
+- **NerdWallet** kolis rahandusrakenduse AWS-i ja vähendas serverite kulu ([AWS](https://aws.amazon.com/solutions/case-studies/nerdwallet-case-study/));
+- **Lush** kolis e-poe Google Cloudi enne jõulumüüki ([Google Cloud](https://cloud.google.com/customers/lush));
+- teisi lugusid leiad [AWS-i klientide](https://aws.amazon.com/solutions/case-studies/) lehelt.
+
+Lugusid lugedes pane tähele, miks valiti just see pakkuja: hind, olemasolevad oskused, teenused või kiirus.
+
+## 12. Pilv ühel pildil
 
 *Kodus.*
 
@@ -1177,7 +1223,7 @@ Pilve valikul on neli kihti. Kõigepealt nõuded: mida rakendus vajab, kui palju
 <rect class="box" x="427" y="410" width="122" height="30" rx="6"/><text class="b" x="488.0" y="430.0" text-anchor="middle">DigitalOcean</text>
 <rect class="box" x="556" y="410" width="122" height="30" rx="6"/><text class="b" x="617.0" y="430.0" text-anchor="middle">Telia</text>
 </svg>
-<figcaption>Joonis 11.1. Pilv ühel pildil (Talvik, 2026).</figcaption>
+<figcaption>Joonis 12.1. Pilv ühel pildil (Talvik, 2026).</figcaption>
 </figure>
 
 ??? abstract "Kokkuvõte"
