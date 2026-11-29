@@ -858,6 +858,8 @@ Andmekeskused kasutavad palju elektrit. Rahvusvahelise Energiaagentuuri hinnangu
     | Levira | kolm andmekeskust, neist kaks Tallinnas | [levira.com](https://levira.com/) |
     | Elisa, Zone, DataHouse | serverid, pilv ja veebimajutus | [elisa.ee](https://www.elisa.ee/), [zone.ee](https://www.zone.ee/), [datahouse.ee](https://www.datahouse.ee/) |
 
+    Kõik Tallinna andmekeskused koos aadresside ja kaardiga on kataloogis [Inflect: Data Centers in Tallinn](https://inflect.com/datacenters/emea/estonia/tallinn).
+
 Andmekeskusi võrreldakse standardite järgi. **Tier I–IV** näitab, kui palju varusüsteeme on: Tier III andmekeskust saab hooldada ilma teenust peatamata ja Tier IV talub ka ühe süsteemi riket ([Uptime Institute](https://uptimeinstitute.com/tiers)). **N+1** või **N+2** tähendab, et vajalikule hulgale seadmetele (N) on lisatud üks või kaks varuseadet. **EN 50600** on Euroopa andmekeskuste standard ja **ISO 27001** infoturbe juhtimise standard. Eesti jahe kliima, taastuvenergia ja head ühendused naaberriikidega teevad Eestist andmekeskustele sobiva koha.
 
 Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioonitehnoloogia Keskus RIT ([riigipilv.ee](https://www.riigipilv.ee/)). See on privaatpilv: andmed on Eestis asuvates andmekeskustes ja teenused on ainult riigile. Eesti tähtsamate andmete varukoopia on Luksemburgis **andmesaatkonnas**. Selle serveritel on saatkonnaga sama puutumatus, nii et Eesti saab riigi töö taastada ka siis, kui Eesti andmekeskused ei tööta ([e-Estonia: data embassy](https://e-estonia.com/service/e-governance/data-embassy/)).
