@@ -6,7 +6,7 @@ tags:
 
 # Kodutöö: pilve mõisted kolme pakkuja juures
 
-Praktikumis tegid veebiserveri AWS-is. Kodus loed, kuidas sama asja kirjeldavad kolm pakkujat, joonistad oma konto ja vaatad oma konto üle.
+Praktikumis tegid veebiserveri AWS-is. Kodus loed, kuidas sama asja kirjeldavad kolm pakkujat ja vaatad oma konto üle.
 
 ## Osa 1 · Pakkujate kursused
 
@@ -18,14 +18,7 @@ Kõik kolm pakkujat annavad algtaseme kursused tasuta. Need on ka sertifikaadiek
 
 Pane tähele, kuidas igaüks selgitab IaaS-i, PaaS-i ja SaaS-i ning jagatud vastutust. Kolmes tekstis on samad mõisted eri sõnadega.
 
-## Osa 2 · Joonis oma kontost
-
-Joonista, mis su kontol praegu on: masin, turvagrupp, roll, ketas ja snapshot. Märgi nooltega, mis on millega seotud ja kust tuleb liiklus. Joonista paberile või [draw.io](https://app.diagrams.net/)-s ja salvesta pildina faili `kodu/k01-joonis.png`.
-
-??? tip "Vihje: mida joonisel peab olema"
-    Brauser, turvagrupp `veeb-sg` pordiga 80, masin `veeb-1`, roll `veeb-roll`, ketas ja snapshot `veeb-1-k1`, Session Manager. Lisa iga osa juurde, kas see maksab seisatud masina ajal.
-
-## Osa 3 · Konto ülevaatus
+## Osa 2 · Konto ülevaatus
 
 Kontrolli, et konto on turvaline ja midagi ei maksa ootamatult:
 
@@ -33,9 +26,3 @@ Kontrolli, et konto on turvaline ja midagi ei maksa ootamatult:
 - **Budgets** all on kuluhoiatus;
 - **EC2 → Instances** all on ainult `veeb-1` olekus **Stopped**;
 - **Billing and Cost Management** näitab, kui palju krediiti on kulunud.
-
-## Töö esitamine
-
-Repositooriumis on `kodu/k01-joonis.png`.
-
-Tulemuse näed Classroom 50-s.
