@@ -74,6 +74,7 @@ nav:
   - Kolm pilve kõrvuti: kolm-pilve.md
 - Kohtumised:
   - K1 · Pilv ja esimene server:
+    - Kava: k01/index.md
     - Loeng 1 · Mis on pilv: k01/loeng.md
     - Praktikum 1 · Veebiserver: k01/lab.md
     - Loeng 2 · EC2 ja IAM: k01/loeng-ec2.md
@@ -90,6 +91,7 @@ nav:
     - Praktikum: k03/lab.md
     - Kodutöö: k03/kodutoo.md
   - K4 · Azure:
+    - Kava: k04/index.md
     - Loeng: k04/loeng.md
     - Praktikum: k04/lab.md
     - Kodutöö: k04/kodutoo.md

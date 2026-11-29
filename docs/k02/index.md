@@ -1,6 +1,8 @@
 # K2 · Salvestus, andmebaasid ja saladused
 
-Selle kohtumise loeng ja praktikum on veel koostamisel. Allpool on kohtumise kava.
+[Loeng](loeng.md), [praktikum](lab.md), [kodutöö](kodutoo.md)
+
+Klassis 180 minutit: loeng 50, praktikum 120, kokkuvõte 10.
 
 **Loeng.** Ketas, failisüsteem ja objekt (EBS, EFS, S3). S3 ämber, versioonid, salvestusklassid, elutsükli reeglid, ämbri poliitika ja avaliku ligipääsu blokeering. Hallatud andmebaas (RDS) ja masinasse paigaldatud andmebaas: kes uuendab, kes varundab. Relatsiooniline ja NoSQL (DynamoDB). Saladused: Parameter Store, Secrets Manager, KMS. Serverita: Lambda, mis käivitub S3 sündmusest, ja API Gateway.
 
@@ -9,7 +11,7 @@ Selle kohtumise loeng ja praktikum on veel koostamisel. Allpool on kohtumise kav
 **Iseseisev töö, 13 h.** Praktikumi lõpetamine (2 h). Loengu lugemine ning Azure'i ja Google Cloudi salvestuse vasted (3 h). Kodutöö: varundusskript, mis laadib logid S3-sse, ja elutsükli reegel (4 h). Cloud Practitioner Essentials moodulid 4–5 (4 h).
 
 ??? abstract "Õpiväljundid"
-    - valid andmete jaoks sobiva salvestusviisi ja andmebaasi;
-    - seadistad S3 ämbri versioonid, elutsükli ja ligipääsu;
-    - lood hallatud andmebaasi ja ühendad rakenduse ilma parooli koodi panemata;
-    - taastad kustutatud faili ja selgitad andmebaasi varundust.
+    - põhjendad etteantud andmete jaoks valikut S3, EBS ja RDS vahel;
+    - taastad S3 versioonide abil kustutatud faili;
+    - ühendad rakenduse RDS-i andmebaasiga nii, et parool on Parameter Store'is, mitte koodis;
+    - taastad andmebaasi varasemasse ajapunkti.
