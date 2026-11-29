@@ -14,3 +14,16 @@
 *[security group]: EC2 masina tulemüür AWS-i poolel: millised pordid ja aadressid pääsevad masinani.
 *[CloudShell]: Brauseris töötav terminal, kus aws käsk on juba sinu kasutajaga sisse logitud.
 *[Free plan]: AWS-i tasuta plaan uuele kontole: krediit ja kuus kuud, kaardilt raha ei võeta.
+*[EBS]: Elastic Block Store: EC2 masina ketas, eraldi ressurss.
+*[ELB]: Elastic Load Balancing: AWS-i koormusjaotur.
+*[ACL]: Access Control List: lubatud ja keelatud liikluse loend, näiteks alamvõrgu tasemel.
+*[SLA]: Service Level Agreement: pakkuja lubadus, kui suure osa ajast teenus töötab.
+*[VPC]: Virtual Private Cloud: sinu privaatne võrk pilves.
+*[CapEx]: Capital Expenditure: kapitalikulu, suur ost ette, näiteks serverid.
+*[OpEx]: Operating Expenditure: tegevuskulu, igakuine arve kasutuse järgi.
+*[NIST]: USA standardiinstituut, mille definitsiooni pilve kohta kasutatakse.
+*[RDS]: Relational Database Service: AWS-i hallatud andmebaas.
+*[NAT]: Network Address Translation: privaatsed aadressid pääsevad välja ühe avaliku aadressi kaudu.
+*[DNS]: Domain Name System: nimi muudetakse IP-aadressiks.
+*[GDPR]: Isikuandmete kaitse üldmäärus ELis.
+*[SSM]: AWS Systems Manager: masinate haldus, sh Session Manager.

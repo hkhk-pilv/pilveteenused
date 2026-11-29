@@ -20,9 +20,9 @@ DevOps Lite kursusel töötasid kooli Proxmoxi virtuaalmasinates, mille keegi ol
 
 ## 1. Mis on pilv ja mis ei ole
 
-Sõna „pilv“ on suuresti turundus. Selle taga on **andmekeskused**: hooned, kus on tuhandeid serveririiuleid, igas riiulis kümneid servereid, ning oma vool, jahutus ja võrk. Server on tavaline arvuti, mis on lame, et seda saaks riiulisse virnastada, ja mida hallatakse võrgu kaudu ilma ekraanita.
+Sõna „pilv“ on suuresti turundus. Selle taga on **andmekeskused**: hooned, kus on tuhandeid serveririiuleid, igas riiulis kümneid servereid, ning oma vool, jahutus ja võrk. Server on tavaline arvuti, mis on tehtud lamedaks, et seda saaks riiulisse paigaldada. Seda hallatakse võrgu kaudu ilma ekraanita.
 
-Pilve juures on uus see, et kindlat serverit ei rendi. Rendid arvutusvõimsust ja salvestusruumi ning ei tea, milline füüsiline server sinu päringule vastab. Kui ketas või server läheb katki, vahetab selle pakkuja ja sinu masin käivitub teises serveris.
+Pilve juures on uus see, et kindlat serverit ei rendi. Rendid arvutusvõimsust ja salvestusruumi ning ei tea, milline füüsiline server sinu päringule vastab. Kui ketas või server läheb katki, vahetab pakkuja selle välja. Sinu masin käivitub vahepeal teises serveris (joonis 1.1).
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 230" role="img" aria-label="Andmekeskuse füüsilised serverid jagatakse hüperviisori abil virtuaalmasinateks, mida kasutavad eri kliendid; klient näeb ainult oma masinat" xmlns="http://www.w3.org/2000/svg">
@@ -253,7 +253,7 @@ Oma serveriruumis ostab ettevõte serverid ette, tavaliselt viieks kuni seitsmek
 <figcaption>Joonis 2.1. Võimsus oma serveriruumis ja pilves (Talvik, 2026).</figcaption>
 </figure>
 
-Teine suur erinevus on see, kes riistvara kasutab. Oma serveriruumis on üks omanik ja ligipääs käib ettevõtte võrgu kaudu, kodust VPN-iga. Pilves on sama riistvara peal palju kliente ehk **rentnikke** (multi-tenancy), nende andmed ja võrgud on üksteisest eraldatud ning ligipääs käib interneti kaudu igast seadmest.
+Kulu erinevust näitavad joonised 2.1 ja 2.3. Teine suur erinevus on see, kes riistvara kasutab (joonis 2.2). Oma serveriruumis on üks omanik ja ligipääs käib ettevõtte võrgu kaudu, kodust VPN-iga. Pilves on sama riistvara peal palju kliente ehk **rentnikke** (tenant). Seda nimetatakse mitmerentnikuks arhitektuuriks (multi-tenancy), nende andmed ja võrgud on üksteisest eraldatud ning ligipääs käib interneti kaudu igast seadmest.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 295" role="img" aria-label="Oma serveriruumis on serverid ja töötajad ühes kontoris tulemüüri taga ja kodust tullakse VPN-iga; pilves jõuavad mitu ettevõtet interneti kaudu samale riistvarale, kus nende andmed on eraldatud" xmlns="http://www.w3.org/2000/svg">
@@ -338,7 +338,7 @@ Pilv ei ole alati odavam. Pidevalt sama koormusega süsteem võib oma serveris m
 
 ### Pilve tüübid
 
-Pilved jagatakse selle järgi, kellele taristu kuulub ja kes seda kasutab. **Avalikus pilves** jagavad kõik kliendid sama pakkuja taristut, igaüks näeb ainult oma ressursse. **Privaatpilv** on ühe organisatsiooni oma: riistvara on tema serveriruumis või renditud, aga sellel on pilve omadused nagu iseteenindus ja API. Eesti riigipilv ja kooli Proxmox on privaatpilved.
+Pilved jagatakse selle järgi, kellele taristu kuulub ja kes seda kasutab. Kolm põhitüüpi on joonisel 2.4, kõik viis tabelis 2.2. **Avalikus pilves** jagavad kõik kliendid sama pakkuja taristut, igaüks näeb ainult oma ressursse. **Privaatpilv** on ühe organisatsiooni oma: riistvara on tema serveriruumis või renditud, aga sellel on pilve omadused nagu iseteenindus ja API. Eesti riigipilv ja kooli Proxmox on privaatpilved.
 
 **Hübriidpilv** ühendab serveriruumi ja avaliku pilve ühtseks keskkonnaks: võrk on ühendatud, kasutajad ja haldus on ühised. **Multipilv** tähendab mitme avaliku pilve kasutamist korraga, näiteks rakendus AWS-is, kasutajad ja e-post Microsofti pilves ning andmeanalüüs Google Cloudis. **Suveräänne pilv** on avalik pilv, mille andmed ja haldus on kindlalt ELi sees ja ELi inimeste käes. **Kogukonnapilv** on mitme sarnase organisatsiooni ühine pilv, näiteks ülikoolide või haiglate oma. Seda nõuavad avalik sektor ja reguleeritud valdkonnad ([AWS: digitaalne suveräänsus Euroopas](https://aws.amazon.com/compliance/europe-digital-sovereignty/)).
 
@@ -387,42 +387,6 @@ Pilved jagatakse selle järgi, kellele taristu kuulub ja kes seda kasutab. **Ava
 <figcaption>Joonis 2.4. Avalik, privaatne ja hübriidpilv (Talvik, 2026).</figcaption>
 </figure>
 
-<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
-<svg viewBox="0 0 690 250" role="img" aria-label="Pilve tüübid: avalik pilv, privaatpilv, kogukonna- ja suveräänne pilv, hübriidpilv serveriruumi ja avaliku pilve vahel ning multipilv mitme avaliku pilvega" xmlns="http://www.w3.org/2000/svg">
-<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
-<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="ok" x="10" y="10" width="214" height="110" rx="8"/>
-<text class="b" x="117.0" y="34" text-anchor="middle">Avalik pilv</text>
-<text class="s" x="117.0" y="60" text-anchor="middle">AWS, Azure, Google Cloud</text>
-<text class="s" x="117.0" y="80" text-anchor="middle">kõik kliendid jagavad</text>
-<text class="s" x="117.0" y="100" text-anchor="middle">maksad kasutuse järgi</text>
-<rect class="hi" x="238" y="10" width="214" height="110" rx="8"/>
-<text class="b" x="345.0" y="34" text-anchor="middle">Privaatpilv</text>
-<text class="s" x="345.0" y="60" text-anchor="middle">ainult ühe organisatsiooni oma</text>
-<text class="s" x="345.0" y="80" text-anchor="middle">oma või renditud riistvara</text>
-<text class="s" x="345.0" y="100" text-anchor="middle">riigipilv, kooli Proxmox</text>
-<rect class="box" x="466" y="10" width="214" height="110" rx="8"/>
-<text class="b" x="573.0" y="34" text-anchor="middle">Suveräänne pilv</text>
-<text class="s" x="573.0" y="60" text-anchor="middle">avalik sektor, pangad</text>
-<text class="s" x="573.0" y="80" text-anchor="middle">andmed ja haldus ELis</text>
-<text class="s" x="573.0" y="100" text-anchor="middle">AWS European Sovereign Cloud</text>
-<rect class="box" x="10" y="140" width="328" height="100" rx="8"/>
-<text class="b" x="174.0" y="164" text-anchor="middle">Hübriidpilv</text>
-<rect class="hi" x="30" y="180" width="130" height="44" rx="6"/><text class="b" x="95.0" y="199.0" text-anchor="middle">Serveriruum</text><text class="s" x="95.0" y="215.0" text-anchor="middle">andmebaas</text>
-<rect class="ok" x="190" y="180" width="130" height="44" rx="6"/><text class="b" x="255.0" y="199.0" text-anchor="middle">Avalik pilv</text><text class="s" x="255.0" y="215.0" text-anchor="middle">veebileht</text>
-<line class="a" x1="160" y1="202" x2="188" y2="202" marker-end="url(#lxa)"/>
-<line class="a" x1="188" y1="210" x2="160" y2="210" marker-end="url(#lxa)"/>
-<text class="s" x="174.0" y="236" text-anchor="middle">ühendatud VPN-i või liiniga, ühine haldus</text>
-<rect class="box" x="352" y="140" width="328" height="100" rx="8"/>
-<text class="b" x="516.0" y="164" text-anchor="middle">Multipilv</text>
-<rect class="ok" x="372" y="180" width="90" height="44" rx="6"/><text class="b" x="417.0" y="199.0" text-anchor="middle">AWS</text><text class="s" x="417.0" y="215.0" text-anchor="middle">rakendus</text>
-<rect class="ok" x="472" y="180" width="90" height="44" rx="6"/><text class="b" x="517.0" y="199.0" text-anchor="middle">Azure</text><text class="s" x="517.0" y="215.0" text-anchor="middle">Entra ID, M365</text>
-<rect class="ok" x="572" y="180" width="90" height="44" rx="6"/><text class="b" x="617.0" y="199.0" text-anchor="middle">Google</text><text class="s" x="617.0" y="215.0" text-anchor="middle">BigQuery</text>
-<text class="s" x="516.0" y="236" text-anchor="middle">mitu avalikku pilve, igaüks oma tööks</text>
-</svg>
-<figcaption>Joonis 2.5. Kõik pilve tüübid (Talvik, 2026).</figcaption>
-</figure>
-
 ??? note "Tabel 2.2. Pilve tüübid"
     | Tüüp | Kes kasutab | Plussid | Miinused | Näide |
     |---|---|---|---|---|
@@ -446,7 +410,7 @@ Pakkujate selgitused: [AWS: pilve tüübid](https://docs.aws.amazon.com/whitepap
 
 ## 3. IaaS, PaaS ja SaaS
 
-Pilveteenused jagatakse kolme mudelisse selle järgi, kui suure osa haldab pakkuja. Joonisel on lisaks serverita mudel, mida selgitab alaosa [Serverita](#serverita). **IaaS** annab virtuaalmasina, võrgu ja ketta, operatsioonisüsteemi ja rakenduse haldad ise. **PaaS** haldab ka operatsioonisüsteemi ja käituskeskkonda, sina annad ainult rakenduse koodi. **SaaS** on valmis rakendus, mida kasutad brauseris.
+Pilveteenused jagatakse kolme mudelisse selle järgi, kui suure osa haldab pakkuja. Joonisel 3.1 on lisaks serverita mudel, mida selgitab alaosa [Serverita](#serverita). **IaaS** annab virtuaalmasina, võrgu ja ketta, operatsioonisüsteemi ja rakenduse haldad ise. **PaaS** haldab ka operatsioonisüsteemi ja käituskeskkonda, sina annad ainult rakenduse koodi. **SaaS** on valmis rakendus, mida kasutad brauseris.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 312" role="img" aria-label="Kes haldab mida viies mudelis: oma serveriruum, IaaS, PaaS, serverita ja SaaS; serverita puhul haldad ainult koodi ja andmeid" xmlns="http://www.w3.org/2000/svg">
@@ -717,50 +681,17 @@ Teine tüüpiline kasutus on töö, mis tuleb teha siis, kui midagi juhtub. Süs
     3. Kooli veebipood, mida kasutatakse ainult septembris.
 
     ??? success "Vastus"
-        1. Funktsioon. Töö kestab sekundeid, ülejäänud aja ei maksa midagi. Lihtsamal juhul teeb sama S3 elutsükli reegel ilma koodita.
-        2. Masin. Tarkvara vajab kindlat operatsioonisüsteemi.
-        3. Funktsioon või konteiner. Kümme kuud aastas on koormus peaaegu null ja serverita lahendus ei maksa siis peaaegu midagi.
+        1. Sobib funktsioon. Töö kestab sekundeid, ülejäänud aja ei maksa midagi. Lihtsamal juhul teeb sama S3 elutsükli reegel ilma koodita.
+        2. Sobib masin, sest tarkvara vajab kindlat operatsioonisüsteemi.
+        3. Sobib funktsioon või konteiner. Kümme kuud aastas on koormus peaaegu null ja serverita lahendus ei maksa siis peaaegu midagi.
 
 ## 4. Kolm suurt pakkujat
 
-**Amazon Web Services** alustas 2006. aastal salvestusteenusega S3 ja virtuaalmasinatega EC2 ning on kõige vanem ja suurim pakkuja. **Microsoft Azure** tuli turule 2010. aastal ja on tugev ettevõtetes, mis kasutavad juba Windowsi serverit, Active Directoryt ja Microsoft 365. **Google Cloud** alustas 2008. aastal rakenduste platvormiga App Engine ning on tuntud andmeanalüüsi, masinõppe ja Kubernetese poolest, sest Kubernetes sündis Google'is.
+Pakkujate ajalugu näitab joonis 1.3. **Amazon Web Services** alustas 2006. aastal salvestusteenusega S3 ja virtuaalmasinatega EC2 ning on kõige vanem ja suurim pakkuja. **Microsoft Azure** tuli turule 2010. aastal ja on tugev ettevõtetes, mis kasutavad juba Windowsi serverit, Active Directoryt ja Microsoft 365. **Google Cloud** alustas 2008. aastal rakenduste platvormiga App Engine ning on tuntud andmeanalüüsi, masinõppe ja Kubernetese poolest, sest Kubernetes sündis Google'is.
 
 Amazon kasvas raamatupoest kõike müüvaks e-poeks ja ehitas selleks kümnetest tuhandetest serveritest koosneva taristu. Selle haldamiseks tuli serverite loomine ja hooldus standardiseerida ning automatiseerida. Sama süsteemi hakkas Amazon müüma ka teistele: arendaja ei pea enam ostma servereid suurima koormuse jaoks, vaid võtab neid juurde siis, kui külastajaid on palju.
 
 Kolmel suurel on üle poole maailma pilvetaristu turust ([Synergy Research Group](https://www.srgresearch.com/)). Iga pakkuja kirjeldab oma teenuseid ise: [AWS-i tooted](https://aws.amazon.com/products/), [Azure'i tooted](https://azure.microsoft.com/products/), [Google Cloudi tooted](https://cloud.google.com/products). Teenuste vastavus kolmes pilves on lehel [Kolm pilve kõrvuti](../kolm-pilve.md). Põhiteenused on kõigil sarnased: virtuaalmasin, objektisalvestus, andmebaas, võrk ja õigused. Erinevad nimed, hinnad, liidesed ja mõned eriteenused.
-
-<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
-<svg viewBox="0 0 690 175" role="img" aria-label="Ajajoon: 2006 AWS S3 ja EC2, 2008 Google App Engine, 2010 Windows Azure, 2012 Compute Engine, 2014 Lambda, 2017 AKS, 2023 tehisaru teenused, 2026 suveräänsed pilved" xmlns="http://www.w3.org/2000/svg">
-<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
-<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<line class="a" x1="70" y1="90" x2="630" y2="90" marker-end="url(#lxa)"/>
-<circle cx="96" cy="90" r="5" class="ok"/>
-<rect class="ok" x="43.71428571428572" y="20" width="104" height="50" rx="6"/><text class="b" x="95.71428571428572" y="42.0" text-anchor="middle">2006 AWS</text><text class="s" x="95.71428571428572" y="58.0" text-anchor="middle">S3 ja EC2</text>
-<line class="a d" x1="96" y1="70" x2="96" y2="85"/>
-<circle cx="147" cy="90" r="5" class="box"/>
-<rect class="box" x="95.14285714285714" y="115" width="104" height="50" rx="6"/><text class="b" x="147.14285714285714" y="137.0" text-anchor="middle">2008 Google</text><text class="s" x="147.14285714285714" y="153.0" text-anchor="middle">App Engine</text>
-<line class="a d" x1="147" y1="115" x2="147" y2="95"/>
-<circle cx="199" cy="90" r="5" class="hi"/>
-<rect class="hi" x="146.57142857142858" y="20" width="104" height="50" rx="6"/><text class="b" x="198.57142857142858" y="42.0" text-anchor="middle">2010 Azure</text><text class="s" x="198.57142857142858" y="58.0" text-anchor="middle">Windows Azure</text>
-<line class="a d" x1="199" y1="70" x2="199" y2="85"/>
-<circle cx="250" cy="90" r="5" class="box"/>
-<rect class="box" x="198.0" y="115" width="104" height="50" rx="6"/><text class="b" x="250.0" y="137.0" text-anchor="middle">2012 Google</text><text class="s" x="250.0" y="153.0" text-anchor="middle">Compute Engine</text>
-<line class="a d" x1="250" y1="115" x2="250" y2="95"/>
-<circle cx="301" cy="90" r="5" class="ok"/>
-<rect class="ok" x="249.42857142857144" y="20" width="104" height="50" rx="6"/><text class="b" x="301.42857142857144" y="42.0" text-anchor="middle">2014 AWS</text><text class="s" x="301.42857142857144" y="58.0" text-anchor="middle">Lambda</text>
-<line class="a d" x1="301" y1="70" x2="301" y2="85"/>
-<circle cx="379" cy="90" r="5" class="hi"/>
-<rect class="hi" x="326.57142857142856" y="115" width="104" height="50" rx="6"/><text class="b" x="378.57142857142856" y="137.0" text-anchor="middle">2017 Azure</text><text class="s" x="378.57142857142856" y="153.0" text-anchor="middle">AKS, hübriid</text>
-<line class="a d" x1="379" y1="115" x2="379" y2="95"/>
-<circle cx="533" cy="90" r="5" class="bad"/>
-<rect class="bad" x="480.8571428571429" y="20" width="104" height="50" rx="6"/><text class="b" x="532.8571428571429" y="42.0" text-anchor="middle">2023 kõik</text><text class="s" x="532.8571428571429" y="58.0" text-anchor="middle">tehisaru teenused</text>
-<line class="a d" x1="533" y1="70" x2="533" y2="85"/>
-<circle cx="610" cy="90" r="5" class="bad"/>
-<rect class="bad" x="558.0" y="115" width="104" height="50" rx="6"/><text class="b" x="610.0" y="137.0" text-anchor="middle">2026 EL</text><text class="s" x="610.0" y="153.0" text-anchor="middle">suveräänsed pilved</text>
-<line class="a d" x1="610" y1="115" x2="610" y2="95"/>
-</svg>
-<figcaption>Joonis 4.1. Kolme pakkuja ajalugu (Talvik, 2026).</figcaption>
-</figure>
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 220" role="img" aria-label="Kolm suurt pakkujat: AWS vanim ja suurim, Azure Windowsi ja Microsoft 365 ettevõtetele, Google Cloud andmeanalüüs ja Kubernetes" xmlns="http://www.w3.org/2000/svg">
@@ -788,7 +719,7 @@ Kolmel suurel on üle poole maailma pilvetaristu turust ([Synergy Research Group
 <text class="s" x="573" y="155" text-anchor="middle">globaalne võrk</text>
 <text class="c" x="573" y="192" text-anchor="middle">BigQuery, GKE, Cloud Run</text>
 </svg>
-<figcaption>Joonis 4.2. Kolm pakkujat lühidalt (Talvik, 2026).</figcaption>
+<figcaption>Joonis 4.1. Kolm pakkujat lühidalt (Talvik, 2026).</figcaption>
 </figure>
 
 ??? note "Tabel 4.1. Põhiteenuste nimed"
@@ -867,7 +798,7 @@ Iga regioon koosneb andmekeskustest. **Andmekeskus** on ruum, hoone või terve k
 </figure>
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
-<svg viewBox="0 0 690 230" role="img" aria-label="Kus server võib asuda: kontori serveriruum, kaasasukoht andmekeskuses, hallatud server ja avalik pilv; vasakult paremale haldab pakkuja üha rohkem" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 690 230" role="img" aria-label="Kus server võib asuda: kontori serveriruum, kaasmajutus andmekeskuses, hallatud server ja avalik pilv; vasakult paremale haldab pakkuja üha rohkem" xmlns="http://www.w3.org/2000/svg">
 <style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
 <defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <line class="a" x1="30" y1="200" x2="665" y2="200" marker-end="url(#lxa)"/>
@@ -881,7 +812,7 @@ Iga regioon koosneb andmekeskustest. **Andmekeskus** on ruum, hoone või terve k
 <text class="s" x="97" y="155" text-anchor="middle">kõik ise</text>
 <rect class="box" x="188" y="10" width="155" height="175" rx="10"/>
 <g transform="translate(243,20) scale(1.15)" stroke="var(--md-default-fg-color--light)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="24" height="8" rx="1"/><rect x="8" y="16" width="24" height="8" rx="1"/><rect x="8" y="26" width="24" height="8" rx="1"/><path d="M12 10 h2 M12 20 h2 M12 30 h2"/></g>
-<text class="b" x="265" y="90" text-anchor="middle">Kaasasukoht</text>
+<text class="b" x="265" y="90" text-anchor="middle">Kaasmajutus</text>
 <text class="s" x="265" y="115" text-anchor="middle">renditud riiul</text>
 <text class="s" x="265" y="135" text-anchor="middle">sinu riistvara</text>
 <text class="s" x="265" y="155" text-anchor="middle">vool ja võrk renditud</text>
@@ -905,16 +836,16 @@ Iga regioon koosneb andmekeskustest. **Andmekeskus** on ruum, hoone või terve k
     | Liik | Kellele kuulub | Kes haldab servereid | Näide |
     |---|---|---|---|
     | Oma serveriruum | ettevõttele | ettevõte | kooli serveriruum, kus töötab Proxmox |
-    | Kaasasukoht (colocation) | andmekeskuse ettevõttele | klient, oma serverid renditud riiulis | ettevõte rendib Tallinnas riiuli, toidet ja võrku |
+    | Kaasmajutus (colocation) | andmekeskuse ettevõttele | klient, oma serverid renditud riiulis | ettevõte rendib Tallinnas riiuli, toidet ja võrku |
     | Hallatud teenus | andmekeskuse ettevõttele | andmekeskus, klient rendib servereid | virtuaalserver Eesti majutusettevõttelt |
-    | Pilv ja hüperskaala | pilvepakkujale | pakkuja, klient kasutab API kaudu | AWS-i, Azure'i ja Google'i regioonid |
+    | Pilv, väga suured andmekeskused (hyperscale) | pilvepakkujale | pakkuja, klient kasutab API kaudu | AWS-i, Azure'i ja Google'i regioonid |
     | Servandmekeskus (edge) | pakkujale või sideettevõttele | pakkuja | väike andmekeskus kasutajate lähedal, et vastus jõuaks kiiremini |
 
 Andmekeskused kasutavad palju elektrit. Rahvusvahelise Energiaagentuuri hinnangul kahekordistub andmekeskuste elektritarbimine 2030. aastaks umbes 945 teravatt-tunnini, peamiselt tehisaru arvutuste tõttu ([IEA, Energy and AI](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)). Seepärast ehitatakse andmekeskusi sinna, kus on odav ja puhas elekter ning külm kliima, näiteks Põhjamaadesse.
 
 ### Andmekeskused Eestis
 
-Kolmel suurel pakkujal Eestis regiooni ei ole, aga Eestis on mitu andmekeskust. Suurim on Greenergy Data Centers Hüürus Tallinna lähedal ([ERR](https://www.err.ee/1610088518/ettevotjad-investeerisid-kumneid-miljoneid-eesti-suurimasse-andmekeskusse)). Sinna paigaldab Nebius 2026. aastal Baltikumi esimese tehisaru arvutuskeskuse, mille võimsus on alguses 22 MW ([ERR](https://www.err.ee/1610108437/eestisse-tuleb-baltikumi-esimene-ai-tehas)). Andmekeskusi on ka sideettevõtetel ja majutusettevõtetel, kes pakuvad kaasasukohta ja virtuaalservereid.
+Ühelgi kolmest suurest pakkujast ei ole Eestis regiooni, aga Eestis on mitu andmekeskust. Suurim on Greenergy Data Centers Hüürus Tallinna lähedal ([ERR](https://www.err.ee/1610088518/ettevotjad-investeerisid-kumneid-miljoneid-eesti-suurimasse-andmekeskusse)). Sinna paigaldab Nebius 2026. aastal Baltikumi esimese tehisaru arvutuskeskuse, mille võimsus on alguses 22 MW ([ERR](https://www.err.ee/1610108437/eestisse-tuleb-baltikumi-esimene-ai-tehas)). Andmekeskusi on ka sideettevõtetel ja majutusettevõtetel, kes pakuvad kaasasukohta ja virtuaalservereid.
 
 Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioonitehnoloogia Keskus RIT ([riigipilv.ee](https://www.riigipilv.ee/)). See on privaatpilv: andmed on Eestis asuvates andmekeskustes ja teenused on ainult riigile. Eesti tähtsamate andmete varukoopia on Luksemburgis **andmesaatkonnas**. Selle serveritel on saatkonnaga sama puutumatus, nii et Eesti saab riigi töö taastada ka siis, kui Eesti andmekeskused ei tööta ([e-Estonia: data embassy](https://e-estonia.com/service/e-governance/data-embassy/)).
 
@@ -929,7 +860,7 @@ Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioon
 Pilves maksad kasutuse eest: masina tööaja, salvestatud andmete ja internetti saadetud andmete eest. Seisvas olekus masin ei maksa protsessori eest, aga ketas ja avalik IP-aadress maksavad edasi. Kustutatud masin ei maksa midagi. Seepärast on igas praktikumis viimane osa koristus.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
-<svg viewBox="0 0 690 250" role="img" aria-label="Mis maksab töötava, seisatud ja kustutatud masina puhul: tööaeg, ketas, avalik IP, snapshot ja andmeliiklus" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 690 290" role="img" aria-label="Mis maksab töötava, seisatud ja kustutatud masina puhul: tööaeg, ketas, avalik IP, snapshot ja andmeliiklus" xmlns="http://www.w3.org/2000/svg">
 <style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
 <defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <text class="b" x="260" y="22" text-anchor="middle">Töötab</text>
@@ -947,15 +878,19 @@ Pilves maksad kasutuse eest: masina tööaja, salvestatud andmete ja internetti 
 <rect class="bad" x="200" y="111" width="120" height="30" rx="6"/><text class="b" x="260.0" y="131.0" text-anchor="middle">maksab</text>
 <rect class="ok" x="340" y="111" width="120" height="30" rx="6"/><text class="b" x="400.0" y="131.0" text-anchor="middle">ei maksa</text>
 <rect class="ok" x="480" y="111" width="120" height="30" rx="6"/><text class="b" x="540.0" y="131.0" text-anchor="middle">ei maksa</text>
-<text class="s" x="160" y="171" text-anchor="end">Snapshot</text>
+<text class="s" x="160" y="171" text-anchor="end">Elastic IP</text>
 <rect class="bad" x="200" y="149" width="120" height="30" rx="6"/><text class="b" x="260.0" y="169.0" text-anchor="middle">maksab</text>
 <rect class="bad" x="340" y="149" width="120" height="30" rx="6"/><text class="b" x="400.0" y="169.0" text-anchor="middle">maksab</text>
 <rect class="bad" x="480" y="149" width="120" height="30" rx="6"/><text class="b" x="540.0" y="169.0" text-anchor="middle">maksab</text>
-<text class="s" x="160" y="209" text-anchor="end">Andmeliiklus välja</text>
+<text class="s" x="160" y="209" text-anchor="end">Snapshot</text>
 <rect class="bad" x="200" y="187" width="120" height="30" rx="6"/><text class="b" x="260.0" y="207.0" text-anchor="middle">maksab</text>
-<rect class="ok" x="340" y="187" width="120" height="30" rx="6"/><text class="b" x="400.0" y="207.0" text-anchor="middle">ei maksa</text>
-<rect class="ok" x="480" y="187" width="120" height="30" rx="6"/><text class="b" x="540.0" y="207.0" text-anchor="middle">ei maksa</text>
-<text class="s" x="345" y="240" text-anchor="middle">Snapshot jääb alles ka pärast masina kustutamist ja tuleb eraldi kustutada.</text>
+<rect class="bad" x="340" y="187" width="120" height="30" rx="6"/><text class="b" x="400.0" y="207.0" text-anchor="middle">maksab</text>
+<rect class="bad" x="480" y="187" width="120" height="30" rx="6"/><text class="b" x="540.0" y="207.0" text-anchor="middle">maksab</text>
+<text class="s" x="160" y="247" text-anchor="end">Andmeliiklus välja</text>
+<rect class="bad" x="200" y="225" width="120" height="30" rx="6"/><text class="b" x="260.0" y="245.0" text-anchor="middle">maksab</text>
+<rect class="ok" x="340" y="225" width="120" height="30" rx="6"/><text class="b" x="400.0" y="245.0" text-anchor="middle">ei maksa</text>
+<rect class="ok" x="480" y="225" width="120" height="30" rx="6"/><text class="b" x="540.0" y="245.0" text-anchor="middle">ei maksa</text>
+<text class="s" x="345" y="278" text-anchor="middle">Elastic IP ja snapshot jäävad alles ka pärast masina kustutamist ja tuleb eraldi kustutada.</text>
 </svg>
 <figcaption>Joonis 6.1. Mis maksab masina eri olekutes (Talvik, 2026).</figcaption>
 </figure>
