@@ -43,21 +43,13 @@ Kohtumise õpiväljundid on [K1 kava lehel](index.md).
 Proovi iga samm kõigepealt ise. Oodatava tulemuse ava vajaduse korral.
 
 !!! warning "Tähelepanu: GitHub enne tundi"
-    Töö esitamiseks peab sinu arvutis olema GitHubi CLI `gh` koos Classroom 50 laiendusega ja sisselogimine. Kui tegid seda juba mõnel teisel kursusel, piisab kontrollist `gh student whoami`. Muidu:
-
-    ```bash
-    gh extension install foundation50/gh-student
-    gh student login
-    gh auth setup-git
-    ```
-
-    `gh student login` avab brauseri, kus kinnitad GitHubis sisselogimise. `gh auth setup-git` laseb `git push`'il kasutada sama sisselogimist, SSH-võtit pole vaja. Võta vastu ka organisatsiooni `hkhk-pilv` kutse ja siis ülesanne: `gh student accept hkhk-pilv <klass> pilv-k01-esimene-server`. Klassi nime ütleb õpetaja.
+    Võta vastu organisatsiooni `hkhk-pilv` kutse ja nõustu ülesandega Classroom 50-s. Sammud on lehel [Töö esitamine](../esitamine.md).
 
 ## Abi ja taastamine
 
 Küsi õpetajalt. Lisa küsimusele veateade tekstina. Enne saatmist eemalda konto number, võtmed ja paroolid.
 
-Kui masin ei tööta ja põhjust ei leia, kustuta see (**Instance state → Terminate instance**) ja tee uuesti sama nimega. Turvagrupp `veeb-sg` jääb alles: uue masina loomisel vali **Select existing security group** ja `veeb-sg`, muidu annab konsool nimekonflikti vea.
+Kui masin ei tööta ja põhjust ei leia, kustuta see ja tee uuesti sama nimega. Kui oled sisse lülitanud kustutamise kaitse (samm 6.2), lülita see enne välja: **Actions → Instance settings → Change termination protection**. Siis **Instance state → Terminate instance**. Turvagrupp `veeb-sg` jääb alles: uue masina loomisel vali **Select existing security group** ja `veeb-sg`, muidu annab konsool nimekonflikti vea.
 
 ## Osa 1 · Konto valmis
 
@@ -318,21 +310,8 @@ Ava **Billing and Cost Management → Free plan** ja vaata, kui palju krediiti k
 
 ## Töö esitamine
 
-Ava oma repositoorium GitHubis, kaust `logid`, **Add file → Upload files** ja lohista sinna ekraanipilt nimega `01-masinad.png`.
+Esitad ekraanipildi `01-masinad.png`. Kuidas repositoorium tekib ja kuidas faili üles laadida, on lehel [Töö esitamine](../esitamine.md).
 
-
-Repositooriumi teeb Classroom 50, kui võtad ülesande vastu. Aadressi leiad GitHubis nupu **Code** alt. Faili saad repositooriumi kahel viisil: GitHubi veebis **Add file → Upload files** või käsurealt:
-
-```bash
-gh repo clone <sinu-repositooriumi-nimi> k01
-cd k01
-cp ~/Downloads/01-masinad.png logid/
-git add logid/01-masinad.png
-git commit -m "K1: 01-masinad.png"
-git push
-```
-
-Automaatkontroll käivitub iga push'i järel.
 
 Tulemuse näed Classroom 50-s.
 

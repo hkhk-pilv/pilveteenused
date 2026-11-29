@@ -151,7 +151,7 @@ Masin saab tavaliselt iga käivitusega uue avaliku IP-aadressi. Kui aadress peab
 <defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="box" x="10" y="40" width="170" height="56" rx="6"/><text class="b" x="95.0" y="65.0" text-anchor="middle">Poliitika</text><text class="s" x="95.0" y="81.0" text-anchor="middle">AmazonSSMManaged…</text>
 <line class="a" x1="180" y1="68" x2="228" y2="68" marker-end="url(#lxa)"/><text class="s" x="204.0" y="62.0" text-anchor="middle">lisatud</text>
-<rect class="hi" x="230" y="40" width="150" height="56" rx="6"/><text class="b" x="305.0" y="65.0" text-anchor="middle">IAM-roll</text><text class="s" x="305.0" y="81.0" text-anchor="middle">k02-ssm-roll</text>
+<rect class="hi" x="230" y="40" width="150" height="56" rx="6"/><text class="b" x="305.0" y="65.0" text-anchor="middle">IAM-roll</text><text class="s" x="305.0" y="81.0" text-anchor="middle">veeb-roll</text>
 <line class="a" x1="380" y1="68" x2="428" y2="68" marker-end="url(#lxa)"/><text class="s" x="404.0" y="62.0" text-anchor="middle">sees</text>
 <rect class="box" x="430" y="40" width="120" height="56" rx="6"/><text class="b" x="490.0" y="73.0" text-anchor="middle">Instance profile</text>
 <line class="a" x1="550" y1="68" x2="588" y2="68" marker-end="url(#lxa)"/>

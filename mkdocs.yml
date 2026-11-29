@@ -71,6 +71,7 @@ nav:
 - Kursus:
   - Avaleht: index.md
   - AWS-i konto: aws-konto.md
+  - Töö esitamine: esitamine.md
   - Kolm pilve kõrvuti: kolm-pilve.md
   - Lõpuülesanne: loputoo.md
   - Litsents: litsents.md

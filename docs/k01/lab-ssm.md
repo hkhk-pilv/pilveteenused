@@ -63,7 +63,7 @@ Sinu ülesanne:
 
 ## Abi ja taastamine
 
-Kui Session Manager masinat ei näe, kontrolli rolli (samm 1.2) ja taaskäivita masin. Kui masin on katki, kustuta see, tee esimese praktikumi järgi uus `veeb-1` ja jätka sammust 1.2.
+Kui Session Manager masinat ei näe, kontrolli rolli (samm 1.2) ja taaskäivita masin. Kui masin on katki, lülita välja kustutamise kaitse, kustuta masin, tee esimese praktikumi järgi uus `veeb-1` ja jätka sammust 1.2.
 
 ## Osa 1 · Roll ja Session Manager
 
@@ -344,26 +344,13 @@ Enne esitamist kontrolli:
 - [ ] snapshot `veeb-1-k1` on olekus **Completed**, mall `veeb-mall` on **Available**;
 - [ ] `veeb-alb`, `veeb-tg` ja `veeb-2` on kustutatud, `veeb-1` on **Stopped**.
 
-Laadi fail `02-ssm.txt` oma repositooriumi kausta `logid` (**Add file → Upload files**). Automaatkontroll otsib failist:
+Fail `02-ssm.txt` läheb repositooriumi kausta `logid`, vaata [Töö esitamine](../esitamine.md). Automaatkontroll otsib failist:
 
 - `ssm-user` (käsk `whoami`);
 - nginx `active (running)` ja „Tere pilvest“ (käsud `systemctl status` ja `curl localhost`);
 - lisaketas `/andmed` (käsk `df -h /andmed`);
 - jaoturi päringutest kaks erinevat hostinime, mis algavad `ip-`.
 
-
-Repositooriumi teeb Classroom 50, kui võtad ülesande vastu. Aadressi leiad GitHubis nupu **Code** alt. Faili saad repositooriumi kahel viisil: GitHubi veebis **Add file → Upload files** või käsurealt:
-
-```bash
-gh repo clone <sinu-repositooriumi-nimi> k01
-cd k01
-cp ~/Downloads/02-ssm.txt logid/
-git add logid/02-ssm.txt
-git commit -m "K1: 02-ssm.txt"
-git push
-```
-
-Automaatkontroll käivitub iga push'i järel.
 
 Tulemuse näed Classroom 50-s.
 
