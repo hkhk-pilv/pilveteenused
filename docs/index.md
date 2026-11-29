@@ -16,18 +16,18 @@ DevOps Lite kursusel automatiseerisid oma virtuaalmasinaid Ansible'i, konteineri
 
 ## Teemad kohtumiste kaupa
 
-Kursuse jooksul ehitad ühe veebirakenduse taristu ja haldad seda kolmel viisil, nagu töökohas tavaliselt juhtub. Kõigepealt teed kõik käsitsi konsoolis, et näha, millest rakendus koosneb (K1–K3). Siis haldad sama taristut AWS CLI ja Systems Manageriga (K4). Lõpuks impordid selle OpenTofu koodi ja edasi muudad seda ainult koodiga (K5–K6).
+Kursuse jooksul ehitad ühe veebirakenduse taristu ja haldad seda kolmel viisil, nagu töökohas tavaliselt juhtub. Kõigepealt teed kõik käsitsi konsoolis, et näha, millest rakendus koosneb (K1–K3). K4-s ehitad sama rakenduse Azure'is ja näed, mis on teistsugune. K5-s haldad AWS-i taristut käsurealt ja Systems Manageriga ning impordid selle OpenTofu koodi. Edasi muudad seda ainult koodiga (K5–K6).
 
 Igas kohtumises on 4 akadeemilist tundi: lühike loeng (45–60 min) ja praktikum AWS-is (umbes 2 tundi). Kohtumiste vahel on umbes 13 tundi iseseisvat tööd. Iga teema juures vaatad, kuidas sama asi on lahendatud Azure'is ja Google Cloudis ([Kolm pilve kõrvuti](kolm-pilve.md)).
 
 ??? note "Tabel 1. Mis ressursid kursuse jooksul tekivad ja kuidas neid hallatakse"
     | Ressurss | Lood | Haldad CLI ja SSM-iga | Impordid koodi |
     |---|---|---|---|
-    | IAM-roll ja instance profile | K1 konsoolis | K4 | K5 |
-    | Veebiserver EC2, turvagrupp | K1 konsoolis | K4 | K5 |
-    | S3 ämber, Parameter Store | K2 konsoolis | K4 | K5 |
-    | Andmebaas RDS | K2 konsoolis, kustutad tunni lõpus | K4 taastad snapshot'ist | K5 kirjutad koodi |
-    | VPC, alamvõrgud, marsruudid | K3 konsoolis | K4 | K5 |
+    | IAM-roll ja instance profile | K1 konsoolis | K5 | K5 |
+    | Veebiserver EC2, turvagrupp | K1 konsoolis | K5 | K5 |
+    | S3 ämber, Parameter Store | K2 konsoolis | K5 | K5 |
+    | Andmebaas RDS | K2 konsoolis, kustutad tunni lõpus | K5 taastad snapshot'ist | K5 kirjutad koodi |
+    | VPC, alamvõrgud, marsruudid | K3 konsoolis | K5 | K5 |
     | Koormusjaotur | K3 konsoolis, kustutad tunni lõpus | | K5 kirjutad koodi |
 
     Masinad, ämber, VPC ja rollid jäävad kohtumiste vahel alles, masin on seisatud. Andmebaas ja koormusjaotur maksavad iga tunni eest, seepärast kustutad need tunni lõpus ja teed hiljem uuesti.
@@ -74,32 +74,32 @@ Igas kohtumises on 4 akadeemilist tundi: lühike loeng (45–60 min) ja praktiku
     - seadistad koormusjaoturi ja tervisekontrolli;
     - selgitad, kuidas rakendus jääb tööle, kui üks tsoon ei tööta.
 
-### K4 · Haldus CLI ja Systems Manageriga
+### K4 · Azure
 
-**Loeng.** Miks konsoolist ei piisa, kui masinaid on palju. AWS CLI: päringud (`--query`), sildid, ootamine, skriptid. Systems Manager: Fleet Manager, Run Command, State Manager, Patch Manager, inventuur, Parameter Store. Ansible SSM-i kaudu ilma SSH-ta. Hübriidhaldus: serveriruumi masin Systems Manageri alla, Azure Arc, kasutajad Active Directoryst Entra ID kaudu ja ühekordne sisselogimine AWS-i. Lambda ja EventBridge ajastatud tööde jaoks.
+**Loeng.** Azure'i ülesehitus: Entra ID tenant, tellimus (subscription), ressursirühm, regioonid ja tsoonid. Sama veebirakendus Azure'is: Virtual Network, Network Security Group, Virtual Machine, Blob Storage, Azure SQL, Load Balancer ja Application Gateway, App Service. Rollipõhine ligipääs (RBAC) ja hallatud identiteet IAM-rolli asemel. Hübriidpilv: Active Directory ja Entra Connect, ühekordne sisselogimine, Intune seadmete halduseks, Azure Arc serveriruumi serverite jaoks, VPN Gateway ja ExpressRoute. Azure Monitor, Key Vault, Cost Management.
 
-**Praktikum, CLI ja SSM.** K1–K3 taristu ülevaade CLI-ga ja siltide lisamine. Käsk mitmes masinas korraga Run Commandiga, paigad Patch Manageriga, logid S3-sse. Andmebaas taastatakse snapshot'ist CLI-ga. Lambda, mis õhtul peatab kõik masinad sildiga `Keskkond=test`.
+**Praktikum, Azure'i portaalis ja Cloud Shellis.** Õpetaja Azure'i tellimuses on igal õppijal oma ressursirühm ja külaliskasutaja ([Entra B2B](https://learn.microsoft.com/entra/external-id/what-is-b2b)). Ressursirühma tehakse sama veebiserver nagu K1-s: VNet, NSG pordiga 80, Linuxi VM `custom data` skriptiga ja hallatud identiteet. Sama rakendus App Service'is ilma masinata. Võrdlustabel: mis on AWS-is ja Azure'is sama, mis erineb. Lõpus kustutatakse kogu ressursirühm ühe käsuga.
 
-**Iseseisev töö.** Kodutöö: skript, mis näitab kõik töötavad ressursid ja nende hinnangulise kuukulu. Lõputöö: kuidas rakendust igapäevaselt hallatakse.
-
-??? abstract "Õpiväljundid"
-    - leiad ja muudad ressursse AWS CLI-ga ning kirjutad selle kohta skripti;
-    - käivitad käsu ja paigad mitmes masinas korraga ilma SSH-ta;
-    - taastad andmebaasi snapshot'ist;
-    - ajastad korduva töö Lambda ja EventBridge'iga.
-
-### K5 · Olemasolev taristu koodi
-
-**Loeng.** Miks käsitsi tehtud taristu tuleb koodi viia: korratavus, ülevaatus, ajalugu. OpenTofu ja Terraform, CloudFormation. Provider, ressurss, muutujad, väljundid, olek S3-s lukustusega, moodulid. Import: `import`-plokid ja `tofu plan -generate-config-out`. Triiv. Tarne GitHub Actionsist ilma püsiva võtmeta (OIDC).
-
-**Praktikum, OpenTofu.** K1–K3 ressursid imporditakse koodi, kuni `tofu plan` ütleb `No changes`. Andmebaas ja koormusjaotur kirjutatakse koodi ja luuakse uuesti. Muudatus tehakse koodis, käsitsi tehtud muudatus leitakse triivina. GitHub Actions teeb pull requestis plaani ja `main` harus rakendab.
-
-**Iseseisev töö.** Kodutöö: sama veebiserver OpenTofu koodina Azure'is (`azurerm`) ja Google Cloudis (`google`): võrk, tulemüür, masin ja käivitusskript, `tofu validate` õnnestub. Kui sul on Azure'i või Google Cloudi ligipääs (Azure for Students, Google Skillsi labor), rakenda kood seal ja kustuta. Lõputöö: taristu kood või selle olulisim osa.
+**Iseseisev töö.** Microsoft Learni õpitee [Azure Fundamentals: Describe Azure architecture and services](https://learn.microsoft.com/training/paths/azure-fundamentals-describe-azure-architecture-services/). Kodutöö: sama veebiserver Azure CLI (`az`) käskudega. Lõputöö: kas ja miks sobiks rakendusele Azure.
 
 ??? abstract "Õpiväljundid"
+    - selgitad Azure'i tenanti, tellimuse ja ressursirühma rolli ning võrdled neid AWS-i kontoga;
+    - lood Azure'is virtuaalvõrgu, turvareeglid ja veebiserveri ning kustutad need ressursirühmaga;
+    - võrdled IaaS-i (VM) ja PaaS-i (App Service) lahendust Azure'is;
+    - selgitad, kuidas Active Directory, Entra ID, Intune ja Azure Arc ühendavad serveriruumi ja pilve.
+
+### K5 · Haldus käsurealt ja taristu koodina
+
+**Loeng.** Miks konsoolist ei piisa, kui masinaid on palju. AWS CLI: päringud (`--query`), sildid, skriptid. Systems Manager: Run Command, Patch Manager, inventuur, hübriidaktiveerimine serveriruumi masinatele. Taristu koodina: OpenTofu ja Terraform, CloudFormation ja Bicep. Provider, ressurss, muutujad, väljundid, olek S3-s lukustusega, moodulid. Import: `import`-plokid ja `tofu plan -generate-config-out`. Triiv. Tarne GitHub Actionsist ilma püsiva võtmeta (OIDC).
+
+**Praktikum, CLI, SSM ja OpenTofu.** K1–K3 taristu ülevaade CLI-ga ja sildid. Käsk mitmes masinas korraga Run Commandiga. Ressursid imporditakse OpenTofu koodi, kuni `tofu plan` ütleb `No changes`. Andmebaas ja koormusjaotur kirjutatakse koodi ja luuakse uuesti. Käsitsi tehtud muudatus leitakse triivina. GitHub Actions teeb pull requestis plaani ja `main` harus rakendab.
+
+**Iseseisev töö.** Kodutöö: K4 Azure'i veebiserver OpenTofu koodina (`azurerm`), `tofu validate` õnnestub. Lisaülesanne: Lambda, mis õhtul peatab kõik masinad sildiga `Keskkond=test`. Lõputöö: taristu kood või selle olulisim osa.
+
+??? abstract "Õpiväljundid"
+    - leiad ja muudad ressursse AWS CLI-ga ja käivitad käsu mitmes masinas korraga ilma SSH-ta;
     - impordid käsitsi loodud ressursid OpenTofu koodi ja oleku;
-    - muudad taristut koodiga ja loed `tofu plan` väljundit;
-    - leiad ja parandad triivi;
+    - muudad taristut koodiga, loed `tofu plan` väljundit ning leiad triivi;
     - seadistad koodi tarne GitHub Actionsist AWS-i ajutiste õigustega.
 
 ### K6 · Opereerimine, kulu ja pakkuja valik
@@ -123,8 +123,8 @@ Lõputöös kirjeldad ühe rakenduse arhitektuuri pilves. Iga kohtumise järel l
 1. rakendus ja nõuded (K1);
 2. andmed ja varundus (K2);
 3. võrk ja käideldavus (K3);
-4. igapäevane haldus (K4);
-5. taristu kood (K5);
+4. Azure'i sobivus (K4);
+5. igapäevane haldus ja taristu kood (K5);
 6. jälgimine, taasteplaan, kuukulu AWS-is, Azure'is ja Google Cloudis ning pakkuja valik (K6).
 
 Esitled tööd K6-s.
