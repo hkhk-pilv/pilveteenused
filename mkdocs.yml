@@ -2,7 +2,7 @@ site_name: Pilveteenused
 site_description: "AWS, Azure ja Google Cloud: mõisted kolmes pilves, praktika AWS-is"
 site_author: Maria Talvik
 site_url: https://hkhk-pilv.github.io/pilveteenused
-copyright: Maria Talvik &middot; CC BY-SA 4.0
+copyright: Maria Talvik &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.et">CC BY-SA 4.0</a>
 
 repo_name: hkhk-pilv/pilveteenused
 repo_url: https://github.com/hkhk-pilv/pilveteenused
@@ -73,6 +73,7 @@ nav:
   - AWS-i konto: aws-konto.md
   - Kolm pilve kõrvuti: kolm-pilve.md
   - Lõpuülesanne: loputoo.md
+  - Litsents: litsents.md
 - Kohtumised:
   - K1 · Pilv ja esimene server:
     - Kava: k01/index.md
