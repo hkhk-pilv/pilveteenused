@@ -119,16 +119,29 @@ Lõpuülesanne on lühike ja tehakse pärast K6. Võta K1–K3 veebirakendus, mi
 - kuukulu AWS-is, Azure'is ja Google Cloudis hinnakalkulaatoriga, ekraanipilt või link;
 - millist pakkujat soovitaksid ja miks, 3–5 lauset.
 
+??? note "Kontrollnimekiri"
+    - [ ] Joonisel on kõik rakenduse osad ja päringu teekond kasutajast andmebaasini.
+    - [ ] Iga teenuse juures on üks lause, miks see teenus on valitud.
+    - [ ] Kuukulu on arvutatud AWS-is, Azure'is ja Google Cloudis, juures on kalkulaatori link või ekraanipilt.
+    - [ ] Soovitus on 3–5 lauset ja põhjendab valikut vähemalt kolme kriteeriumi järgi, näiteks hind, olemasolevad oskused ja teenused.
+
 ## Hindamine
 
-??? note "Tabel 1. Hindamine ja õpiväljundid"
-    | Mida | Kuidas kontrollitakse | Õpiväljundid |
-    |---|---|---|
-    | Praktikumid K1–K6 | automaatkontroll GitHubis: logifailid ja ekraanipildid | 1–5 |
-    | Kodutööd | vabatahtlikud, automaatkontroll annab tagasisidet | 2, 3, 6 |
-    | Lõpuülesanne | õpetaja hindab: joonis, teenuste valik, kuukulu kolmes pilves, soovitus | 2, 5, 6 |
+Kursuse tulemus on arvestatud või mittearvestatud. Õpiväljundite numbrid tabelis on samad, mis kursuse õpiväljundite loetelus: 1 vastutus, 2 teenuse valik, 3 kahe tsooniga taristu, 4 vähim õigus, 5 taaste, 6 kulu kolmes pilves.
 
-Arvestuse saamiseks on praktikumid esitatud ja automaatkontrollid läbitud ning lõpuülesanne esitatud. Tähtajad näed Classroom 50-s.
+??? note "Tabel 1. Mida hinnatakse"
+    | Mida | Kuidas kontrollitakse | Õpiväljundid | Tulemus |
+    |---|---|---|---|
+    | Praktikumid K1–K6 | automaatkontroll GitHubis: kas logifailides ja ekraanipiltidel on praktikumi tulemus, näiteks töötav leht või õige kasutaja | 1, 3, 4, 5 | läbitud või mitte läbitud |
+    | Lõpuülesanne | õpetaja kontrollnimekirja järgi, vt [Lõpuülesanne](#lopuulesanne) | 1, 2, 6 | arvestatud või vajab parandamist |
+    | Kodutööd | automaatkontroll annab tagasisidet | 2, 3, 5 | vabatahtlik, arvestust ei mõjuta |
+
+Arvestuse saamiseks:
+
+- kõik kuus praktikumi on esitatud ja automaatkontrollid läbitud;
+- lõpuülesanne on arvestatud.
+
+Automaatkontroll käivitub iga kord, kui laed GitHubi uue versiooni. Kui kontroll ei läbi, paranda ja lae uuesti, kordade arv ei ole piiratud. Arvesse läheb viimane versioon enne tähtaega. Tähtajad näed Classroom 50-s. Kui jäid tunnist puudu, tee praktikum iseseisvalt ja esita see samaks tähtajaks.
 
 ## Keskkond
 
