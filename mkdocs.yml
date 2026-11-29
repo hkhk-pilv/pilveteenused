@@ -156,3 +156,9 @@ extra:
   social:
   - icon: fontawesome/brands/github
     link: https://github.com/hkhk-pilv
+
+validation:
+  omitted_files: warn
+  absolute_links: info
+  unrecognized_links: warn
+  anchors: warn
