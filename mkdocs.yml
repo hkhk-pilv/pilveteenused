@@ -72,6 +72,7 @@ nav:
   - Avaleht: index.md
   - AWS-i konto: aws-konto.md
   - Kolm pilve kõrvuti: kolm-pilve.md
+  - Lõpuülesanne: loputoo.md
 - Kohtumised:
   - K1 · Pilv ja esimene server:
     - Kava: k01/index.md

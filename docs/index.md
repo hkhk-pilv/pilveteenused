@@ -112,18 +112,7 @@ Kursus on 4 EKAP ehk 104 tundi: kuus kohtumist, igaüks 4 akadeemilist tundi, ja
 
 ## Lõpuülesanne
 
-Lõpuülesanne on lühike ja tehakse pärast K6. Võta K1–K3 veebirakendus, mille tegid AWS-is, ja kirjuta ühele lehele:
-
-- joonis: millised teenused rakenduses on ja kuidas päring liigub;
-- iga teenuse juures üks lause, miks just see teenus;
-- kuukulu AWS-is, Azure'is ja Google Cloudis hinnakalkulaatoriga, ekraanipilt või link;
-- millist pakkujat soovitaksid ja miks, 3–5 lauset.
-
-??? note "Kontrollnimekiri"
-    - [ ] Joonisel on kõik rakenduse osad ja päringu teekond kasutajast andmebaasini.
-    - [ ] Iga teenuse juures on üks lause, miks see teenus on valitud.
-    - [ ] Kuukulu on arvutatud AWS-is, Azure'is ja Google Cloudis, juures on kalkulaatori link või ekraanipilt.
-    - [ ] Soovitus on 3–5 lauset ja põhjendab valikut vähemalt kolme kriteeriumi järgi, näiteks hind, olemasolevad oskused ja teenused.
+Pärast K6 kirjeldad ühel lehel K1–K3 jooksul ehitatud veebirakendust: joonis, teenuste valiku põhjendus, kuukulu kolmes pilves ja soovitus, millist pakkujat valida. Lõpuülesanne on arvestuse tingimus. Nõuded ja hindamiskriteeriumid on lehel [Lõpuülesande kriteeriumid](loputoo.md#hindamiskriteeriumid).
 
 ## Hindamine
 
@@ -133,7 +122,7 @@ Kursuse tulemus on arvestatud või mittearvestatud. Õpiväljundite numbrid tabe
     | Mida | Kuidas kontrollitakse | Õpiväljundid | Tulemus |
     |---|---|---|---|
     | Praktikumid K1–K6 | automaatkontroll GitHubis: kas logifailides ja ekraanipiltidel on praktikumi tulemus, näiteks töötav leht või õige kasutaja | 1, 3, 4, 5 | läbitud või mitte läbitud |
-    | Lõpuülesanne | õpetaja kontrollnimekirja järgi, vt [Lõpuülesanne](#lopuulesanne) | 1, 2, 6 | arvestatud või vajab parandamist |
+    | Lõpuülesanne | õpetaja viie kriteeriumi järgi, vt [Lõpuülesande kriteeriumid](loputoo.md#hindamiskriteeriumid) | 1, 2, 6 | arvestatud või vajab parandamist |
     | Kodutööd | automaatkontroll annab tagasisidet | 2, 3, 5 | vabatahtlik, arvestust ei mõjuta |
 
 Arvestuse saamiseks:

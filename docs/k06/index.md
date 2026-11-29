@@ -4,6 +4,8 @@
 
 Klassis 180 minutit: loeng 50, praktikum 120, kokkuvõte ja lõpuülesande tutvustus 10.
 
+Lõpuülesande nõuded ja kriteeriumid on lehel [Lõpuülesande kriteeriumid](../loputoo.md#hindamiskriteeriumid).
+
 **Loeng.** CloudWatchi mõõdikud, logid ja alarmid, CloudTrail. Intsidendi käsitlus. Varundus 3-2-1, AWS Backup, RPO ja RTO, taaste teise regiooni. Kulu: Budgets, Cost Explorer, sildid, õige suurus, hinnamudelid. Vastavus: GDPR, andmete asukoht. Kolme pakkuja võrdlus ja algtaseme sertifikaadid.
 
 **Praktikum.** Alarm CPU ja lehe kättesaadavuse kohta, teavitus e-postile SNS-iga. Vea leidmine logidest. Rikkeharjutus: kogu taristu luuakse koodist teise regiooni ja andmebaas taastatakse varukoopiast, aeg mõõdetakse. Lõpus `tofu destroy` ja kontroll, et kontole ei jäänud midagi.
