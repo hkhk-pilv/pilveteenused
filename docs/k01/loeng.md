@@ -27,7 +27,6 @@ Kooli või ettevõtte serveriruumis teeb virtuaalmasina tavaliselt administraato
 
 ## 1. Mis on pilv ja mis ei ole
 
-*Klassis.*
 
 **Põhiidee.** Pilv on rendi peale antud andmekeskuse võimsus, mida võtad ise ja maksad kasutuse järgi.
 
@@ -249,7 +248,6 @@ NIST kirjeldab ka, kes pilves osaleb. **Tarbija** kasutab teenust, **pakkuja** h
 
 ## 2. Oma serveriruum ja pilv
 
-*Kodus.*
 
 **Põhiidee.** Oma serveriruumis ostad võimsuse ette, pilves maksad selle eest, mida parasjagu kasutad.
 
@@ -437,7 +435,6 @@ Pakkujate selgitused: [AWS: pilve tüübid](https://docs.aws.amazon.com/whitepap
 
 ## 3. IaaS, PaaS ja SaaS
 
-*Klassis.*
 
 **Põhiidee.** Mida rohkem haldab pakkuja, seda vähem on sul tööd ja seda vähem saad ise valida.
 
@@ -745,7 +742,6 @@ Teine tüüpiline kasutus on töö, mis tuleb teha siis, kui midagi juhtub. Süs
 
 ## 4. Kolm suurt pakkujat
 
-*Kodus.*
 
 **Põhiidee.** Kolmel suurel pakkujal on samad põhiteenused eri nimedega ja igaühel oma tugevus.
 
@@ -803,7 +799,6 @@ Selle kursuse praktikumid on AWS-is, sest seal saab uue konto ilma krediitkaardi
 
 ## 5. Regioon ja käideldavustsoon
 
-*Klassis.*
 
 **Põhiidee.** Regioon on linn või piirkond, käideldavustsoon on eraldi andmekeskus selle sees.
 
@@ -948,7 +943,6 @@ Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioon
 
 ## 6. Mille eest pilves maksad
 
-*Kodus.*
 
 **Põhiidee.** Pilves maksad iga töötava ressursi eest, ka siis, kui seda keegi ei kasuta.
 
@@ -1053,7 +1047,6 @@ Uus AWS-i konto saab tasuta plaani **Free plan**: 100 dollarit krediiti, ülesan
 
 ## 7. Konto ja õigused
 
-*Kodus.*
 
 **Põhiidee.** Root-kasutaja on konto omanik, igapäevaseks tööks tehakse eraldi kasutaja.
 
@@ -1089,7 +1082,6 @@ AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptora
 
 ## 8. Veebirakendus pilves
 
-*Klassis.*
 
 **Põhiidee.** Pilves on veebirakendus mitu teenust, millest igaüks teeb ühte asja.
 
@@ -1179,7 +1171,6 @@ Igas regioonis on konto loomisel olemas **vaikimisi VPC** (default VPC): igas ts
 
 ## 9. Hästi ehitatud pilv
 
-*Kodus.*
 
 **Põhiidee.** Well-Architected on kontrollnimekiri, mille järgi hinnatakse pilvesüsteemi.
 
@@ -1199,7 +1190,6 @@ AWS-i **Well-Architected Framework** on kontrollnimekiri, mille järgi hinnataks
 
 ## 10. Kolimine pilve
 
-*Kodus.*
 
 **Põhiidee.** Olemasolevat süsteemi saab pilve kolida seitsmel viisil, kõige lihtsam on kolida see samal kujul.
 
@@ -1217,7 +1207,6 @@ Litsentse saab sageli pilve kaasa võtta (**BYOL**, bring your own license): nä
 
 ## 11. Andmed, seadused ja rollid
 
-*Kodus.*
 
 **Põhiidee.** Pilves olevad isikuandmed on sinu vastutus, mitte pakkuja oma.
 
@@ -1267,11 +1256,10 @@ Lugusid lugedes pane tähele, miks valiti just see pakkuja: hind, olemasolevad o
 
 ## 12. Pilv ühel pildil
 
-*Kodus.*
 
 **Põhiidee.** Pilve valik käib neljas kihis: nõuded, pilve tüüp, teenusemudel ja pakkuja.
 
-Pilve valikul on neli kihti. Kõigepealt nõuded: mida rakendus vajab, kui palju see tohib maksta ja kus andmed peavad asuma. Siis pilve tüüp, teenusemudel ja lõpuks pakkuja. Kolme suure kõrval on Euroopas ka väiksemaid pakkujaid, näiteks Hetzner ja OVHcloud, ning Eestis Telia ja teised andmekeskused.
+Kõigepealt nõuded: mida rakendus vajab, kui palju see tohib maksta ja kus andmed peavad asuma. Siis pilve tüüp, teenusemudel ja lõpuks pakkuja. Kolme suure kõrval on Euroopas ka väiksemaid pakkujaid, näiteks Hetzner ja OVHcloud, ning Eestis Telia ja teised andmekeskused.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 450" role="img" aria-label="Pilv ühel pildil: tarbija ja pakkuja vahel nõuded ja leping; pilve tüübid; teenusemudelid SaaS, PaaS, IaaS ja serverita koos näidetega; pakkujad" xmlns="http://www.w3.org/2000/svg">
