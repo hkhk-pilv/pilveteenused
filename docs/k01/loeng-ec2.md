@@ -37,6 +37,55 @@ Esimeses praktikumis tegid veebiserveri konsoolis. Masinasse sisse ei saanud, se
 
 EC2 masin koosneb mitmest eraldi ressursist. **Masina tüüp** määrab protsessori ja mälu, näiteks `t3.micro` on 2 vCPU ja 1 GB mälu. **AMI** (Amazon Machine Image) on mall, millest masin luuakse: operatsioonisüsteem ja eelpaigaldatud tarkvara. **EBS-ketas** on masina ketas, mis on masinast eraldi ressurss ja jääb seisatud masina juures alles.
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 270" role="img" aria-label="EC2 masin koosneb tüübist, AMI-st, EBS-kettast, turvagrupist, avalikust IP-st ja IAM-rollist" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="hi" x="250" y="95" width="190" height="60" rx="6"/><text class="b" x="345.0" y="122.0" text-anchor="middle">EC2 masin</text><text class="s" x="345.0" y="138.0" text-anchor="middle">veeb-1</text>
+<g transform="translate(50,15) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="11" width="18" height="18"/><path d="M15 11 v-5 M20 11 v-5 M25 11 v-5 M15 29 v5 M20 29 v5 M25 29 v5 M11 15 h-5 M11 20 h-5 M11 25 h-5 M29 15 h5 M29 20 h5 M29 25 h5"/></g>
+<text class="b" x="70" y="72" text-anchor="middle">Tüüp t3.micro</text>
+<text class="s" x="70" y="88" text-anchor="middle">2 vCPU, 1 GB</text>
+<g transform="translate(310,10) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 h11 l3 3 h16 v17 h-30z"/></g>
+<text class="b" x="330" y="66" text-anchor="middle">AMI</text>
+<text class="s" x="330" y="82" text-anchor="middle">Amazon Linux 2023</text>
+<g transform="translate(600,15) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="20" cy="10" rx="12" ry="4"/><path d="M8 10 v20 a12 4 0 0 0 24 0 v-20"/><path d="M8 20 a12 4 0 0 0 24 0"/></g>
+<text class="b" x="620" y="72" text-anchor="middle">EBS-ketas</text>
+<text class="s" x="620" y="88" text-anchor="middle">8 GB, jääb alles</text>
+<g transform="translate(50,175) scale(1)" stroke="#c62828" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="28" height="24"/><path d="M6 16 h28 M6 24 h28 M15 8 v8 M25 16 v8 M15 24 v8"/></g>
+<text class="b" x="70" y="232" text-anchor="middle">Turvagrupp</text>
+<text class="s" x="70" y="248" text-anchor="middle">port 80</text>
+<g transform="translate(310,185) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="6" ry="14"/><path d="M6 20 h28 M9 12 h22 M9 28 h22"/></g>
+<text class="b" x="330" y="242" text-anchor="middle">Avalik IP</text>
+<text class="s" x="330" y="258" text-anchor="middle">muutub, Elastic IP ei</text>
+<g transform="translate(600,175) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="20" height="15" rx="2"/><path d="M14 18 v-5 a6 6 0 0 1 12 0 v5"/><circle cx="20" cy="25" r="2"/></g>
+<text class="b" x="620" y="232" text-anchor="middle">IAM-roll</text>
+<text class="s" x="620" y="248" text-anchor="middle">õigused ilma võtmeta</text>
+<line class="a" x1="110" y1="95" x2="248" y2="115" marker-end="url(#lxa)"/>
+<line class="a" x1="345" y1="88" x2="345" y2="93" marker-end="url(#lxa)"/>
+<line class="a" x1="580" y1="95" x2="442" y2="115" marker-end="url(#lxa)"/>
+<line class="a" x1="110" y1="180" x2="248" y2="140" marker-end="url(#lxa)"/>
+<line class="a" x1="345" y1="183" x2="345" y2="157" marker-end="url(#lxa)"/>
+<line class="a" x1="580" y1="180" x2="442" y2="140" marker-end="url(#lxa)"/>
+</svg>
+<figcaption>Joonis 1.2. Millest EC2 masin koosneb (Talvik, 2026).</figcaption>
+</figure>
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 225" role="img" aria-label="Masina tüübi nimi t3.micro: t on perekond, 3 on põlvkond, micro on suurus" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="345" y="70" text-anchor="middle" style="font-size:44px;font-weight:700;fill:var(--md-default-fg-color);font-family:var(--md-code-font-family,monospace)"><tspan fill="#2e7d32">t</tspan><tspan fill="var(--md-primary-fg-color)">3</tspan><tspan fill="var(--md-default-fg-color--light)">.</tspan><tspan fill="#c62828">micro</tspan></text>
+<rect class="ok" x="30" y="110" width="190" height="70" rx="6"/><text class="b" x="125.0" y="142.0" text-anchor="middle">t = perekond</text><text class="s" x="125.0" y="158.0" text-anchor="middle">üldotstarbeline, CPU laenab</text>
+<rect class="hi" x="250" y="110" width="190" height="70" rx="6"/><text class="b" x="345.0" y="142.0" text-anchor="middle">3 = põlvkond</text><text class="s" x="345.0" y="158.0" text-anchor="middle">suurem on uuem ja odavam</text>
+<rect class="bad" x="470" y="110" width="190" height="70" rx="6"/><text class="b" x="565.0" y="142.0" text-anchor="middle">micro = suurus</text><text class="s" x="565.0" y="158.0" text-anchor="middle">nano, micro, small … xlarge</text>
+<line class="a" x1="262" y1="76" x2="125" y2="108" marker-end="url(#lxa)"/>
+<line class="a" x1="300" y1="76" x2="345" y2="108" marker-end="url(#lxa)"/>
+<line class="a" x1="390" y1="76" x2="565" y2="108" marker-end="url(#lxa)"/>
+<text class="s" x="345" y="210" text-anchor="middle">Teised perekonnad: m üldine, c arvutus, r mälu, g graafikaprotsessor. Täht g lõpus (t4g) = ARM-protsessor.</text>
+</svg>
+<figcaption>Joonis 1.3. Masina tüübi nimi (Talvik, 2026).</figcaption>
+</figure>
+
 ??? note "Tabel 1.1. EC2 masina osad ja vasted"
     | Osa | Mida määrab | Kas maksab eraldi | Dokumentatsioon |
     |---|---|---|---|
@@ -48,6 +97,41 @@ EC2 masin koosneb mitmest eraldi ressursist. **Masina tüüp** määrab protsess
     | Key pair | SSH-võti sisselogimiseks | ei | [Key pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) |
 
 Masin saab tavaliselt iga käivitusega uue avaliku IP-aadressi. Kui aadress peab jääma samaks, näiteks DNS-kirje jaoks, seotakse masinaga **Elastic IP**. Varukoopia jaoks tehakse kettast snapshot või kogu masinast oma AMI, millest saab hiljem samasuguse masina luua.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 182" role="img" aria-label="Snapshotid nädala jooksul: esimene 8 GB, järgmised ainult muudatused" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<line class="a" x1="30" y1="80" x2="670" y2="80" marker-end="url(#lxa)"/>
+<g transform="translate(60,25) scale(1)" stroke="#2e7d32" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="28" height="18" rx="2"/><circle cx="20" cy="21" r="5"/><path d="M14 12 l2-4 h8 l2 4"/></g>
+<circle cx="80" cy="80" r="5" fill="var(--md-primary-fg-color)"/>
+<text class="b" x="80" y="105" text-anchor="middle">E</text>
+<text class="s" x="80" y="122" text-anchor="middle">esimene</text>
+<text class="c" x="80" y="138" text-anchor="middle">8 GB</text>
+<g transform="translate(190,25) scale(1)" stroke="var(--md-primary-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="28" height="18" rx="2"/><circle cx="20" cy="21" r="5"/><path d="M14 12 l2-4 h8 l2 4"/></g>
+<circle cx="210" cy="80" r="5" fill="var(--md-primary-fg-color)"/>
+<text class="b" x="210" y="105" text-anchor="middle">T</text>
+<text class="s" x="210" y="122" text-anchor="middle">muutused</text>
+<text class="c" x="210" y="138" text-anchor="middle">0,3 GB</text>
+<g transform="translate(320,25) scale(1)" stroke="var(--md-primary-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="28" height="18" rx="2"/><circle cx="20" cy="21" r="5"/><path d="M14 12 l2-4 h8 l2 4"/></g>
+<circle cx="340" cy="80" r="5" fill="var(--md-primary-fg-color)"/>
+<text class="b" x="340" y="105" text-anchor="middle">K</text>
+<text class="s" x="340" y="122" text-anchor="middle">muutused</text>
+<text class="c" x="340" y="138" text-anchor="middle">0,1 GB</text>
+<g transform="translate(450,25) scale(1)" stroke="var(--md-primary-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="28" height="18" rx="2"/><circle cx="20" cy="21" r="5"/><path d="M14 12 l2-4 h8 l2 4"/></g>
+<circle cx="470" cy="80" r="5" fill="var(--md-primary-fg-color)"/>
+<text class="b" x="470" y="105" text-anchor="middle">N</text>
+<text class="s" x="470" y="122" text-anchor="middle">muutused</text>
+<text class="c" x="470" y="138" text-anchor="middle">0,5 GB</text>
+<g transform="translate(580,25) scale(1)" stroke="var(--md-primary-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="28" height="18" rx="2"/><circle cx="20" cy="21" r="5"/><path d="M14 12 l2-4 h8 l2 4"/></g>
+<circle cx="600" cy="80" r="5" fill="var(--md-primary-fg-color)"/>
+<text class="b" x="600" y="105" text-anchor="middle">R</text>
+<text class="s" x="600" y="122" text-anchor="middle">muutused</text>
+<text class="c" x="600" y="138" text-anchor="middle">0,2 GB</text>
+<text class="s" x="345" y="170" text-anchor="middle">Esimene snapshot on terve ketas, järgmised ainult muudetud plokid. Maksad ainult nende eest.</text>
+</svg>
+<figcaption>Joonis 1.4. Snapshot salvestab muudatused (Talvik, 2026).</figcaption>
+</figure>
 
 ??? question "Kontrolli ennast"
     Seiskad masina õhtul ja käivitad hommikul uuesti. Mis on teistsugune ja mis jääb samaks?
