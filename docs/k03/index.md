@@ -1,7 +1,7 @@
 # K3 · Võrk ja kõrge käideldavus
 
 ???+ abstract "Õpiväljundid"
-    - joonistad kahe tsooniga VPC, kus andmebaas on privaatses alamvõrgus;
+    - lood kahe tsooniga VPC, kus serverid ja andmebaas on privaatsetes alamvõrkudes;
     - lood turvagrupid, mis lubavad andmebaasi ühendusi ainult veebiserveritelt;
     - seadistad koormusjaoturi, mis jätab katkise serveri tervisekontrolliga välja;
     - demonstreerid, et leht töötab edasi, kui üks server peatatakse.
@@ -31,6 +31,6 @@
 |---|---|
 | Praktikumi lõpetamine | 2 |
 | Loengu lugemine ning Azure'i ja Google Cloudi võrgu vasted | 3 |
-| Kodutöö: võrgu joonis ja turvagruppide tabel K3 rakendusele | 3 |
+| Kodutöö: veateadetega võrk. Antud VPC-s ei avane leht ja server ei jõua andmebaasini, leia ja paranda vead (marsruut, turvagrupp, võrgu ACL) | 3 |
 | Google Skillsi labor VPC võrguga | 2 |
 | Cloud Practitioner Essentials moodulid 6–7 | 3 |
