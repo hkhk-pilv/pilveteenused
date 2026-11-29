@@ -42,6 +42,17 @@ Kohtumise õpiväljundid on [K1 kava lehel](index.md).
 
 Proovi iga samm kõigepealt ise. Oodatava tulemuse ava vajaduse korral.
 
+!!! warning "Tähelepanu: GitHub enne tundi"
+    Töö esitamiseks peab sinu arvutis olema GitHubi CLI `gh` koos Classroom 50 laiendusega ja sisselogimine. Kui tegid seda juba mõnel teisel kursusel, piisab kontrollist `gh student whoami`. Muidu:
+
+    ```bash
+    gh extension install foundation50/gh-student
+    gh student login
+    gh auth setup-git
+    ```
+
+    `gh student login` avab brauseri, kus kinnitad GitHubis sisselogimise. `gh auth setup-git` laseb `git push`'il kasutada sama sisselogimist, SSH-võtit pole vaja. Võta vastu ka organisatsiooni `hkhk-pilv` kutse ja siis ülesanne: `gh student accept hkhk-pilv <klass> pilv-k01-esimene-server`. Klassi nime ütleb õpetaja.
+
 ## Abi ja taastamine
 
 Küsi õpetajalt. Lisa küsimusele veateade tekstina. Enne saatmist eemalda konto number, võtmed ja paroolid.
@@ -313,7 +324,7 @@ Ava oma repositoorium GitHubis, kaust `logid`, **Add file → Upload files** ja 
 Repositooriumi teeb Classroom 50, kui võtad ülesande vastu. Aadressi leiad GitHubis nupu **Code** alt. Faili saad repositooriumi kahel viisil: GitHubi veebis **Add file → Upload files** või käsurealt:
 
 ```bash
-git clone <sinu-repositooriumi-aadress> k01
+gh repo clone <sinu-repositooriumi-nimi> k01
 cd k01
 cp ~/Downloads/01-masinad.png logid/
 git add logid/01-masinad.png

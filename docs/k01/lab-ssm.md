@@ -355,7 +355,7 @@ Laadi fail `02-ssm.txt` oma repositooriumi kausta `logid` (**Add file → Upload
 Repositooriumi teeb Classroom 50, kui võtad ülesande vastu. Aadressi leiad GitHubis nupu **Code** alt. Faili saad repositooriumi kahel viisil: GitHubi veebis **Add file → Upload files** või käsurealt:
 
 ```bash
-git clone <sinu-repositooriumi-aadress> k01
+gh repo clone <sinu-repositooriumi-nimi> k01
 cd k01
 cp ~/Downloads/02-ssm.txt logid/
 git add logid/02-ssm.txt
