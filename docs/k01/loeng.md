@@ -57,6 +57,8 @@ Pilve juures on uus see, et kindlat serverit ei rendi. Rendid arvutusvõimsust j
 <figcaption>Joonis 1.1. Pilve taga on andmekeskus (Talvik, 2026).</figcaption>
 </figure>
 
+Kui küsid pilvest masinat, ei helista sa kellelegi ega oota tarnet. Konsool või käsk saadab päringu pilve haldustarkvarale, mis teeb kõik ülejäänu sekunditega ise.
+
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 150" role="img" aria-label="Kuidas pilv töötab: sina küsid masinat, pilve haldus kontrollib õigused, leiab vaba serveri ja masin töötab, arve iga sekundi eest" xmlns="http://www.w3.org/2000/svg">
 <style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
@@ -476,6 +478,7 @@ Pilveteenused jagatakse kolme mudelisse selle järgi, kui suure osa haldab pakku
 <figcaption>Joonis 3.1. Mida haldad ise ja mida pakkuja eri mudelites (Talvik, 2026).</figcaption>
 </figure>
 
+Sama asja saab vaadata ka teistpidi: kes teenust kasutab. Püramiidi tipus on valmis rakendused, mida kasutab iga töötaja. All on taristu, millega töötab süsteemiadministraator.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 305" role="img" aria-label="Püramiid: all IaaS masinad, võrk ja kettad süsteemiadministraatorile, keskel PaaS platvorm arendajale, üleval SaaS valmis rakendus kasutajale, igaühe juures näited" xmlns="http://www.w3.org/2000/svg">
@@ -798,6 +801,8 @@ Iga regioon koosneb andmekeskustest. **Andmekeskus** on ruum, hoone või terve k
 </svg>
 <figcaption>Joonis 5.2. Mis on andmekeskuses (Talvik, 2026).</figcaption>
 </figure>
+
+Andmekeskuse serverit saab kasutada mitmel viisil. Mida rohkem haldab andmekeskuse omanik, seda vähem tööd jääb sulle ja seda vähem saad ise valida.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 230" role="img" aria-label="Kus server võib asuda: kontori serveriruum, kaasmajutus andmekeskuses, hallatud server ja avalik pilv; vasakult paremale haldab pakkuja üha rohkem" xmlns="http://www.w3.org/2000/svg">

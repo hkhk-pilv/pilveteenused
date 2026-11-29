@@ -74,6 +74,24 @@ Vali `veeb-1`, vajuta **Connect** ja ava vaheleht **Session Manager**.
 ??? success "Oodatav tulemus"
     Nupp **Connect** on hall ja all on teade, et SSM Agent ei ole ühendatud või masinal puudub vajalik roll.
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 130" role="img" aria-label="Ilma rollita on Session Manageri Connect nupp hall, pärast veeb-roll lisamist avaneb terminal" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="t" x="170" y="22" text-anchor="middle">Enne: roll puudub</text>
+<text class="t" x="520" y="22" text-anchor="middle">Pärast: roll on masinal</text>
+<rect class="box" x="20" y="40" width="130" height="50" rx="6"/><text class="b" x="85.0" y="62.0" text-anchor="middle">Konsool</text><text class="s" x="85.0" y="78.0" text-anchor="middle">Connect</text>
+<line class="a" x1="150" y1="65" x2="198" y2="65" marker-end="url(#lxa)"/>
+<rect class="bad" x="200" y="40" width="130" height="50" rx="6"/><text class="b" x="265.0" y="62.0" text-anchor="middle">veeb-1</text><text class="s" x="265.0" y="78.0" text-anchor="middle">SSM Agent: õigus puudub</text>
+<text class="s" x="170" y="115" text-anchor="middle">Connect nupp on hall</text>
+<rect class="box" x="370" y="40" width="130" height="50" rx="6"/><text class="b" x="435.0" y="62.0" text-anchor="middle">Konsool</text><text class="s" x="435.0" y="78.0" text-anchor="middle">Connect</text>
+<line class="a" x1="500" y1="65" x2="548" y2="65" marker-end="url(#lxa)"/>
+<rect class="ok" x="550" y="40" width="130" height="50" rx="6"/><text class="b" x="615.0" y="62.0" text-anchor="middle">veeb-1</text><text class="s" x="615.0" y="78.0" text-anchor="middle">veeb-roll</text>
+<text class="s" x="520" y="115" text-anchor="middle">terminal avaneb brauseris</text>
+</svg>
+<figcaption>Joonis 1.1. Sama masin enne ja pärast rolli lisamist (Talvik, 2026).</figcaption>
+</figure>
+
 Masinas töötab SSM Agent, aga ta ei saa Systems Manageriga rääkida, sest tal pole õigust. Õigus tuleb IAM-rollist, mida masinal veel pole. Seda viga näed töökohas sageli: masin on üleval, aga Session Manager seda ei näe.
 
 ??? question "Leia põhjus"

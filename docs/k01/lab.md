@@ -211,6 +211,27 @@ Vali `veeb-1` ja vaata allpool vahelehti **Details**, **Security**, **Networking
 - turvagrupi reeglid;
 - ketta suurus.
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 205" role="img" aria-label="Masina veeb-1 andmed vahelehtedel: tsoon, privaatne ja avalik IP, turvagrupp, ketas ja sildid" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="hi" x="250" y="70" width="190" height="60" rx="6"/><text class="b" x="345.0" y="97.0" text-anchor="middle">veeb-1</text><text class="s" x="345.0" y="113.0" text-anchor="middle">i-0abc…</text>
+<rect class="box" x="10" y="10" width="180" height="46" rx="6"/><text class="b" x="100.0" y="30.0" text-anchor="middle">Tsoon</text><text class="s" x="100.0" y="46.0" text-anchor="middle">eu-north-1b</text>
+<rect class="box" x="10" y="80" width="180" height="46" rx="6"/><text class="b" x="100.0" y="100.0" text-anchor="middle">Privaatne IP</text><text class="s" x="100.0" y="116.0" text-anchor="middle">172.31.x.x</text>
+<rect class="ok" x="10" y="150" width="180" height="46" rx="6"/><text class="b" x="100.0" y="170.0" text-anchor="middle">Avalik IP</text><text class="s" x="100.0" y="186.0" text-anchor="middle">13.48.x.x</text>
+<rect class="bad" x="500" y="10" width="180" height="46" rx="6"/><text class="b" x="590.0" y="30.0" text-anchor="middle">Turvagrupp</text><text class="s" x="590.0" y="46.0" text-anchor="middle">veeb-sg: port 80</text>
+<rect class="box" x="500" y="80" width="180" height="46" rx="6"/><text class="b" x="590.0" y="100.0" text-anchor="middle">Ketas</text><text class="s" x="590.0" y="116.0" text-anchor="middle">8 GiB gp3</text>
+<rect class="box" x="500" y="150" width="180" height="46" rx="6"/><text class="b" x="590.0" y="170.0" text-anchor="middle">Sildid</text><text class="s" x="590.0" y="186.0" text-anchor="middle">Kursus, Keskkond</text>
+<line class="a" x1="190" y1="33" x2="248" y2="85" marker-end="url(#lxa)"/>
+<line class="a" x1="190" y1="103" x2="248" y2="100" marker-end="url(#lxa)"/>
+<line class="a" x1="190" y1="173" x2="248" y2="118" marker-end="url(#lxa)"/>
+<line class="a" x1="500" y1="33" x2="442" y2="85" marker-end="url(#lxa)"/>
+<line class="a" x1="500" y1="103" x2="442" y2="100" marker-end="url(#lxa)"/>
+<line class="a" x1="500" y1="173" x2="442" y2="118" marker-end="url(#lxa)"/>
+</svg>
+<figcaption>Joonis 3.2. Mida masina vahelehtedelt leiad (Talvik, 2026).</figcaption>
+</figure>
+
 ??? success "Oodatav tulemus"
     ID algab `i-0`, tsoon on näiteks `eu-north-1b`. Avalik IP on internetis nähtav, privaatne IP algab `172.31.` ja on ainult AWS-i võrgus. Turvagrupp lubab sisse ainult porti 80. Ketas on 8 GiB.
 
