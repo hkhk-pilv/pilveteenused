@@ -33,7 +33,11 @@ Sul on AWS-i konto Free planiga ja brauser. Midagi ei pea oma arvutisse paigalda
 Sinu ülesanne:
 
 - teha konto valmis: MFA, IAM-kasutaja `admin`, eelarvehäired ja regioon;
-- luua konsoolis veebiserver `veeb-1` ja turvagrupp `veeb-sg`;
+- leida konsoolist regioonid, tsoonid, masina tüübid ja Free plani jääk;
+- luua konsoolis veebiserver `veeb-1` ja turvagrupp `veeb-sg` ning lisada sildid;
+- jälgida masinat süsteemilogi, olekukontrollide ja mõõdikutega;
+- seisata ja käivitada masin, siduda ja vabastada Elastic IP;
+- teha teises tsoonis sama masin `veeb-2` ja see kustutada;
 - salvestada leht CloudShellis faili `logid/01-leht.txt`;
 - laadida kaust `logid` oma repositooriumisse.
 
@@ -42,8 +46,10 @@ Faili kontrollib GitHubis automaatkontroll.
 ??? abstract "Õpiväljundid"
     1. Seadistad AWS-i konto nii, et igapäevane töö ei käi root-kasutajaga ja kulu on jälgitav.
     2. Lood konsoolis EC2 masina, mis seadistab end esimesel käivitusel ise.
-    3. Selgitad, mida teevad turvagrupp ja user data.
-    4. Leiad masina süsteemilogist, kas käivitusskript töötas.
+    3. Selgitad, mida teevad turvagrupp, user data ja sildid.
+    4. Leiad süsteemilogist ja mõõdikutest, kas masin ja käivitusskript töötavad.
+    5. Selgitad, mis muutub masina seiskamisel ja millal on vaja Elastic IP-d.
+    6. Lood samasuguse masina teises tsoonis ja selgitad, miks seda tehakse.
 
 Proovi iga samm kõigepealt ise. Lahenduse ja oodatava tulemuse ava vajaduse korral.
 
@@ -70,11 +76,44 @@ Kui tegid konto juba kodus, kontrolli siin ainult tulemust. Kui ei teinud, tee [
 ??? warning "Kui sisse logitud on root-kasutaja"
     Logi välja ja logi sisse aadressilt, mille kirjutasid üles IAM-kasutaja loomisel (**Console sign-in URL**). Kui aadress kadus, leiad selle root-kasutajana **IAM** avalehelt, rida **Sign-in URL for IAM users**.
 
-## Osa 2 · Veebiserver konsoolis
+## Osa 2 · Konsool ja regioon
+
+Enne masina loomist vaatad, kus ja millest masina saab teha. Kõik valikud, mida järgmises osas teed, on siin näha.
+
+### 2.1 Regioonid ja tsoonid
+
+Ava konsooli paremast ülanurgast regioonide loend. Vali korraks **Europe (Frankfurt)** ja ava **EC2 → Instances**. Siis vali tagasi **Europe (Stockholm)**.
+
+??? success "Oodatav tulemus"
+    Frankfurdis on masinate loend tühi, kuigi sul on Stockholmis masinaid. Iga regioon on eraldi ja konsool näitab korraga ainult ühe regiooni ressursse.
+
+Ava **EC2 → Dashboard** ja leia paremalt **Zones** või **Service health**. Mitu käideldavustsooni on regioonis `eu-north-1` ja mis nimed neil on ([regioonid ja tsoonid](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html))?
+
+??? success "Oodatav tulemus"
+    Kolm tsooni: `eu-north-1a`, `eu-north-1b` ja `eu-north-1c`.
+
+### 2.2 Masina tüübid ja hinnad
+
+Ava **EC2 → Instance Types**. Otsi `t3.micro` ja `t3.large` ning võrdle vCPU-de arvu ja mälu. Leia veerust **On-Demand Linux pricing** tunnihind ([masina tüübid](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)).
+
+??? question "Kontrolli ennast"
+    Mitu korda kallim on `t3.large` kui `t3.micro` ja mitu korda rohkem on tal mälu?
+
+    ??? success "Vastus"
+        `t3.micro` on 2 vCPU ja 1 GiB, `t3.large` 2 vCPU ja 8 GiB. Hind on umbes 8 korda suurem, sama palju kui mälu. Protsessoreid on mõlemal kaks.
+
+### 2.3 Free plan ja kulu
+
+Ava **Billing and Cost Management → Free plan** (või **Free tier**). Kirjuta üles, kui palju krediiti on alles ja mitu päeva on plaanil jäänud ([Free Tier](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html)).
+
+??? success "Oodatav tulemus"
+    Krediit on umbes 100–200 dollarit ja päevi alla 183. Pärast praktikumi kontrolli uuesti, kas krediit vähenes.
+
+## Osa 3 · Veebiserver konsoolis
 
 Masina teed konsoolis. Nii näed kõiki valikuid, millest masin koosneb. Sama masin käsurealt on lisaülesanne 1.
 
-### 2.1 Masina skript
+### 3.1 Masina skript
 
 **User data** on skript, mille masin käivitab esimesel käivitusel. Selle skriptiga paigaldab masin nginx'i ja kirjutab avalehe. Masina ID ja tsooni küsib skript masina enda metaandmete teenusest aadressil `169.254.169.254`, mis on kättesaadav ainult masina seest.
 
@@ -94,7 +133,7 @@ Masina teed konsoolis. Nii näed kõiki valikuid, millest masin koosneb. Sama ma
 
 Amazon Linux 2023 kasutab paketihaldurit `dnf` nagu AlmaLinux, seega on käsud tuttavad. Esimene `curl` küsib metaandmete teenuselt lühiajalise võtme ja järgmised kasutavad seda. Seda nõuab metaandmete teenuse teine versioon ([IMDSv2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html)).
 
-### 2.2 Masina loomine
+### 3.2 Masina loomine
 
 Ava **EC2**, vasakult **Instances**, ja vajuta **Launch instance**. Täida väljad nii:
 
@@ -103,7 +142,7 @@ Ava **EC2**, vasakult **Instances**, ja vajuta **Launch instance**. Täida välj
 - **Instance type**: `t3.micro`;
 - **Key pair**: **Proceed without a key pair**, sest SSH-d täna ei kasuta;
 - **Network settings**: vajuta **Edit**, vali **Create security group**, nimi `veeb-sg`, kirjeldus „Veebiserver“. Eemalda SSH reegel ja lisa reegel **HTTP**, allikas **Anywhere**;
-- **Advanced details**, väli **User data**: kleebi skript sammust 2.1.
+- **Advanced details**, väli **User data**: kleebi skript sammust 3.1.
 
 Vajuta **Launch instance**. Juhend piltidega on AWS-i dokumentatsioonis: [EC2 masina käivitamine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html).
 
@@ -112,7 +151,7 @@ Vajuta **Launch instance**. Juhend piltidega on AWS-i dokumentatsioonis: [EC2 ma
 
 **Turvagrupp** (security group) on masina tulemüür AWS-i poolel. Grupp `veeb-sg` lubab porti 80 kõikjalt ja teisi porte ei luba. Nimed `veeb-1` ja `veeb-sg` on olulised, sest K4-s leiad ressursid nende järgi ja K5-s impordid need koodi.
 
-### 2.3 Leht brauseris
+### 3.3 Leht brauseris
 
 Vali masin ja kopeeri allpool vahekaardilt **Details** väärtus **Public IPv4 address**. Ava brauseris `http://<aadress>`.
 
@@ -133,7 +172,84 @@ Vali masin ja kopeeri allpool vahekaardilt **Details** väärtus **Public IPv4 a
     ??? success "Vastus"
         Masin käivitas user data skripti esimesel käivitusel ise. Masinasse sisse logima ei pidanud keegi.
 
-## Osa 3 · Leht faili
+### 3.4 Sildid
+
+Silt (tag) on võti ja väärtus, mille paned ressursile. Siltide järgi leiad ressursse, jagad kulu ja K5-s haldad masinaid korraga ([sildid](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html)).
+
+Vali `veeb-1`, vaheleht **Tags → Manage tags** ja lisa:
+
+- `Kursus` = `ITS-25`
+- `Keskkond` = `test`
+- `Omanik` = sinu kasutajanimi
+
+??? success "Oodatav tulemus"
+    Masinal on neli silti: `Name` ja kolm uut. **Instances** loendis saad otsinguribal filtreerida näiteks `Keskkond = test`.
+
+## Osa 4 · Masina jälgimine ilma sisselogimiseta
+
+Masinasse sisse veel ei saa: SSH-võtit pole ja port 22 on kinni. Konsool näitab siiski palju.
+
+### 4.1 Süsteemilogi ja ekraanipilt
+
+Vali `veeb-1` ja **Actions → Monitor and troubleshoot → Get system log**. Leia logist read, kus `cloud-init` käivitab skripti ja `dnf` paigaldab nginx'i. Siis vali **Get instance screenshot**.
+
+??? success "Oodatav tulemus"
+    Logi lõpus on rida `Cloud-init ... finished at ...`. Ekraanipildil on Linuxi sisselogimisaken, nagu oleks masinal monitor ([masinale ei pääse ligi](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshoot-unreachable-instance.html)).
+
+### 4.2 Olekukontrollid ja mõõdikud
+
+Ava vaheleht **Status and alarms**, siis **Monitoring**. Ava leht brauseris kümme korda järjest ja vaata graafikut **Network in** mõne minuti pärast ([mõõdikud](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html)).
+
+??? question "Kontrolli ennast"
+    Mis vahe on **System status check** ja **Instance status check** vahel?
+
+    ??? success "Vastus"
+        System status check kontrollib AWS-i poolt: füüsilist serverit ja võrku. Kui see ebaõnnestub, on viga pakkuja poolel ja aitab masina seiskamine ja käivitamine, sest siis kolib masin teise serverisse. Instance status check kontrollib sinu operatsioonisüsteemi: näiteks täis ketast või vigast seadistust.
+
+## Osa 5 · Seiskamine, käivitamine ja Elastic IP
+
+### 5.1 Seiska ja käivita
+
+Kirjuta üles masina avalik IP. Vali **Instance state → Stop instance**, oota olekut **Stopped**, siis **Start instance** ([masina elutsükkel](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)).
+
+**Mõtle enne:** mis on pärast käivitamist teistsugune?
+
+??? success "Oodatav tulemus"
+    Avalik IP on uus. Masina ID, ketas ja leht on samad. nginx käivitus ise, sest skript lülitas selle käsuga `systemctl enable` sisse. Leht võib näidata sama tsooni, sest seisatud masin jääb oma tsooni.
+
+### 5.2 Püsiv aadress
+
+DNS-kirje jaoks on vaja aadressi, mis ei muutu. Ava **EC2 → Elastic IPs → Allocate Elastic IP address**, siis **Actions → Associate Elastic IP address** ja vali `veeb-1` ([Elastic IP](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/working-with-eips.html)). Seiska ja käivita masin uuesti.
+
+??? success "Oodatav tulemus"
+    Masina avalik IP on nüüd Elastic IP ega muutu pärast seiskamist.
+
+!!! warning "Tähelepanu: Elastic IP maksab"
+    Elastic IP maksab iga tunni eest, ka siis, kui masin on seisatud. Kui katse on tehtud, vali **Actions → Disassociate Elastic IP address** ja siis **Release Elastic IP addresses**.
+
+## Osa 6 · Teine masin teises tsoonis
+
+[Loengu osas 5](loeng.md#5-regioon-ja-kaideldavustsoon) on rakendus kahes tsoonis. Teed nüüd teise masina, mis on täpselt nagu esimene, aga teises tsoonis.
+
+Vali `veeb-1` ja **Actions → Image and templates → Launch more like this** ([Launch more like this](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/launch-more-like-this.html)). Muuda:
+
+- **Name**: `veeb-2`;
+- **Network settings → Edit → Subnet**: vali alamvõrk, mille tsoon erineb `veeb-1` tsoonist.
+
+Kontrolli, et user data ja turvagrupp `veeb-sg` tulid kaasa, ja vajuta **Launch instance**.
+
+??? success "Oodatav tulemus"
+    `veeb-2` leht näitab teist masina ID-d ja teist tsooni. K3-s paned mõlema ette koormusjaoturi, nii et kasutaja näeb ühte aadressi.
+
+??? question "Kontrolli ennast"
+    Mis juhtub kasutajatega, kui `veeb-1` tsoonis kaob vool, aga koormusjaoturit veel ei ole?
+
+    ??? success "Vastus"
+        `veeb-1` aadress ei vasta. Kasutaja peaks ise teadma `veeb-2` aadressi. Koormusjaotur teeb selle ümberlülituse automaatselt.
+
+Kustuta `veeb-2`: **Instance state → Terminate instance**. K3-s teed uue.
+
+## Osa 7 · Leht faili
 
 Automaatkontroll vajab tõendit, et leht töötab. Ava konsooli ülaribalt **CloudShell** (terminali ikoon). CloudShell on brauseris töötav Linuxi terminal, kus AWS CLI on juba sisse logitud.
 
@@ -145,7 +261,7 @@ curl -s http://<avalik IP> | tee logid/01-leht.txt
 ??? success "Oodatav tulemus"
     Väljundis ja failis on „Tere pilvest!“, masina ID ja tsoon.
 
-Masin jääb tööle järgmiseks praktikumiks. Kui täna rohkem ei jätka, seiska see: vali masin ja **Instance state → Stop instance**. Seisatud masin ei maksa tööaja eest, ainult ketta eest.
+Kontrolli **Billing → Free plan**, kui palju krediiti kulus. Masin `veeb-1` jääb alles järgmiseks praktikumiks. Kui täna rohkem ei jätka, seiska see: vali masin ja **Instance state → Stop instance**. Seisatud masin ei maksa tööaja eest, ainult ketta eest.
 
 ## Töö esitamine
 
@@ -266,20 +382,8 @@ Lisaülesannetes teed sama asja teisel viisil või vaatad masina sisse.
 
     Kustuta pärast masin `veeb-cli` ja selle turvagrupp, `veeb-1` jääb alles.
 
-??? example "2 · Mis masina sees juhtus"
-    Vali masin ja **Actions → Monitor and troubleshoot → Get system log**. Leia logist read, kus `dnf` paigaldab nginx'i ja `cloud-init` lõpetab. Mitu sekundit võttis käivitusskript?
-
-    ??? success "Vastus"
-        cloud-init kirjutab lõpus rea `Cloud-init ... finished at ... Up N seconds`. Käivitusskripti väljund on ka masinas failis `/var/log/cloud-init-output.log`, mida loed järgmises praktikumis Session Manageriga.
-
-??? example "3 · Seiskamine või kustutamine"
-    Seiska `veeb-1` ja käivita uuesti. Ava leht. Mis muutus? Ava **EC2 → Volumes**: mis jäi alles seiskamise ajal?
-
-    ??? success "Vastus"
-        Avalik IP-aadress muutus, sest seiskamisel see vabastatakse. Ketas jäi alles ja maksab edasi. nginx käivitus ise, sest skript lülitas selle käsuga `systemctl enable` sisse. User data skripti teist korda ei käivitatud.
-
-??? example "4 · Hind enne masinat"
+??? example "2 · Hind enne masinat"
     Ava [AWS Pricing Calculator](https://calculator.aws/), vali EC2, regioon `eu-north-1`, tüüp `t3.micro` ja kasutus 24 tundi päevas terve kuu. Lisa avalik IPv4-aadress ja 8 GB ketas. Võrdle sama masinaga Azure'i ([kalkulaator](https://azure.microsoft.com/pricing/calculator/), `B1s`) ja Google Cloudi ([kalkulaator](https://cloud.google.com/products/calculator), `e2-micro`) Rootsi või Soome regioonis.
 
-??? example "5 · Sama server Azure'is või Google Cloudis"
+??? example "3 · Sama server Azure'is või Google Cloudis"
     Kui sul on Azure'i või Google Cloudi konto, loo sama masin seal. Azure'is on turvagrupi vaste **Network security group** ja user data vaste **Custom data**, Google Cloudis **firewall rule** ja **startup script**. Kustuta masin pärast lehe kontrollimist.
