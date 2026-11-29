@@ -6,14 +6,16 @@ DevOps Lite kursusel seadistasid Ansible'i, konteinerite ja CI/CD-ga kooli virtu
 
 ## Teemad kohtumiste kaupa
 
-| Kohtumine | Teema | Praktikum |
+Iga teema teed kolm korda: kõigepealt konsoolis hiirega, et näha kõiki valikuid, siis AWS CLI käskudega ja lõpuks OpenTofu koodina, mida saab Gitis hoida ja korrata.
+
+| Kohtumine | Teema | Konsool → CLI → OpenTofu |
 |---|---|---|
-| K1 | Mis on pilv: oma serveriruum ja pilv, IaaS, PaaS ja SaaS, kolm suurt pakkujat, AWS-i regioonid ja konto | AWS-i konto, veebiserver konsoolis ja käsurealt, koristus |
-| K2 | AWS-i põhiteenused: arvutus, salvestus, andmebaas, võrk ja turve, liidesed, tasuta tase ja hinnang | AWS CLI, S3, näidisarhitektuur koos hinnanguga |
-| K3 | Microsoft Azure: ajalugu, regioonid, subscription, teenused, Azure CLI, kalkulaator | Sama arhitektuur Azure'i teenustega ja hinnaga |
-| K4 | Google Cloud: ajalugu, regioonid, projektid, teenused, gcloud, kalkulaator | Google Skillsi labor ajutises GCP projektis, sama arhitektuur GCP-s |
-| K5 | Kolm pilve kõrvuti ja üks kood: OpenTofu kolme providerga | AWS-i taristu OpenTofuga, Azure ja GCP plaanina |
-| K6 | Kulu, jälgimine, sertifikaadid ja õpitee | Lõputöö kaitsmine |
+| K1 | Mis on pilv: oma serveriruum ja pilv, IaaS, PaaS ja SaaS, kolm suurt pakkujat, regioonid, konto ja kulu | Veebiserver EC2-s konsoolis ja CLI-ga, koristus |
+| K2 | EC2 lähemalt ja turvaline ligipääs: IAM-roll, Session Manager (SSM) ilma SSH-võtmeta, varundus | Sama server kolmel viisil, esimene OpenTofu kood |
+| K3 | Salvestus ja andmebaas: S3, elutsükli reeglid, RDS, Azure'i ja Google Cloudi vasted | S3 ja RDS konsoolis, CLI-ga ja OpenTofuga |
+| K4 | Võrk: VPC, avalik ja privaatne alamvõrk, security group | Kogu võrk OpenTofuga, Azure'i ja GCP vasted |
+| K5 | Rakendus pilves ja automaatne tarne: GitHub Actions paigaldab AWS-i ilma püsiva võtmeta | OpenTofu konveieris |
+| K6 | Kulu, jälgimine (CloudWatch), kolm pilve kõrvuti, sertifikaadid | Lõputöö kaitsmine |
 
 ## Iseseisev töö
 
