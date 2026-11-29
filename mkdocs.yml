@@ -79,6 +79,8 @@ nav:
     - Loeng 2 · EC2 ja IAM: k01/loeng-ec2.md
     - Praktikum 2 · Session Manager: k01/lab-ssm.md
     - Kodutöö: k01/kodutoo.md
+  - K4 · Azure:
+    - Loeng: k04/loeng.md
 
 extra_css:
 - stylesheets/extra.css
