@@ -158,23 +158,23 @@ Ava **Systems Manager → Session Manager → Session history**. Seal on sinu se
 
 ### 1.6 Õpetajale ligipääs
 
-Kui vajad abi või kui tööd kontrollitakse, peab õpetaja nägema sinu kontot. Selleks lood rolli, mida tohib kasutada ainult õpetaja AWS-i konto. Parooli ega võtit sa kellelegi ei anna ja ligipääsu saad igal ajal ära võtta, kui rolli kustutad ([rolli loomine teisele kontole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html)).
+Õpetaja peab nägema sinu masinaid, kui vajad abi või kui tööd kontrollitakse. Selleks lood rolli, mida tohib kasutada ainult õpetaja AWS-i konto ja mis lubab masinaid ainult vaadata. Parooli ega võtit sa kellelegi ei anna ja ligipääsu saad igal ajal ära võtta, kui rolli kustutad ([rolli loomine teisele kontole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html)).
 
 1. Ava **IAM → Roles → Create role**.
 2. **Trusted entity type**: **AWS account**, vali **Another AWS account** ja kirjuta **Account ID** väljale õpetaja konto number. Selle leiad oma repositooriumi failist `README.md`. Vajuta **Next**.
-3. Otsi ja märgi kaks poliitikat: `ReadOnlyAccess` ja `AmazonSSMFullAccess`. Vajuta **Next**.
+3. Otsi ja märgi poliitika `AmazonEC2ReadOnlyAccess`. Vajuta **Next**.
 4. **Role name**: `opetaja`. Vajuta **Create role**.
 
 Täida siis vorm [AWS-i konto number](https://forms.gle/UqEgDDTTVgnjZboQ7). Logi sisse kooli kontoga. Oma konto numbri leiad konsooli paremast ülanurgast.
 
 ??? success "Oodatav tulemus"
-    Rollide loendis on `opetaja`. Rolli lehel **Trust relationships** on õpetaja konto number ja **Permissions** all kaks poliitikat.
+    Rollide loendis on `opetaja`. Rolli lehel **Trust relationships** on õpetaja konto number ja **Permissions** all poliitika `AmazonEC2ReadOnlyAccess`.
 
 ??? question "Kontrolli ennast"
     Miks on see turvalisem kui anda õpetajale oma `admin` kasutaja parool?
 
     ??? success "Vastus"
-        Õpetaja ei saa sinu parooli ega võtit. Rollil on lugemisõigus ja Systems Manageri õigus. Masinaid kustutada, kasutajaid luua ega arveldust muuta ta ei saa. Kui rolli kustutad, kaob ligipääs kohe.
+        Õpetaja ei saa sinu parooli ega võtit. Roll lubab ainult masinaid vaadata. Midagi muuta, käivitada ega kustutada see ei luba. Kui rolli kustutad, kaob ligipääs kohe.
 
 ## Osa 2 · Varukoopia snapshot'iga
 
