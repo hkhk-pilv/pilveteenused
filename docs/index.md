@@ -137,4 +137,9 @@ Kursusel on 80 tundi iseseisvat tööd, umbes 13 tundi kohtumise kohta. Pakkujat
 
 Igal õppijal on oma AWS-i konto Free planiga. Tee konto enne esimest kohtumist [AWS-i konto juhendi](aws-konto.md) järgi, sest kinnitamine võib võtta tunde. Free planil kaardilt raha ei võeta. Andmebaas ja koormusjaotur kulutavad krediiti tunni kaupa, seepärast kustutad need tunni lõpus. Masin on kohtumiste vahel seisatud. Kuluhoiatus annab teada, kui kulu ületab 10 dollarit.
 
-Azure'i ja Google Cloudi kontot ei pea tegema. Mõlemad küsivad registreerimisel krediitkaarti. Kui sul on konto olemas, võid praktikumi sammud teha ka seal.
+Azure'i ja Google Cloudi kontot ei pea tegema, sest mõlemad küsivad registreerimisel krediit- või deebetkaarti. Raha kaardilt ei võeta, kaardile tehakse ainult ajutine kuni 1-dollariline broneering. Kui sul on kaart ja tahad proovida, tee konto:
+
+- **Azure:** [Azure'i tasuta konto](https://azure.microsoft.com/pricing/purchase-options/azure-account), 200 dollarit krediiti 30 päevaks ja osa teenuseid tasuta 12 kuud;
+- **Google Cloud:** [Free Trial](https://docs.cloud.google.com/free/docs/free-cloud-features), 300 dollarit krediiti 90 päevaks. Tasuta e2-micro masin on ainult USA regioonides.
+
+Siis saad iga praktikumi lisaülesandes teha sama asja ka Azure'is või Google Cloudis. Kui krediit või aeg lõpeb, peatab pakkuja ressursid ise ja raha ei võeta, kui sa ise tasulisele kontole üle ei lähe. Ilma kaardita saad Google Cloudi konsooli proovida [Google Skillsi](https://www.skills.google/) laborites, mis annavad ajutise projekti.
