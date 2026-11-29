@@ -7,30 +7,7 @@ tags:
 
 # Praktikum: esimene masin konsoolis
 
-Täna teed AWS-i konsoolis brauseris hiirega oma esimese virtuaalmasina `veeb-1`. Põhiosas ühtegi käsku ei kirjuta. Vaatad, kust masina saab, millest see koosneb, mida see maksab ja mis juhtub, kui seda seisata. Proovid masina suuruse muutmist, lisaketast, automaatset taastamist ja püsivat IP-aadressi.
-
-<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
-<svg viewBox="0 0 690 238" role="img" aria-label="Konsoolis hiirega luuakse turvagrupp veeb-sg, masin veeb-1 tsoonis a ja proovimiseks veeb-2 tsoonis b ning Elastic IP" xmlns="http://www.w3.org/2000/svg">
-<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
-<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<g transform="translate(20,40) scale(1.2)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="22" height="15" rx="1"/><path d="M5 30 h30 l-3-5 h-24z"/></g>
-<text class="b" x="45" y="105" text-anchor="middle">Konsool</text>
-<text class="s" x="45" y="121" text-anchor="middle">brauseris, hiirega</text>
-<line class="a" x1="80" y1="65" x2="155" y2="65" marker-end="url(#lxa)"/>
-<rect class="box" x="160" y="10" width="520" height="190" rx="10"/>
-<text class="t" x="178" y="32" text-anchor="start">AWS · eu-north-1</text>
-<rect class="bad" x="180" y="50" width="150" height="50" rx="6"/><text class="b" x="255.0" y="72.0" text-anchor="middle">veeb-sg</text><text class="s" x="255.0" y="88.0" text-anchor="middle">tulemüür, port 80</text>
-<rect class="ok" x="350" y="45" width="150" height="140" rx="8" style="fill-opacity:.07"/>
-<text class="s" x="425" y="65" text-anchor="middle">tsoon a</text>
-<rect class="ok" x="360" y="75" width="130" height="50" rx="6"/><text class="b" x="425.0" y="97.0" text-anchor="middle">veeb-1</text><text class="s" x="425.0" y="113.0" text-anchor="middle">jääb alles</text>
-<rect class="hi" x="515" y="45" width="150" height="140" rx="8" style="fill-opacity:.07"/>
-<text class="s" x="590" y="65" text-anchor="middle">tsoon b</text>
-<rect class="box" x="525" y="75" width="130" height="50" rx="6"/><text class="b" x="590.0" y="97.0" text-anchor="middle">veeb-2</text><text class="s" x="590.0" y="113.0" text-anchor="middle">proovid ja kustutad</text>
-<rect class="box" x="180" y="125" width="150" height="50" rx="6"/><text class="b" x="255.0" y="147.0" text-anchor="middle">Elastic IP</text><text class="s" x="255.0" y="163.0" text-anchor="middle">proovid ja vabastad</text>
-<text class="s" x="345" y="225" text-anchor="middle">Käske ei kirjuta. Järgmises praktikumis avad veeb-1 terminali ja teed sellest veebiserveri.</text>
-</svg>
-<figcaption>Joonis 1.1. Mida praktikumis teed (Talvik, 2026).</figcaption>
-</figure>
+Täna teed AWS-i konsoolis brauseris hiirega oma esimese virtuaalmasina `veeb-1`. Põhiosas ühtegi käsku ei kirjuta. Vaatad, kust masina saab, millest see koosneb, mida see maksab ja mis juhtub, kui seda seisata. Proovid masina suuruse muutmist, lisaketast ja automaatset taastamist.
 
 ## Algseis ja tulemus
 
@@ -47,7 +24,7 @@ Sinu ülesanne:
 - leida konsoolist regioonid, tsoonid, masina tüübid ja Free plani jääk;
 - luua masin `veeb-1` ja turvagrupp `veeb-sg` ning lisada sildid;
 - jälgida masinat süsteemilogi, olekukontrollide ja graafikutega;
-- seisata ja käivitada masin, siduda ja vabastada Elastic IP;
+- seisata ja käivitada masin;
 - muuta masina suurust, lisada kustutamise kaitse, lisaketas ja taastamise alarm;
 - teha ekraanipilt masinate loendist ja laadida see GitHubi faili `logid/01-masinad.png`.
 
@@ -58,7 +35,7 @@ Esitad ühe faili: ekraanipildi `logid/01-masinad.png`. Automaatkontroll kontrol
     2. Leiad konsoolist regiooni, tsooni, masina tüübi ja hinna.
     3. Lood konsoolis EC2 masina ja selgitad, mida teevad AMI, masina tüüp, turvagrupp ja avalik IP.
     4. Jälgid masina olekut ilma sisse logimata.
-    5. Selgitad, mis muutub masina seiskamisel ja millal on vaja Elastic IP-d.
+    5. Selgitad, mis muutub masina seiskamisel.
     6. Muudad masina tüüpi ja lisad masinale eraldi andmeketta.
 
 Kohtumise õpiväljundid on [K1 kava lehel](index.md).
@@ -255,47 +232,15 @@ Ava vaheleht **Status and alarms**, siis **Monitoring**. Vaata graafikuid **CPU 
     ??? success "Vastus"
         System status check kontrollib AWS-i poolt: füüsilist serverit ja võrku. Kui see ebaõnnestub, on viga pakkuja poolel ja aitab masina seiskamine ja käivitamine, sest siis kolib masin teise serverisse. Instance status check kontrollib sinu operatsioonisüsteemi: näiteks täis ketast või vigast seadistust.
 
-## Osa 5 · Seiskamine, käivitamine ja Elastic IP
+## Osa 5 · Seiskamine ja käivitamine
 
-### 5.1 Seiska ja käivita
 
 Kirjuta üles masina avalik IP. Vali **Instance state → Stop instance**, oota olekut **Stopped**, siis **Start instance** ([masina elutsükkel](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)).
-
-<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
-<svg viewBox="0 0 690 212" role="img" aria-label="Ilma Elastic IP-ta saab masin pärast seiskamist uue avaliku IP; Elastic IP-ga jääb aadress samaks" xmlns="http://www.w3.org/2000/svg">
-<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
-<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<text class="t" x="120" y="22" text-anchor="middle">Ilma Elastic IP-ta</text>
-<text class="t" x="500" y="22" text-anchor="middle">Elastic IP-ga</text>
-<rect class="ok" x="20" y="40" width="120" height="50" rx="6"/><text class="b" x="80.0" y="62.0" text-anchor="middle">Running</text><text class="s" x="80.0" y="78.0" text-anchor="middle">13.48.10.5</text>
-<line class="a" x1="140" y1="65" x2="168" y2="65" marker-end="url(#lxa)"/>
-<rect class="box" x="170" y="40" width="110" height="50" rx="6"/><text class="b" x="225.0" y="62.0" text-anchor="middle">Stopped</text><text class="s" x="225.0" y="78.0" text-anchor="middle">IP vabastatud</text>
-<line class="a" x1="225" y1="90" x2="170" y2="118" marker-end="url(#lxa)"/>
-<rect class="bad" x="80" y="120" width="130" height="50" rx="6"/><text class="b" x="145.0" y="142.0" text-anchor="middle">Running</text><text class="s" x="145.0" y="158.0" text-anchor="middle">16.170.22.9</text>
-<rect class="ok" x="400" y="40" width="120" height="50" rx="6"/><text class="b" x="460.0" y="62.0" text-anchor="middle">Running</text><text class="s" x="460.0" y="78.0" text-anchor="middle">13.53.1.1</text>
-<line class="a" x1="520" y1="65" x2="548" y2="65" marker-end="url(#lxa)"/>
-<rect class="box" x="550" y="40" width="110" height="50" rx="6"/><text class="b" x="605.0" y="62.0" text-anchor="middle">Stopped</text><text class="s" x="605.0" y="78.0" text-anchor="middle">IP jääb</text>
-<line class="a" x1="605" y1="90" x2="550" y2="118" marker-end="url(#lxa)"/>
-<rect class="ok" x="460" y="120" width="130" height="50" rx="6"/><text class="b" x="525.0" y="142.0" text-anchor="middle">Running</text><text class="s" x="525.0" y="158.0" text-anchor="middle">13.53.1.1</text>
-<text class="s" x="345" y="200" text-anchor="middle">Ketas ja masina ID jäävad mõlemal juhul samaks. Elastic IP maksab ka siis, kui masin seisab.</text>
-</svg>
-<figcaption>Joonis 5.1. Mis juhtub IP-aadressiga seiskamisel (Talvik, 2026).</figcaption>
-</figure>
 
 **Mõtle enne:** mis on pärast käivitamist teistsugune?
 
 ??? success "Oodatav tulemus"
-    Avalik IP on uus. Masina ID, ketas, tsoon ja sildid on samad. Seisatud masin jääb samasse tsooni.
-
-### 5.2 Püsiv aadress
-
-DNS-kirje jaoks on vaja aadressi, mis ei muutu. Ava **EC2 → Elastic IPs → Allocate Elastic IP address**, siis **Actions → Associate Elastic IP address** ja vali `veeb-1` ([Elastic IP](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/working-with-eips.html)). Seiska ja käivita masin uuesti.
-
-??? success "Oodatav tulemus"
-    Masina avalik IP on nüüd Elastic IP ega muutu pärast seiskamist.
-
-!!! warning "Tähelepanu: Elastic IP maksab"
-    Elastic IP maksab iga tunni eest, ka siis, kui masin on seisatud. Kui katse on tehtud, vali **Actions → Disassociate Elastic IP address** ja siis **Release Elastic IP addresses**.
+    Avalik IP on uus. Masina ID, ketas, tsoon ja sildid on samad. Sellepärast ei anta kasutajale masina IP-d, vaid nimi või koormusjaoturi aadress (praktikum 2).
 
 ## Osa 6 · Suurus, kaitse ja lisaketas
 
