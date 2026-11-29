@@ -9,8 +9,8 @@
 .md-typeset table:not([class]),
 .md-typeset pre,
 .md-typeset figure {
-  margin-top: .35em;
-  margin-bottom: .35em;
+  margin-top: .8em;
+  margin-bottom: .8em;
 }
 .md-typeset li { margin-bottom: .15em; }
 .md-typeset li p { margin: .15em 0; }
@@ -104,4 +104,17 @@
   .md-typeset figure, .md-typeset table, .md-typeset details { break-inside: avoid; }
   .md-typeset h2, .md-typeset h3 { break-after: avoid; }
   .md-typeset a { color: inherit; }
+}
+
+/* Vahed: seotud asjad lähemal. Tekst 1.6, lõik 0.8em, joonis 1.6em ümber, allkiri joonise all tihedalt. */
+.md-typeset { line-height: 1.6; }
+.md-typeset figure.lx { margin-top: 1.6em !important; margin-bottom: 1.6em !important; }
+.md-typeset figure.lx figcaption { margin-top: .3em; margin-bottom: 0; font-size: .85em; }
+.md-typeset details { margin-top: .9em; margin-bottom: .9em; }
+
+/* Printimisel: küsimus ja vastus eristuvad */
+@media print {
+  .md-typeset details.question > summary::before { content: "Küsimus: "; font-weight: 700; }
+  .md-typeset details.success > summary::before { content: "Vastus: "; font-weight: 700; }
+  .md-typeset details.success { margin-left: 1.2em; }
 }
