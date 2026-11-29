@@ -24,7 +24,153 @@ Sõna „pilv“ on suuresti turundus. Selle taga on **andmekeskused**: hooned, 
 
 Pilve juures on uus see, et kindlat serverit ei rendi. Rendid arvutusvõimsust ja salvestusruumi ning ei tea, milline füüsiline server sinu päringule vastab. Kui ketas või server läheb katki, vahetab selle pakkuja ja sinu masin käivitub teises serveris.
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 230" role="img" aria-label="Andmekeskuse füüsilised serverid jagatakse hüperviisori abil virtuaalmasinateks, mida kasutavad eri kliendid; klient näeb ainult oma masinat" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="150" width="670" height="70" rx="8"/>
+<text class="s" x="28" y="170" text-anchor="start">Andmekeskus: tuhanded füüsilised serverid</text>
+<rect class="box" x="30" y="180" width="66" height="28" rx="3"/>
+<rect class="box" x="110" y="180" width="66" height="28" rx="3"/>
+<rect class="box" x="190" y="180" width="66" height="28" rx="3"/>
+<rect class="box" x="270" y="180" width="66" height="28" rx="3"/>
+<rect class="box" x="350" y="180" width="66" height="28" rx="3"/>
+<rect class="box" x="430" y="180" width="66" height="28" rx="3"/>
+<rect class="box" x="510" y="180" width="66" height="28" rx="3"/>
+<rect class="box" x="590" y="180" width="66" height="28" rx="3"/>
+<rect class="hi" x="10" y="95" width="670" height="40" rx="6"/><text class="b" x="345.0" y="112.0" text-anchor="middle">Hüperviisor ja pilve haldustarkvara</text><text class="s" x="345.0" y="128.0" text-anchor="middle">jagab serverid virtuaalmasinateks, jälgib ja vahetab katkised välja</text>
+<line class="a" x1="345" y1="135" x2="345" y2="148" marker-end="url(#lxa)"/>
+<rect class="ok" x="10" y="30" width="125" height="50" rx="6"/><text class="b" x="72.5" y="52.0" text-anchor="middle">Sinu masin</text><text class="s" x="72.5" y="68.0" text-anchor="middle">klient A</text>
+<line class="a" x1="72" y1="80" x2="72" y2="93" marker-end="url(#lxa)"/>
+<rect class="box" x="146" y="30" width="125" height="50" rx="6"/><text class="b" x="208.5" y="52.0" text-anchor="middle">Masin</text><text class="s" x="208.5" y="68.0" text-anchor="middle">klient B</text>
+<line class="a" x1="208" y1="80" x2="208" y2="93" marker-end="url(#lxa)"/>
+<rect class="box" x="282" y="30" width="125" height="50" rx="6"/><text class="b" x="344.5" y="52.0" text-anchor="middle">Andmebaas</text><text class="s" x="344.5" y="68.0" text-anchor="middle">klient C</text>
+<line class="a" x1="344" y1="80" x2="344" y2="93" marker-end="url(#lxa)"/>
+<rect class="ok" x="418" y="30" width="125" height="50" rx="6"/><text class="b" x="480.5" y="52.0" text-anchor="middle">Sinu ketas</text><text class="s" x="480.5" y="68.0" text-anchor="middle">klient A</text>
+<line class="a" x1="480" y1="80" x2="480" y2="93" marker-end="url(#lxa)"/>
+<rect class="box" x="554" y="30" width="125" height="50" rx="6"/><text class="b" x="616.5" y="52.0" text-anchor="middle">Masin</text><text class="s" x="616.5" y="68.0" text-anchor="middle">klient D</text>
+<line class="a" x1="616" y1="80" x2="616" y2="93" marker-end="url(#lxa)"/>
+<text class="s" x="345" y="18" text-anchor="middle">Sina näed ainult oma masinat. Millises füüsilises serveris see on, ei tea sa ega pea teadma.</text>
+</svg>
+<figcaption>Joonis 1.1. Pilve taga on andmekeskus (Talvik, 2026).</figcaption>
+</figure>
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 150" role="img" aria-label="Kuidas pilv töötab: sina küsid masinat, pilve haldus kontrollib õigused, leiab vaba serveri ja masin töötab, arve iga sekundi eest" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<g transform="translate(40,20) scale(1.1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="12" r="6"/><path d="M8 34 c0-12 24-12 24 0"/></g>
+<text class="b" x="62" y="85" text-anchor="middle">1 · Sina küsid</text>
+<text class="s" x="62" y="102" text-anchor="middle">konsool, CLI, API</text>
+<line class="a" x1="100" y1="45" x2="175" y2="45" marker-end="url(#lxa)"/>
+<g transform="translate(195,20) scale(1.1)" stroke="var(--md-primary-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 h22 a7 7 0 0 0 0-14 a10 10 0 0 0-19-3 a8 8 0 0 0-3 17z"/></g>
+<text class="b" x="217" y="85" text-anchor="middle">2 · Pilve haldus</text>
+<text class="s" x="217" y="102" text-anchor="middle">kontrollib õigused</text>
+<line class="a" x1="255" y1="45" x2="350" y2="45" marker-end="url(#lxa)"/>
+<g transform="translate(370,20) scale(1.1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="24" height="8" rx="1"/><rect x="8" y="16" width="24" height="8" rx="1"/><rect x="8" y="26" width="24" height="8" rx="1"/><path d="M12 10 h2 M12 20 h2 M12 30 h2"/></g>
+<text class="b" x="392" y="85" text-anchor="middle">3 · Leiab koha</text>
+<text class="s" x="392" y="102" text-anchor="middle">vaba server, tsoon</text>
+<line class="a" x1="430" y1="45" x2="525" y2="45" marker-end="url(#lxa)"/>
+<g transform="translate(545,20) scale(1.1)" stroke="#2e7d32" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4 l-12 18 h9 l-3 14 l12-18 h-9z"/></g>
+<text class="b" x="567" y="85" text-anchor="middle">4 · Töötab</text>
+<text class="s" x="567" y="102" text-anchor="middle">arve iga sekundi eest</text>
+<text class="s" x="345" y="140" text-anchor="middle">Kõik neli sammu on automaatsed ja võtavad sekundeid. Inimene vahele ei tule.</text>
+</svg>
+<figcaption>Joonis 1.2. Mis juhtub, kui küsid pilvest masinat (Talvik, 2026).</figcaption>
+</figure>
+
+### Lühike ajalugu
+
+Mõte jagada ühte suurt arvutit paljude kasutajate vahel on vana. 1960. aastatel olid **suurarvutid** nii kallid, et ülikoolid ja ettevõtted rentisid nende arvutusaega ja maksid kasutatud minutite eest. See on sama põhimõte, mida pilv kasutab praegu.
+
+Aastatuhande lõpus tulid kaks olulist asja. **Virtualiseerimine** (VMware 1999) võimaldas ühes füüsilises serveris käitada mitut virtuaalmasinat. **Salesforce** hakkas samal aastal müüma kliendihaldustarkvara veebis kuutasuga, ilma paigaldamata: see oli esimene suur SaaS-teenus.
+
+2006 avas Amazon S3 ja EC2 ning igaüks sai krediitkaardiga mõne minutiga serveri. 2008 tuli Google App Engine ja 2010 Microsoft Azure. 2011 avaldas NIST pilve definitsiooni, mida kasutatakse siiani. 2014 tõid Lambda ja Kubernetes serverita teenused ja konteinerid. Viimastel aastatel on pilve kasvu põhjus tehisaru, mille treenimiseks ja kasutamiseks rendivad ettevõtted pilvest graafikaprotsessoreid.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 230" role="img" aria-label="Pilve ajalugu: 1960 suurarvutite ajajagamine, 1999 Salesforce ja VMware, 2006 AWS, 2008 Google App Engine, 2010 Azure, 2011 NIST definitsioon, 2014 Lambda ja Kubernetes, 2023 tehisaru" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<line class="a" x1="20" y1="120" x2="680" y2="120" marker-end="url(#lxa)"/>
+<circle cx="45" cy="120" r="5" fill="var(--md-default-fg-color--light)"/>
+<g transform="translate(29,30) scale(0.8)" stroke="var(--md-default-fg-color--light)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="28" height="28" rx="2"/><path d="M10 12 h20 M10 17 h20 M10 22 h12"/><circle cx="27" cy="28" r="2"/></g>
+<text class="s" x="45" y="78" text-anchor="middle"></text>
+<text class="b" x="45" y="24" text-anchor="middle">1960</text>
+<text class="s" x="45" y="76" text-anchor="middle">Suurarvuti</text>
+<text class="s" x="45" y="90" text-anchor="middle">aja jagamine</text>
+<circle cx="111" cy="120" r="5" fill="var(--md-default-fg-color--light)"/>
+<g transform="translate(95,140) scale(0.8)" stroke="var(--md-default-fg-color--light)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="28" height="19" rx="2"/><path d="M6 13 l14 10 l14-10"/></g>
+<text class="s" x="111" y="188" text-anchor="middle"></text>
+<text class="b" x="111" y="186" text-anchor="middle">1999</text>
+<text class="s" x="111" y="202" text-anchor="middle">Salesforce</text>
+<text class="s" x="111" y="216" text-anchor="middle">esimene suur SaaS</text>
+<circle cx="177" cy="120" r="5" fill="var(--md-default-fg-color--light)"/>
+<g transform="translate(161,30) scale(0.8)" stroke="var(--md-default-fg-color--light)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="24" height="8" rx="1"/><rect x="8" y="16" width="24" height="8" rx="1"/><rect x="8" y="26" width="24" height="8" rx="1"/><path d="M12 10 h2 M12 20 h2 M12 30 h2"/></g>
+<text class="s" x="177" y="78" text-anchor="middle"></text>
+<text class="b" x="177" y="24" text-anchor="middle">1999</text>
+<text class="s" x="177" y="76" text-anchor="middle">VMware</text>
+<text class="s" x="177" y="90" text-anchor="middle">virtualiseerimine</text>
+<circle cx="243" cy="120" r="5" fill="#2e7d32"/>
+<g transform="translate(227,140) scale(0.8)" stroke="#2e7d32" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 h22 a7 7 0 0 0 0-14 a10 10 0 0 0-19-3 a8 8 0 0 0-3 17z"/></g>
+<text class="s" x="243" y="188" text-anchor="middle"></text>
+<text class="b" x="243" y="186" text-anchor="middle">2006</text>
+<text class="s" x="243" y="202" text-anchor="middle">AWS</text>
+<text class="s" x="243" y="216" text-anchor="middle">S3 ja EC2</text>
+<circle cx="309" cy="120" r="5" fill="var(--md-primary-fg-color)"/>
+<g transform="translate(293,30) scale(0.8)" stroke="var(--md-primary-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12 l-8 8 l8 8 M26 12 l8 8 l-8 8 M22 9 l-4 22"/></g>
+<text class="s" x="309" y="78" text-anchor="middle"></text>
+<text class="b" x="309" y="24" text-anchor="middle">2008</text>
+<text class="s" x="309" y="76" text-anchor="middle">Google</text>
+<text class="s" x="309" y="90" text-anchor="middle">App Engine</text>
+<circle cx="375" cy="120" r="5" fill="var(--md-primary-fg-color)"/>
+<g transform="translate(359,140) scale(0.8)" stroke="var(--md-primary-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 h22 a7 7 0 0 0 0-14 a10 10 0 0 0-19-3 a8 8 0 0 0-3 17z"/></g>
+<text class="s" x="375" y="188" text-anchor="middle"></text>
+<text class="b" x="375" y="186" text-anchor="middle">2010</text>
+<text class="s" x="375" y="202" text-anchor="middle">Azure</text>
+<text class="s" x="375" y="216" text-anchor="middle">Microsofti pilv</text>
+<circle cx="441" cy="120" r="5" fill="var(--md-default-fg-color--light)"/>
+<g transform="translate(425,30) scale(0.8)" stroke="var(--md-default-fg-color--light)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="20" height="15" rx="2"/><path d="M14 18 v-5 a6 6 0 0 1 12 0 v5"/><circle cx="20" cy="25" r="2"/></g>
+<text class="s" x="441" y="78" text-anchor="middle"></text>
+<text class="b" x="441" y="24" text-anchor="middle">2011</text>
+<text class="s" x="441" y="76" text-anchor="middle">NIST</text>
+<text class="s" x="441" y="90" text-anchor="middle">pilve definitsioon</text>
+<circle cx="507" cy="120" r="5" fill="#2e7d32"/>
+<g transform="translate(491,140) scale(0.8)" stroke="#2e7d32" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4 l-12 18 h9 l-3 14 l12-18 h-9z"/></g>
+<text class="s" x="507" y="188" text-anchor="middle"></text>
+<text class="b" x="507" y="186" text-anchor="middle">2014</text>
+<text class="s" x="507" y="202" text-anchor="middle">Lambda</text>
+<text class="s" x="507" y="216" text-anchor="middle">serverita</text>
+<circle cx="573" cy="120" r="5" fill="var(--md-primary-fg-color)"/>
+<g transform="translate(557,30) scale(0.8)" stroke="var(--md-primary-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="11" width="18" height="18"/><path d="M15 11 v-5 M20 11 v-5 M25 11 v-5 M15 29 v5 M20 29 v5 M25 29 v5 M11 15 h-5 M11 20 h-5 M11 25 h-5 M29 15 h5 M29 20 h5 M29 25 h5"/></g>
+<text class="s" x="573" y="78" text-anchor="middle"></text>
+<text class="b" x="573" y="24" text-anchor="middle">2014</text>
+<text class="s" x="573" y="76" text-anchor="middle">Kubernetes</text>
+<text class="s" x="573" y="90" text-anchor="middle">konteinerid</text>
+<circle cx="639" cy="120" r="5" fill="#c62828"/>
+<g transform="translate(623,140) scale(0.8)" stroke="#c62828" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="13"/><path d="M14 26 l4-12 l4 12 M15.5 22 h5 M26 14 v12"/></g>
+<text class="s" x="639" y="188" text-anchor="middle"></text>
+<text class="b" x="639" y="186" text-anchor="middle">2023</text>
+<text class="s" x="639" y="202" text-anchor="middle">Tehisaru</text>
+<text class="s" x="639" y="216" text-anchor="middle">GPU pilves</text>
+</svg>
+<figcaption>Joonis 1.3. Pilve lühike ajalugu (Talvik, 2026).</figcaption>
+</figure>
+
 USA standardiinstituudi NIST definitsiooni järgi on **pilvandmetöötlus** mudel, kus arvutusressursid on võrgu kaudu kättesaadavad ühisest varust ning neid saab kiiresti võtta ja vabastada ([NIST SP 800-145](https://csrc.nist.gov/pubs/sp/800/145/final)). Definitsioonis on viis omadust ja pilveks loetakse teenust, millel on kõik viis.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 120" role="img" aria-label="NIST-i viis pilve omadust: iseteenindus, ligipääs võrgu kaudu, ühine varu, kiire elastsus, mõõdetud kasutus" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="hi" x="10" y="20" width="125" height="60" rx="6"/><text class="b" x="72.5" y="47.0" text-anchor="middle">Iseteenindus</text><text class="s" x="72.5" y="63.0" text-anchor="middle">ilma kirjata</text>
+<rect class="box" x="146" y="20" width="125" height="60" rx="6"/><text class="b" x="208.5" y="47.0" text-anchor="middle">Võrgu kaudu</text><text class="s" x="208.5" y="63.0" text-anchor="middle">brauser, API</text>
+<rect class="box" x="282" y="20" width="125" height="60" rx="6"/><text class="b" x="344.5" y="47.0" text-anchor="middle">Ühine varu</text><text class="s" x="344.5" y="63.0" text-anchor="middle">jagatud riistvara</text>
+<rect class="hi" x="418" y="20" width="125" height="60" rx="6"/><text class="b" x="480.5" y="47.0" text-anchor="middle">Elastsus</text><text class="s" x="480.5" y="63.0" text-anchor="middle">minutitega</text>
+<rect class="hi" x="554" y="20" width="125" height="60" rx="6"/><text class="b" x="616.5" y="47.0" text-anchor="middle">Mõõdetud</text><text class="s" x="616.5" y="63.0" text-anchor="middle">maksad kasutuse eest</text>
+<text class="s" x="345" y="108" text-anchor="middle">Kui üks neist puudub, ei ole see pilv, vaid tavaline serveri rent või virtualiseerimine.</text>
+</svg>
+<figcaption>Joonis 1.4. Pilve viis omadust (Talvik, 2026).</figcaption>
+</figure>
 
 ??? note "Tabel 1.1. Pilve viis omadust"
     | Omadus | Mida see tähendab | Näide AWS-is |
@@ -37,6 +183,43 @@ USA standardiinstituudi NIST definitsiooni järgi on **pilvandmetöötlus** mude
 
 Kõik, mis on „internetis“, ei ole pilv. Kui rendid serveriruumist füüsilise serveri ja selle paigaldamine võtab nädala, pole iseteenindust ega elastsust. Kooli Proxmox vastab enamikule omadustest: masina saab luua veebiliidesest ja API kaudu. Mõõdetud kasutust ja arveldamist seal aga ei ole, ja varu on piiratud kooli serveritega.
 
+NIST kirjeldab ka, kes pilves osaleb. **Tarbija** kasutab teenust, **pakkuja** haldab andmekeskusi ja teenuseid, **audiitor** kontrollib turvet ja privaatsust, **vahendaja** koondab mitme pakkuja teenused ja **sideoperaator** viib liikluse kohale ([NIST pilve viitearhitektuur](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture)). Eesti ettevõtte jaoks võib vahendaja olla näiteks partner, kes müüb ja haldab Microsoft 365 litsentse.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 250" role="img" aria-label="NIST-i pilve rollid: pilvepakkuja teenuste, riistvara, halduse ja turbega; tarbija, audiitor, vahendaja ja sideoperaator" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="170" y="10" width="350" height="230" rx="10"/>
+<text class="t" x="345" y="32" text-anchor="middle">Pilvepakkuja</text>
+<rect class="hi" x="185" y="45" width="160" height="120" rx="6"/><text class="b" x="265.0" y="110.0" text-anchor="middle"></text>
+<text class="b" x="265" y="65" text-anchor="middle">Teenused</text>
+<rect class="ok" x="200" y="75" width="130" height="24" rx="6"/><text class="b" x="265.0" y="92.0" text-anchor="middle">SaaS</text>
+<rect class="ok" x="200" y="103" width="130" height="24" rx="6"/><text class="b" x="265.0" y="120.0" text-anchor="middle">PaaS</text>
+<rect class="ok" x="200" y="131" width="130" height="24" rx="6"/><text class="b" x="265.0" y="148.0" text-anchor="middle">IaaS</text>
+<rect class="box" x="185" y="175" width="160" height="50" rx="6"/><text class="b" x="265.0" y="197.0" text-anchor="middle">Riistvara ja hooned</text><text class="s" x="265.0" y="213.0" text-anchor="middle">andmekeskused</text>
+<rect class="box" x="355" y="45" width="150" height="55" rx="6"/><text class="b" x="430.0" y="69.5" text-anchor="middle">Teenuse haldus</text><text class="s" x="430.0" y="85.5" text-anchor="middle">arve, loomine, tugi</text>
+<rect class="bad" x="355" y="110" width="150" height="55" rx="6"/><text class="b" x="430.0" y="134.5" text-anchor="middle">Turve ja privaatsus</text><text class="s" x="430.0" y="150.5" text-anchor="middle">kõigis kihtides</text>
+<rect class="box" x="355" y="175" width="150" height="50" rx="6"/><text class="b" x="430.0" y="197.0" text-anchor="middle">Ülekantavus</text><text class="s" x="430.0" y="213.0" text-anchor="middle">API, standardid</text>
+<g transform="translate(35,30) scale(1.2)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><circle cx="28" cy="13" r="4"/><circle cx="20" cy="11" r="4.5"/><path d="M4 32 c0-8 16-8 16 0 M20 32 c0-8 16-8 16 0 M11 30 c0-9 18-9 18 0"/></g>
+<text class="b" x="60" y="95" text-anchor="middle">Pilve tarbija</text>
+<text class="s" x="60" y="112" text-anchor="middle">ettevõte, sina</text>
+<g transform="translate(35,145) scale(1.2)" stroke="#c62828" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="20" height="15" rx="2"/><path d="M14 18 v-5 a6 6 0 0 1 12 0 v5"/><circle cx="20" cy="25" r="2"/></g>
+<text class="b" x="60" y="210" text-anchor="middle">Audiitor</text>
+<text class="s" x="60" y="227" text-anchor="middle">turve, privaatsus</text>
+<g transform="translate(590,30) scale(1.2)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 h11 l3 3 h16 v17 h-30z"/></g>
+<text class="b" x="620" y="95" text-anchor="middle">Vahendaja</text>
+<text class="s" x="620" y="112" text-anchor="middle">koondab teenused</text>
+<g transform="translate(590,145) scale(1.2)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="6" ry="14"/><path d="M6 20 h28 M9 12 h22 M9 28 h22"/></g>
+<text class="b" x="620" y="210" text-anchor="middle">Sideoperaator</text>
+<text class="s" x="620" y="227" text-anchor="middle">võrk, internet</text>
+<line class="a" x1="110" y1="60" x2="168" y2="80" marker-end="url(#lxa)"/>
+<line class="a" x1="110" y1="180" x2="168" y2="170" marker-end="url(#lxa)"/>
+<line class="a" x1="575" y1="60" x2="522" y2="80" marker-end="url(#lxa)"/>
+<line class="a" x1="575" y1="180" x2="522" y2="170" marker-end="url(#lxa)"/>
+</svg>
+<figcaption>Joonis 1.5. Kes pilves osaleb, NIST-i järgi (Talvik, 2026).</figcaption>
+</figure>
+
 ??? question "Kontrolli ennast"
     Ettevõte rendib veebimajutusest serveri kuutasuga. Serveri suurendamiseks tuleb saata e-kiri ja oodata kaks päeva. Milline pilve omadus puudub?
 
@@ -46,6 +229,29 @@ Kõik, mis on „internetis“, ei ole pilv. Kui rendid serveriruumist füüsili
 ## 2. Oma serveriruum ja pilv
 
 Oma serveriruumis ostab ettevõte serverid ette, tavaliselt viieks kuni seitsmeks aastaks. Raha kulub enne, kui teenus tööle läheb, ja serverid tuleb osta suurima koormuse jaoks. Pilves makstakse kasutuse eest ja võimsust saab juurde võtta siis, kui seda on vaja.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 255" role="img" aria-label="Oma serveriruumis ostetakse võimsust trepiti ette ja see on kas kasutamata või ei piisa; pilves järgib võimsus tegelikku koormust" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<line class="a" x1="60" y1="210" x2="670" y2="210"/>
+<line class="a" x1="60" y1="210" x2="60" y2="20"/>
+<text class="s" x="52" y="30" text-anchor="end">võimsus</text>
+<text class="s" x="670" y="228" text-anchor="end">aeg</text>
+<path d="M60,150 L115,140 L171,145 L226,120 L282,90 L337,110 L393,60 L448,80 L504,100 L559,50 L615,35 L670,70" fill="none" stroke="var(--md-default-fg-color)" stroke-width="2.5"/>
+<path d="M60,100 L393,100 L393,20 L670,20 L670,20" fill="none" stroke="#c62828" stroke-width="2.5" stroke-dasharray="6 4"/>
+<path d="M60,138 L115,128 L171,133 L226,108 L282,78 L337,98 L393,48 L448,68 L504,88 L559,38 L615,23 L670,58" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
+<text class="s" x="70" y="125" text-anchor="start">ostetud, aga kasutamata</text>
+<text class="s" x="250" y="40" text-anchor="start">koormus ületab serverid: teenus aeglane</text>
+<rect x="80" y="235" width="22" height="4" fill="#c62828"/>
+<text class="s" x="108" y="241" text-anchor="start">oma serveriruum</text>
+<rect x="260" y="235" width="22" height="4" fill="#2e7d32"/>
+<text class="s" x="288" y="241" text-anchor="start">pilv järgib koormust</text>
+<rect x="460" y="235" width="22" height="4" fill="var(--md-default-fg-color)"/>
+<text class="s" x="488" y="241" text-anchor="start">tegelik koormus</text>
+</svg>
+<figcaption>Joonis 2.1. Võimsus oma serveriruumis ja pilves (Talvik, 2026).</figcaption>
+</figure>
 
 ??? note "Tabel 2.1. Oma serveriruum ja pilv"
     | | Oma serveriruum | Pilv |
@@ -57,14 +263,132 @@ Oma serveriruumis ostab ettevõte serverid ette, tavaliselt viieks kuni seitsmek
     | Kontroll | Täielik: tead, kus andmed on ja mis riistvara see on | Väiksem: valid regiooni, aga riistvara ei näe |
     | Sõltuvus | Riistvaratootjast | Pakkuja teenustest, teise pakkuja juurde kolimine võtab aega |
 
-Pilv ei ole alati odavam. Pidevalt sama koormusega süsteem võib oma serveris maksta vähem, eriti kui serverid ja oskused on juba olemas. Pilv võidab siis, kui koormus kõigub, teenus peab kiiresti valmima või ettevõttel pole serveriruumi hoidmiseks inimesi. Paljud ettevõtted kasutavad mõlemat korraga ja seda nimetatakse **hübriidpilveks**. Hübriidpilves on kasutajad ja serverid ühiselt hallatud: serveriruumi Active Directory kasutajad logivad pilve sisse sama parooliga ja serveriruumi servereid hallatakse pilve konsoolist ([Hübriidpilv ja kasutajahaldus](../kolm-pilve.md#hubriidpilv-ja-kasutajahaldus)). Pakkujate selgitused: [AWS: What is cloud computing?](https://aws.amazon.com/what-is-cloud-computing/), [Microsoft: What is cloud computing?](https://azure.microsoft.com/resources/cloud-computing-dictionary/what-is-cloud-computing), [Google: What is cloud computing?](https://cloud.google.com/learn/what-is-cloud-computing).
+Serveriruumi kulu on nagu jäämägi: serverite ost on näha, aga suurem osa kulust on peidus. Pilves on kuuarve suurem osa, peidus on vähem.
 
-??? note "Tabel 2.2. Avalik, privaatne ja hübriidpilv"
-    | Mudel | Kes kasutab | Näide |
-    |---|---|---|
-    | Avalik pilv | Kõik kliendid jagavad pakkuja taristut | AWS, Azure, Google Cloud |
-    | Privaatne pilv | Üks organisatsioon, pilve omadustega oma taristu | Kooli Proxmox koos API ja iseteenindusega |
-    | Hübriidpilv | Osa süsteemist oma serveriruumis, osa avalikus pilves, ühendatud võrguga | Andmebaas oma serveriruumis, veebileht pilves |
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 260" role="img" aria-label="Jäämägi: oma serveriruumis on nähtav serverite ost ja litsentsid, peidus elekter, jahutus, inimesed, paigad, varundus ja riistvara vahetus; pilves on nähtav kuuarve ja peidus vähem: seadistus ja oskused" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<line class="a d" x1="10" y1="121" x2="680" y2="121"/>
+<text class="s" x="20" y="116" text-anchor="start">nähtav</text>
+<text class="s" x="20" y="138" text-anchor="start">peidus</text>
+<text class="t" x="190" y="22" text-anchor="middle">Oma serveriruum</text>
+<polygon points="130,120 165,60 190,75 215,55 250,120" fill="var(--md-default-fg-color)" fill-opacity=".15" stroke="var(--md-default-fg-color--light)"/><polygon points="120,122 260,122 230,242 190,257 145,242" fill="#c62828" fill-opacity=".3" stroke="#c62828"/>
+<text class="s" x="300" y="80" text-anchor="start">serverite ost</text>
+<text class="s" x="300" y="96" text-anchor="start">litsentsid</text>
+<text class="s" x="300" y="150" text-anchor="start">elekter, jahutus, ruum</text>
+<text class="s" x="300" y="168" text-anchor="start">inimesed, valve öösel</text>
+<text class="s" x="300" y="186" text-anchor="start">paigad, uuendused</text>
+<text class="s" x="300" y="204" text-anchor="start">varundus, tulekahju</text>
+<text class="s" x="300" y="222" text-anchor="start">riistvara vahetus</text>
+<text class="t" x="540" y="22" text-anchor="middle">Pilv</text>
+<polygon points="480,120 515,45 540,60 565,40 600,120" fill="var(--md-default-fg-color)" fill-opacity=".15" stroke="var(--md-default-fg-color--light)"/><polygon points="470,122 610,122 580,167 540,182 495,167" fill="#2e7d32" fill-opacity=".3" stroke="#2e7d32"/>
+<text class="s" x="620" y="70" text-anchor="start">kuuarve</text>
+<text class="s" x="620" y="150" text-anchor="start">seadistus</text>
+<text class="s" x="620" y="168" text-anchor="start">oskused</text>
+</svg>
+<figcaption>Joonis 2.2. Mis kulu on näha ja mis peidus (Talvik, 2026).</figcaption>
+</figure>
+
+Pilv ei ole alati odavam. Pidevalt sama koormusega süsteem võib oma serveris maksta vähem, eriti kui serverid ja oskused on juba olemas. Pilv võidab siis, kui koormus kõigub, teenus peab kiiresti valmima või ettevõttel pole serveriruumi hoidmiseks inimesi. Paljud ettevõtted kasutavad mõlemat korraga, sellest täpsemalt alaosas [Pilve tüübid](#pilve-tuubid). Hübriidpilves on kasutajad ja serverid ühiselt hallatud: serveriruumi Active Directory kasutajad logivad pilve sisse sama parooliga ja serveriruumi servereid hallatakse pilve konsoolist ([Hübriidpilv ja kasutajahaldus](../kolm-pilve.md#hubriidpilv-ja-kasutajahaldus)). Pakkujate selgitused: [AWS: What is cloud computing?](https://aws.amazon.com/what-is-cloud-computing/), [Microsoft: What is cloud computing?](https://azure.microsoft.com/resources/cloud-computing-dictionary/what-is-cloud-computing), [Google: What is cloud computing?](https://cloud.google.com/learn/what-is-cloud-computing).
+
+### Pilve tüübid
+
+Pilved jagatakse selle järgi, kellele taristu kuulub ja kes seda kasutab. **Avalikus pilves** jagavad kõik kliendid sama pakkuja taristut, igaüks näeb ainult oma ressursse. **Privaatpilv** on ühe organisatsiooni oma: riistvara on tema serveriruumis või renditud, aga sellel on pilve omadused nagu iseteenindus ja API. Eesti riigipilv ja kooli Proxmox on privaatpilved.
+
+**Hübriidpilv** ühendab serveriruumi ja avaliku pilve ühtseks keskkonnaks: võrk on ühendatud, kasutajad ja haldus on ühised. **Multipilv** tähendab mitme avaliku pilve kasutamist korraga, näiteks rakendus AWS-is, kasutajad ja e-post Microsofti pilves ning andmeanalüüs Google Cloudis. **Suveräänne pilv** on avalik pilv, mille andmed ja haldus on kindlalt ELi sees ja ELi inimeste käes. Seda nõuavad avalik sektor ja reguleeritud valdkonnad ([AWS: digitaalne suveräänsus Euroopas](https://aws.amazon.com/compliance/europe-digital-sovereignty/)).
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 280" role="img" aria-label="Avalik pilv: paljud kliendid interneti kaudu pakkuja pilve; privaatpilv: ettevõte tulemüüri taga oma pilve; hübriidpilv: serveriruum ja avalik pilv vahetavad andmeid" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect x="10" y="10" width="670" height="80" rx="10" fill="#2e7d32" fill-opacity=".08" stroke="#2e7d32"/>
+<g transform="translate(50,22) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><circle cx="28" cy="13" r="4"/><circle cx="20" cy="11" r="4.5"/><path d="M4 32 c0-8 16-8 16 0 M20 32 c0-8 16-8 16 0 M11 30 c0-9 18-9 18 0"/></g>
+<text class="s" x="70" y="80" text-anchor="middle">paljud kliendid</text>
+<line class="a d" x1="105" y1="42" x2="225" y2="42" marker-end="url(#lxa)"/>
+<g transform="translate(250,22) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="6" ry="14"/><path d="M6 20 h28 M9 12 h22 M9 28 h22"/></g>
+<text class="s" x="270" y="80" text-anchor="middle">internet</text>
+<line class="a d" x1="305" y1="42" x2="425" y2="42" marker-end="url(#lxa)"/>
+<g transform="translate(450,22) scale(1)" stroke="#2e7d32" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 h22 a7 7 0 0 0 0-14 a10 10 0 0 0-19-3 a8 8 0 0 0-3 17z"/></g>
+<text class="s" x="470" y="80" text-anchor="middle">AWS, Azure, Google</text>
+<text class="b" x="600" y="40" text-anchor="middle">Avalik pilv</text>
+<text class="s" x="600" y="58" text-anchor="middle">jagatud</text>
+<text class="s" x="600" y="74" text-anchor="middle">maksad kasutuse eest</text>
+<rect x="10" y="100" width="670" height="80" rx="10" fill="#c62828" fill-opacity=".08" stroke="#c62828"/>
+<g transform="translate(50,112) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="22" height="28"/><path d="M14 12 h3 M23 12 h3 M14 18 h3 M23 18 h3 M14 24 h3 M23 24 h3 M18 34 v-5 h4 v5"/></g>
+<text class="s" x="70" y="170" text-anchor="middle">sinu ettevõte</text>
+<line class="a d" x1="105" y1="132" x2="225" y2="132" marker-end="url(#lxa)"/>
+<g transform="translate(250,112) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="28" height="24"/><path d="M6 16 h28 M6 24 h28 M15 8 v8 M25 16 v8 M15 24 v8"/></g>
+<text class="s" x="270" y="170" text-anchor="middle">tulemüür</text>
+<line class="a d" x1="305" y1="132" x2="425" y2="132" marker-end="url(#lxa)"/>
+<g transform="translate(450,112) scale(1)" stroke="#c62828" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="20" height="15" rx="2"/><path d="M14 18 v-5 a6 6 0 0 1 12 0 v5"/><circle cx="20" cy="25" r="2"/></g>
+<text class="s" x="470" y="170" text-anchor="middle">privaatpilv</text>
+<text class="b" x="600" y="130" text-anchor="middle">Privaatpilv</text>
+<text class="s" x="600" y="148" text-anchor="middle">üks omanik</text>
+<text class="s" x="600" y="164" text-anchor="middle">täielik kontroll</text>
+<rect x="10" y="190" width="670" height="80" rx="10" fill="var(--md-primary-fg-color)" fill-opacity=".08" stroke="var(--md-primary-fg-color)"/>
+<g transform="translate(50,202) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="24" height="8" rx="1"/><rect x="8" y="16" width="24" height="8" rx="1"/><rect x="8" y="26" width="24" height="8" rx="1"/><path d="M12 10 h2 M12 20 h2 M12 30 h2"/></g>
+<text class="s" x="70" y="260" text-anchor="middle">serveriruum</text>
+<line class="a d" x1="105" y1="222" x2="225" y2="222" marker-end="url(#lxa)"/>
+<g transform="translate(250,202) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 h11 l3 3 h16 v17 h-30z"/></g>
+<text class="s" x="270" y="260" text-anchor="middle">andmed ja rakendused</text>
+<line class="a d" x1="305" y1="222" x2="425" y2="222" marker-end="url(#lxa)"/>
+<g transform="translate(450,202) scale(1)" stroke="var(--md-primary-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 h22 a7 7 0 0 0 0-14 a10 10 0 0 0-19-3 a8 8 0 0 0-3 17z"/></g>
+<text class="s" x="470" y="260" text-anchor="middle">avalik pilv</text>
+<text class="b" x="600" y="220" text-anchor="middle">Hübriidpilv</text>
+<text class="s" x="600" y="238" text-anchor="middle">mõlemad koos</text>
+<text class="s" x="600" y="254" text-anchor="middle">ühine haldus</text>
+<line class="a d" x1="425" y1="230" x2="305" y2="230" marker-end="url(#lxa)"/>
+</svg>
+<figcaption>Joonis 2.3. Avalik, privaatne ja hübriidpilv (Talvik, 2026).</figcaption>
+</figure>
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 250" role="img" aria-label="Pilve tüübid: avalik pilv, privaatpilv, kogukonna- ja suveräänne pilv, hübriidpilv serveriruumi ja avaliku pilve vahel ning multipilv mitme avaliku pilvega" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="ok" x="10" y="10" width="214" height="110" rx="8"/>
+<text class="b" x="117.0" y="34" text-anchor="middle">Avalik pilv</text>
+<text class="s" x="117.0" y="60" text-anchor="middle">AWS, Azure, Google Cloud</text>
+<text class="s" x="117.0" y="80" text-anchor="middle">kõik kliendid jagavad</text>
+<text class="s" x="117.0" y="100" text-anchor="middle">maksad kasutuse järgi</text>
+<rect class="hi" x="238" y="10" width="214" height="110" rx="8"/>
+<text class="b" x="345.0" y="34" text-anchor="middle">Privaatpilv</text>
+<text class="s" x="345.0" y="60" text-anchor="middle">ainult ühe organisatsiooni oma</text>
+<text class="s" x="345.0" y="80" text-anchor="middle">oma või renditud riistvara</text>
+<text class="s" x="345.0" y="100" text-anchor="middle">riigipilv, kooli Proxmox</text>
+<rect class="box" x="466" y="10" width="214" height="110" rx="8"/>
+<text class="b" x="573.0" y="34" text-anchor="middle">Suveräänne pilv</text>
+<text class="s" x="573.0" y="60" text-anchor="middle">avalik sektor, pangad</text>
+<text class="s" x="573.0" y="80" text-anchor="middle">andmed ja haldus ELis</text>
+<text class="s" x="573.0" y="100" text-anchor="middle">AWS European Sovereign Cloud</text>
+<rect class="box" x="10" y="140" width="328" height="100" rx="8"/>
+<text class="b" x="174.0" y="164" text-anchor="middle">Hübriidpilv</text>
+<rect class="hi" x="30" y="180" width="130" height="44" rx="6"/><text class="b" x="95.0" y="199.0" text-anchor="middle">Serveriruum</text><text class="s" x="95.0" y="215.0" text-anchor="middle">andmebaas</text>
+<rect class="ok" x="190" y="180" width="130" height="44" rx="6"/><text class="b" x="255.0" y="199.0" text-anchor="middle">Avalik pilv</text><text class="s" x="255.0" y="215.0" text-anchor="middle">veebileht</text>
+<line class="a" x1="160" y1="202" x2="188" y2="202" marker-end="url(#lxa)"/>
+<line class="a" x1="188" y1="210" x2="160" y2="210" marker-end="url(#lxa)"/>
+<text class="s" x="174.0" y="236" text-anchor="middle">ühendatud VPN-i või liiniga, ühine haldus</text>
+<rect class="box" x="352" y="140" width="328" height="100" rx="8"/>
+<text class="b" x="516.0" y="164" text-anchor="middle">Multipilv</text>
+<rect class="ok" x="372" y="180" width="90" height="44" rx="6"/><text class="b" x="417.0" y="199.0" text-anchor="middle">AWS</text><text class="s" x="417.0" y="215.0" text-anchor="middle">rakendus</text>
+<rect class="ok" x="472" y="180" width="90" height="44" rx="6"/><text class="b" x="517.0" y="199.0" text-anchor="middle">Azure</text><text class="s" x="517.0" y="215.0" text-anchor="middle">Entra ID, M365</text>
+<rect class="ok" x="572" y="180" width="90" height="44" rx="6"/><text class="b" x="617.0" y="199.0" text-anchor="middle">Google</text><text class="s" x="617.0" y="215.0" text-anchor="middle">BigQuery</text>
+<text class="s" x="516.0" y="236" text-anchor="middle">mitu avalikku pilve, igaüks oma tööks</text>
+</svg>
+<figcaption>Joonis 2.4. Kõik pilve tüübid (Talvik, 2026).</figcaption>
+</figure>
+
+??? note "Tabel 2.2. Pilve tüübid"
+    | Tüüp | Kes kasutab | Plussid | Miinused | Näide |
+    |---|---|---|---|---|
+    | Avalik pilv | kõik kliendid jagavad pakkuja taristut | ostukulu pole, kiire, palju teenuseid | andmed teise ettevõtte käes, arve kasvab kasutusega | AWS, Azure, Google Cloud |
+    | Privaatpilv | üks organisatsioon | täielik kontroll, andmed oma majas | riistvara ja inimesed on vaja ise, vähem teenuseid | riigipilv, kooli Proxmox |
+    | Hübriidpilv | serveriruum ja avalik pilv koos | kolida saab järk-järgult | keerulisem võrk ja haldus | andmebaas serveriruumis, veebileht pilves |
+    | Multipilv | mitu avalikku pilve | iga töö jaoks parim teenus, ei sõltu ühest pakkujast | mitu konsooli, oskust ja arvet | rakendus AWS-is, Microsoft 365, BigQuery |
+    | Suveräänne pilv | avalik sektor, pangad, tervishoid | andmed ja haldus ELis | vähem teenuseid, kallim | AWS European Sovereign Cloud |
+
+Pakkujate selgitused: [AWS: pilve tüübid](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html), [Microsoft: hübriidpilv](https://azure.microsoft.com/resources/cloud-computing-dictionary/what-is-hybrid-cloud-computing), [Google: multipilv](https://cloud.google.com/learn/what-is-multicloud).
 
 ??? question "Olukord: uued serverid või pilv"
     Ettevõtte serverid on kümme aastat vanad ja muutuvad aeglaseks. Juhtkond arutab, kas osta uued serveririiulid või kolida pilve. Mis argumendid räägivad pilve poolt ja mis vastu?
@@ -78,52 +402,117 @@ Pilv ei ole alati odavam. Pidevalt sama koormusega süsteem võib oma serveris m
 
 ## 3. IaaS, PaaS ja SaaS
 
-Pilveteenused jagatakse kolme mudelisse selle järgi, kui suure osa haldab pakkuja. **IaaS** annab virtuaalmasina, võrgu ja ketta, operatsioonisüsteemi ja rakenduse haldad ise. **PaaS** haldab ka operatsioonisüsteemi ja käituskeskkonda, sina annad ainult rakenduse koodi. **SaaS** on valmis rakendus, mida kasutad brauseris.
+Pilveteenused jagatakse kolme mudelisse selle järgi, kui suure osa haldab pakkuja. Joonisel on lisaks serverita mudel, mida selgitab alaosa [Serverita](#serverita). **IaaS** annab virtuaalmasina, võrgu ja ketta, operatsioonisüsteemi ja rakenduse haldad ise. **PaaS** haldab ka operatsioonisüsteemi ja käituskeskkonda, sina annad ainult rakenduse koodi. **SaaS** on valmis rakendus, mida kasutad brauseris.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
-<svg viewBox="0 0 690 310" role="img" aria-label="Kes mida haldab: oma serveriruumis kõike ise, IaaS-is alates operatsioonisüsteemist, PaaS-is ainult rakendust ja andmeid, SaaS-is mitte midagi" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 690 312" role="img" aria-label="Kes haldab mida viies mudelis: oma serveriruum, IaaS, PaaS, serverita ja SaaS; serverita puhul haldad ainult koodi ja andmeid" xmlns="http://www.w3.org/2000/svg">
 <style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
 <defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<text class="t" x="90.0" y="24" text-anchor="middle">Oma serveriruum</text>
-<rect class="hi" x="10" y="40" width="160" height="32" rx="6"/><text class="b" x="90.0" y="61.0" text-anchor="middle">Rakendus</text>
-<rect class="hi" x="10" y="78" width="160" height="32" rx="6"/><text class="b" x="90.0" y="99.0" text-anchor="middle">Andmed</text>
-<rect class="hi" x="10" y="116" width="160" height="32" rx="6"/><text class="b" x="90.0" y="137.0" text-anchor="middle">Käituskeskkond</text>
-<rect class="hi" x="10" y="154" width="160" height="32" rx="6"/><text class="b" x="90.0" y="175.0" text-anchor="middle">Operatsioonisüsteem</text>
-<rect class="hi" x="10" y="192" width="160" height="32" rx="6"/><text class="b" x="90.0" y="213.0" text-anchor="middle">Virtualiseerimine</text>
-<rect class="hi" x="10" y="230" width="160" height="32" rx="6"/><text class="b" x="90.0" y="251.0" text-anchor="middle">Riistvara ja võrk</text>
-<text class="t" x="260.0" y="24" text-anchor="middle">IaaS</text>
-<rect class="hi" x="180" y="40" width="160" height="32" rx="6"/><text class="b" x="260.0" y="61.0" text-anchor="middle">Rakendus</text>
-<rect class="hi" x="180" y="78" width="160" height="32" rx="6"/><text class="b" x="260.0" y="99.0" text-anchor="middle">Andmed</text>
-<rect class="hi" x="180" y="116" width="160" height="32" rx="6"/><text class="b" x="260.0" y="137.0" text-anchor="middle">Käituskeskkond</text>
-<rect class="hi" x="180" y="154" width="160" height="32" rx="6"/><text class="b" x="260.0" y="175.0" text-anchor="middle">Operatsioonisüsteem</text>
-<rect class="ok" x="180" y="192" width="160" height="32" rx="6"/><text class="b" x="260.0" y="213.0" text-anchor="middle">Virtualiseerimine</text>
-<rect class="ok" x="180" y="230" width="160" height="32" rx="6"/><text class="b" x="260.0" y="251.0" text-anchor="middle">Riistvara ja võrk</text>
-<text class="t" x="430.0" y="24" text-anchor="middle">PaaS</text>
-<rect class="hi" x="350" y="40" width="160" height="32" rx="6"/><text class="b" x="430.0" y="61.0" text-anchor="middle">Rakendus</text>
-<rect class="hi" x="350" y="78" width="160" height="32" rx="6"/><text class="b" x="430.0" y="99.0" text-anchor="middle">Andmed</text>
-<rect class="ok" x="350" y="116" width="160" height="32" rx="6"/><text class="b" x="430.0" y="137.0" text-anchor="middle">Käituskeskkond</text>
-<rect class="ok" x="350" y="154" width="160" height="32" rx="6"/><text class="b" x="430.0" y="175.0" text-anchor="middle">Operatsioonisüsteem</text>
-<rect class="ok" x="350" y="192" width="160" height="32" rx="6"/><text class="b" x="430.0" y="213.0" text-anchor="middle">Virtualiseerimine</text>
-<rect class="ok" x="350" y="230" width="160" height="32" rx="6"/><text class="b" x="430.0" y="251.0" text-anchor="middle">Riistvara ja võrk</text>
-<text class="t" x="600.0" y="24" text-anchor="middle">SaaS</text>
-<rect class="ok" x="520" y="40" width="160" height="32" rx="6"/><text class="b" x="600.0" y="61.0" text-anchor="middle">Rakendus</text>
-<rect class="ok" x="520" y="78" width="160" height="32" rx="6"/><text class="b" x="600.0" y="99.0" text-anchor="middle">Andmed</text>
-<rect class="ok" x="520" y="116" width="160" height="32" rx="6"/><text class="b" x="600.0" y="137.0" text-anchor="middle">Käituskeskkond</text>
-<rect class="ok" x="520" y="154" width="160" height="32" rx="6"/><text class="b" x="600.0" y="175.0" text-anchor="middle">Operatsioonisüsteem</text>
-<rect class="ok" x="520" y="192" width="160" height="32" rx="6"/><text class="b" x="600.0" y="213.0" text-anchor="middle">Virtualiseerimine</text>
-<rect class="ok" x="520" y="230" width="160" height="32" rx="6"/><text class="b" x="600.0" y="251.0" text-anchor="middle">Riistvara ja võrk</text>
-<rect class="hi" x="150" y="282" width="18" height="14" rx="3"/><text class="s" x="176" y="294" text-anchor="start">haldad ise</text>
-<rect class="ok" x="330" y="282" width="18" height="14" rx="3"/><text class="s" x="356" y="294" text-anchor="start">haldab pakkuja</text>
+<text class="b" x="239.0" y="22" text-anchor="middle">Oma serveriruum</text>
+<text class="b" x="335.0" y="22" text-anchor="middle">IaaS</text>
+<text class="b" x="431.0" y="22" text-anchor="middle">PaaS</text>
+<text class="b" x="527.0" y="22" text-anchor="middle">Serverita</text>
+<text class="b" x="623.0" y="22" text-anchor="middle">SaaS</text>
+<text class="s" x="185" y="52" text-anchor="end">Rakendus, kood</text>
+<rect class="hi" x="195" y="34" width="88" height="24" rx="6"/><text class="b" x="239.0" y="51.0" text-anchor="middle">sina</text>
+<rect class="hi" x="291" y="34" width="88" height="24" rx="6"/><text class="b" x="335.0" y="51.0" text-anchor="middle">sina</text>
+<rect class="hi" x="387" y="34" width="88" height="24" rx="6"/><text class="b" x="431.0" y="51.0" text-anchor="middle">sina</text>
+<rect class="hi" x="483" y="34" width="88" height="24" rx="6"/><text class="b" x="527.0" y="51.0" text-anchor="middle">sina</text>
+<rect class="ok" x="579" y="34" width="88" height="24" rx="6"/><text class="b" x="623.0" y="51.0" text-anchor="middle">pakkuja</text>
+<text class="s" x="185" y="82" text-anchor="end">Andmed</text>
+<rect class="hi" x="195" y="64" width="88" height="24" rx="6"/><text class="b" x="239.0" y="81.0" text-anchor="middle">sina</text>
+<rect class="hi" x="291" y="64" width="88" height="24" rx="6"/><text class="b" x="335.0" y="81.0" text-anchor="middle">sina</text>
+<rect class="hi" x="387" y="64" width="88" height="24" rx="6"/><text class="b" x="431.0" y="81.0" text-anchor="middle">sina</text>
+<rect class="hi" x="483" y="64" width="88" height="24" rx="6"/><text class="b" x="527.0" y="81.0" text-anchor="middle">sina</text>
+<rect class="ok" x="579" y="64" width="88" height="24" rx="6"/><text class="b" x="623.0" y="81.0" text-anchor="middle">pakkuja</text>
+<text class="s" x="185" y="112" text-anchor="end">Masina suurus, skaleerimine</text>
+<rect class="hi" x="195" y="94" width="88" height="24" rx="6"/><text class="b" x="239.0" y="111.0" text-anchor="middle">sina</text>
+<rect class="hi" x="291" y="94" width="88" height="24" rx="6"/><text class="b" x="335.0" y="111.0" text-anchor="middle">sina</text>
+<rect class="hi" x="387" y="94" width="88" height="24" rx="6"/><text class="b" x="431.0" y="111.0" text-anchor="middle">sina</text>
+<rect class="ok" x="483" y="94" width="88" height="24" rx="6"/><text class="b" x="527.0" y="111.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="579" y="94" width="88" height="24" rx="6"/><text class="b" x="623.0" y="111.0" text-anchor="middle">pakkuja</text>
+<text class="s" x="185" y="142" text-anchor="end">Käituskeskkond</text>
+<rect class="hi" x="195" y="124" width="88" height="24" rx="6"/><text class="b" x="239.0" y="141.0" text-anchor="middle">sina</text>
+<rect class="hi" x="291" y="124" width="88" height="24" rx="6"/><text class="b" x="335.0" y="141.0" text-anchor="middle">sina</text>
+<rect class="ok" x="387" y="124" width="88" height="24" rx="6"/><text class="b" x="431.0" y="141.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="483" y="124" width="88" height="24" rx="6"/><text class="b" x="527.0" y="141.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="579" y="124" width="88" height="24" rx="6"/><text class="b" x="623.0" y="141.0" text-anchor="middle">pakkuja</text>
+<text class="s" x="185" y="172" text-anchor="end">Operatsioonisüsteem</text>
+<rect class="hi" x="195" y="154" width="88" height="24" rx="6"/><text class="b" x="239.0" y="171.0" text-anchor="middle">sina</text>
+<rect class="hi" x="291" y="154" width="88" height="24" rx="6"/><text class="b" x="335.0" y="171.0" text-anchor="middle">sina</text>
+<rect class="ok" x="387" y="154" width="88" height="24" rx="6"/><text class="b" x="431.0" y="171.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="483" y="154" width="88" height="24" rx="6"/><text class="b" x="527.0" y="171.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="579" y="154" width="88" height="24" rx="6"/><text class="b" x="623.0" y="171.0" text-anchor="middle">pakkuja</text>
+<text class="s" x="185" y="202" text-anchor="end">Virtualiseerimine</text>
+<rect class="hi" x="195" y="184" width="88" height="24" rx="6"/><text class="b" x="239.0" y="201.0" text-anchor="middle">sina</text>
+<rect class="ok" x="291" y="184" width="88" height="24" rx="6"/><text class="b" x="335.0" y="201.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="387" y="184" width="88" height="24" rx="6"/><text class="b" x="431.0" y="201.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="483" y="184" width="88" height="24" rx="6"/><text class="b" x="527.0" y="201.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="579" y="184" width="88" height="24" rx="6"/><text class="b" x="623.0" y="201.0" text-anchor="middle">pakkuja</text>
+<text class="s" x="185" y="232" text-anchor="end">Serverid ja salvestus</text>
+<rect class="hi" x="195" y="214" width="88" height="24" rx="6"/><text class="b" x="239.0" y="231.0" text-anchor="middle">sina</text>
+<rect class="ok" x="291" y="214" width="88" height="24" rx="6"/><text class="b" x="335.0" y="231.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="387" y="214" width="88" height="24" rx="6"/><text class="b" x="431.0" y="231.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="483" y="214" width="88" height="24" rx="6"/><text class="b" x="527.0" y="231.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="579" y="214" width="88" height="24" rx="6"/><text class="b" x="623.0" y="231.0" text-anchor="middle">pakkuja</text>
+<text class="s" x="185" y="262" text-anchor="end">Võrk ja hoone</text>
+<rect class="hi" x="195" y="244" width="88" height="24" rx="6"/><text class="b" x="239.0" y="261.0" text-anchor="middle">sina</text>
+<rect class="ok" x="291" y="244" width="88" height="24" rx="6"/><text class="b" x="335.0" y="261.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="387" y="244" width="88" height="24" rx="6"/><text class="b" x="431.0" y="261.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="483" y="244" width="88" height="24" rx="6"/><text class="b" x="527.0" y="261.0" text-anchor="middle">pakkuja</text>
+<rect class="ok" x="579" y="244" width="88" height="24" rx="6"/><text class="b" x="623.0" y="261.0" text-anchor="middle">pakkuja</text>
+<text class="s" x="345" y="300" text-anchor="middle">Serverita erineb PaaS-ist selle poolest, et masina suurust ja arvu ei vali sa üldse.</text>
 </svg>
 <figcaption>Joonis 3.1. Mida haldad ise ja mida pakkuja eri mudelites (Talvik, 2026).</figcaption>
 </figure>
 
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 305" role="img" aria-label="Püramiid: all IaaS masinad, võrk ja kettad süsteemiadministraatorile, keskel PaaS platvorm arendajale, üleval SaaS valmis rakendus kasutajale, igaühe juures näited" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polygon points="345,15 465,95 225,95" fill="#2e7d32" fill-opacity=".18" stroke="#2e7d32"/>
+<polygon points="225,99 465,99 545,175 145,175" fill="var(--md-primary-fg-color)" fill-opacity=".14" stroke="var(--md-primary-fg-color)"/>
+<polygon points="145,179 545,179 625,255 65,255" fill="var(--md-default-fg-color)" fill-opacity=".07" stroke="var(--md-default-fg-color--light)"/>
+<text class="t" x="345" y="62" text-anchor="middle">SaaS</text>
+<text class="s" x="345" y="80" text-anchor="middle">valmis rakendus</text>
+<text class="t" x="345" y="133" text-anchor="middle">PaaS</text>
+<text class="s" x="345" y="151" text-anchor="middle">platvorm sinu koodile</text>
+<text class="t" x="345" y="213" text-anchor="middle">IaaS</text>
+<text class="s" x="345" y="231" text-anchor="middle">masinad, võrk ja kettad</text>
+<g transform="translate(60,20) scale(0.9)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="28" height="19" rx="2"/><path d="M6 13 l14 10 l14-10"/></g>
+<text class="s" x="78" y="72" text-anchor="middle">Microsoft 365, Gmail</text>
+<text class="s" x="78" y="88" text-anchor="middle">Stuudium, Zoom</text>
+<g transform="translate(60,100) scale(0.9)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12 l-8 8 l8 8 M26 12 l8 8 l-8 8 M22 9 l-4 22"/></g>
+<text class="s" x="78" y="152" text-anchor="middle">App Service, Heroku</text>
+<g transform="translate(60,262) scale(0.9)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="24" height="8" rx="1"/><rect x="8" y="16" width="24" height="8" rx="1"/><rect x="8" y="26" width="24" height="8" rx="1"/><path d="M12 10 h2 M12 20 h2 M12 30 h2"/></g>
+<text class="s" x="120" y="285" text-anchor="start">EC2, Azure VM, Compute Engine</text>
+<g transform="translate(510,35) scale(0.9)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><circle cx="28" cy="13" r="4"/><circle cx="20" cy="11" r="4.5"/><path d="M4 32 c0-8 16-8 16 0 M20 32 c0-8 16-8 16 0 M11 30 c0-9 18-9 18 0"/></g>
+<text class="s" x="560" y="62" text-anchor="start">kasutaja</text>
+<g transform="translate(560,115) scale(0.9)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="12" r="6"/><path d="M8 34 c0-12 24-12 24 0"/></g>
+<text class="s" x="560" y="168" text-anchor="start">arendaja</text>
+<g transform="translate(560,195) scale(0.9)" stroke="#2e7d32" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="12" r="6"/><path d="M8 34 c0-12 24-12 24 0"/></g>
+<text class="s" x="680" y="250" text-anchor="end">süsteemi-</text>
+<text class="s" x="680" y="266" text-anchor="end">administraator</text>
+</svg>
+<figcaption>Joonis 3.2. Teenusemudelid püramiidina (Talvik, 2026).</figcaption>
+</figure>
+
+??? note "Tabel 3.1. Igapäevased näited"
+    | Mida kasutad | Mudel | Näited | Mida sina ei pea tegema |
+    |---|---|---|---|
+    | E-post ja kontoritarkvara | SaaS | Gmail, Microsoft 365, Outlook | e-posti serverit paigaldama ja uuendama |
+    | Koolisüsteem | SaaS | Stuudium, eKool, Moodle teenusena | serverit ega andmebaasi haldama |
+    | Failide hoidmine ja jagamine | SaaS | Google Drive, OneDrive, Dropbox, iCloud | failiserverit ja varukoopiaid haldama |
+    | Videokõne | SaaS | Teams, Zoom, Google Meet | kõneserverit üleval hoidma |
+    | Oma veebirakendus ilma serverita | PaaS | Azure App Service, Heroku, Google App Engine | operatsioonisüsteemi paikama |
+    | Oma server pilves | IaaS | AWS EC2, Azure VM, Google Compute Engine | riistvara ostma ja vahetama |
+
 Mida rohkem haldab pakkuja, seda vähem on sul tööd ja seda vähem saad ise valida. IaaS-masinasse paigaldad ise uuendused ja tulemüüri, PaaS-is seda teha ei saa ega pea. Rusikareegel on lihtne: mida saad ise juhtida, selle eest vastutad ise. Turvavigade eest vastutavad pakkuja ja klient koos: AWS kaitseb andmekeskust ja riistvara, klient oma andmeid, õigusi ja masinate seadistust ([jagatud vastutuse mudel](https://aws.amazon.com/compliance/shared-responsibility-model/)).
 
 Enamik ettevõtteid kasutab kõiki kolme korraga: e-post ja dokumendid on SaaS-is, oma rakendus PaaS-is ja erinõuetega süsteemid virtuaalmasinates. Mida rohkem mudel peidab, seda kiiremini saab alustada ja seda vähem saab ise muuta. Selgitus koos joonisega: [Microsoft: IaaS, PaaS ja SaaS](https://azure.microsoft.com/resources/cloud-computing-dictionary/types-of-cloud-computing), [Google Cloud: PaaS, IaaS ja SaaS](https://cloud.google.com/learn/paas-vs-iaas-vs-saas).
 
-??? note "Tabel 3.1. Sama mudel kolme pakkuja juures"
+??? note "Tabel 3.2. Sama mudel kolme pakkuja juures"
     | Mudel | AWS | Azure | Google Cloud |
     |---|---|---|---|
     | IaaS: virtuaalmasin | EC2 | Virtual Machines | Compute Engine |
@@ -169,7 +558,7 @@ Kõige tuntum serverita teenus on **funktsioon**: väike kood, mis käivitub sü
 <text class="s" x="390" y="178" text-anchor="middle">12:00</text>
 <text class="s" x="670" y="178" text-anchor="end">24:00</text>
 </svg>
-<figcaption>Joonis 3.2. Masin ja funktsioon ühe päeva jooksul (Talvik, 2026).</figcaption>
+<figcaption>Joonis 3.3. Masin ja funktsioon ühe päeva jooksul (Talvik, 2026).</figcaption>
 </figure>
 
 Serverita on ka teised teenused, mille suurust sa ei vali: objektisalvestus S3, andmebaas DynamoDB, järjekord SQS ja API Gateway. Neist saab kokku panna terve rakenduse, kus ühtegi masinat pole.
@@ -179,8 +568,8 @@ Serverita on ka teised teenused, mille suurust sa ei vali: objektisalvestus S3, 
 <style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
 <defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="box" x="10" y="70" width="110" height="50" rx="6"/><text class="b" x="65.0" y="100.0" text-anchor="middle">Brauser</text>
-<line class="a" x1="120" y1="95" x2="158" y2="60" marker-end="url(#lxa)"/><text class="s" x="139.0" y="71.5" text-anchor="middle">leht</text>
-<line class="a" x1="120" y1="95" x2="158" y2="135" marker-end="url(#lxa)"/><text class="s" x="139.0" y="128" text-anchor="middle">API</text>
+<line class="a" x1="120" y1="95" x2="158" y2="60" marker-end="url(#lxa)"/>
+<line class="a" x1="120" y1="95" x2="158" y2="135" marker-end="url(#lxa)"/>
 <rect class="ok" x="160" y="30" width="150" height="50" rx="6"/><text class="b" x="235.0" y="52.0" text-anchor="middle">S3</text><text class="s" x="235.0" y="68.0" text-anchor="middle">HTML, CSS, pildid</text>
 <rect class="ok" x="160" y="110" width="150" height="50" rx="6"/><text class="b" x="235.0" y="132.0" text-anchor="middle">API Gateway</text><text class="s" x="235.0" y="148.0" text-anchor="middle">aadress, võtmed</text>
 <line class="a" x1="310" y1="135" x2="348" y2="135" marker-end="url(#lxa)"/>
@@ -193,7 +582,7 @@ Serverita on ka teised teenused, mille suurust sa ei vali: objektisalvestus S3, 
 <line class="a" x1="490" y1="223" x2="528" y2="223" marker-end="url(#lxa)"/>
 <text class="s" x="345" y="278" text-anchor="middle">Ühtegi masinat pole: iga ploki eest maksad päringute ja andmete järgi.</text>
 </svg>
-<figcaption>Joonis 3.3. Serverita veebirakendus (Talvik, 2026).</figcaption>
+<figcaption>Joonis 3.4. Serverita veebirakendus (Talvik, 2026).</figcaption>
 </figure>
 
 Teine tüüpiline kasutus on töö, mis tuleb teha siis, kui midagi juhtub. Süsteemiadministraatori jaoks on see sageli väike automaatika: pisipildid, logide teisaldamine, masinate peatamine õhtul, teavitus, kui keegi muudab turvagruppi.
@@ -205,16 +594,16 @@ Teine tüüpiline kasutus on töö, mis tuleb teha siis, kui midagi juhtub. Süs
 <rect class="box" x="10" y="50" width="130" height="56" rx="6"/><text class="b" x="75.0" y="75.0" text-anchor="middle">Kasutaja</text><text class="s" x="75.0" y="91.0" text-anchor="middle">laadib pildi</text>
 <line class="a" x1="140" y1="78" x2="178" y2="78" marker-end="url(#lxa)"/>
 <rect class="ok" x="180" y="50" width="140" height="56" rx="6"/><text class="b" x="250.0" y="75.0" text-anchor="middle">S3 ämber</text><text class="s" x="250.0" y="91.0" text-anchor="middle">originaalid/</text>
-<line class="a" x1="320" y1="78" x2="368" y2="78" marker-end="url(#lxa)"/><text class="s" x="344.0" y="72.0" text-anchor="middle">sündmus</text>
+<line class="a" x1="320" y1="78" x2="368" y2="78" marker-end="url(#lxa)"/>
 <rect class="hi" x="370" y="50" width="140" height="56" rx="6"/><text class="b" x="440.0" y="75.0" text-anchor="middle">Lambda</text><text class="s" x="440.0" y="91.0" text-anchor="middle">teeb pisipildi</text>
 <line class="a" x1="510" y1="78" x2="548" y2="78" marker-end="url(#lxa)"/>
 <rect class="ok" x="550" y="50" width="130" height="56" rx="6"/><text class="b" x="615.0" y="75.0" text-anchor="middle">S3 ämber</text><text class="s" x="615.0" y="91.0" text-anchor="middle">pisipildid/</text>
-<text class="s" x="345" y="140" text-anchor="middle">Kui pilte pole, ei tööta midagi. 1000 pilti korraga: 1000 funktsiooni korraga.</text>
+<text class="s" x="345" y="140" text-anchor="middle">Üleslaadimine on sündmus, mis käivitab funktsiooni. Kui pilte pole, ei tööta midagi.</text>
 </svg>
-<figcaption>Joonis 3.4. Sündmus käivitab funktsiooni (Talvik, 2026).</figcaption>
+<figcaption>Joonis 3.5. Sündmus käivitab funktsiooni (Talvik, 2026).</figcaption>
 </figure>
 
-??? note "Tabel 3.2. Masin, konteiner ja funktsioon"
+??? note "Tabel 3.3. Masin, konteiner ja funktsioon"
     | | EC2 masin | Konteiner (ECS Fargate) | Funktsioon (Lambda) |
     |---|---|---|---|
     | Mida annad | masina ja operatsioonisüsteemi | konteineri image'i | koodi |
@@ -249,6 +638,39 @@ Amazon kasvas raamatupoest kõike müüvaks e-poeks ja ehitas selleks kümnetest
 
 Kolmel suurel on üle poole maailma pilvetaristu turust ([Synergy Research Group](https://www.srgresearch.com/)). Iga pakkuja kirjeldab oma teenuseid ise: [AWS-i tooted](https://aws.amazon.com/products/), [Azure'i tooted](https://azure.microsoft.com/products/), [Google Cloudi tooted](https://cloud.google.com/products). Teenuste vastavus kolmes pilves on lehel [Kolm pilve kõrvuti](../kolm-pilve.md). Põhiteenused on kõigil sarnased: virtuaalmasin, objektisalvestus, andmebaas, võrk ja õigused. Erinevad nimed, hinnad, liidesed ja mõned eriteenused.
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 175" role="img" aria-label="Ajajoon: 2006 AWS S3 ja EC2, 2008 Google App Engine, 2010 Windows Azure, 2012 Compute Engine, 2014 Lambda, 2017 AKS, 2023 tehisaru teenused, 2026 suveräänsed pilved" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<line class="a" x1="70" y1="90" x2="630" y2="90" marker-end="url(#lxa)"/>
+<circle cx="96" cy="90" r="5" class="ok"/>
+<rect class="ok" x="43.71428571428572" y="20" width="104" height="50" rx="6"/><text class="b" x="95.71428571428572" y="42.0" text-anchor="middle">2006 AWS</text><text class="s" x="95.71428571428572" y="58.0" text-anchor="middle">S3 ja EC2</text>
+<line class="a d" x1="96" y1="70" x2="96" y2="85"/>
+<circle cx="147" cy="90" r="5" class="box"/>
+<rect class="box" x="95.14285714285714" y="115" width="104" height="50" rx="6"/><text class="b" x="147.14285714285714" y="137.0" text-anchor="middle">2008 Google</text><text class="s" x="147.14285714285714" y="153.0" text-anchor="middle">App Engine</text>
+<line class="a d" x1="147" y1="115" x2="147" y2="95"/>
+<circle cx="199" cy="90" r="5" class="hi"/>
+<rect class="hi" x="146.57142857142858" y="20" width="104" height="50" rx="6"/><text class="b" x="198.57142857142858" y="42.0" text-anchor="middle">2010 Azure</text><text class="s" x="198.57142857142858" y="58.0" text-anchor="middle">Windows Azure</text>
+<line class="a d" x1="199" y1="70" x2="199" y2="85"/>
+<circle cx="250" cy="90" r="5" class="box"/>
+<rect class="box" x="198.0" y="115" width="104" height="50" rx="6"/><text class="b" x="250.0" y="137.0" text-anchor="middle">2012 Google</text><text class="s" x="250.0" y="153.0" text-anchor="middle">Compute Engine</text>
+<line class="a d" x1="250" y1="115" x2="250" y2="95"/>
+<circle cx="301" cy="90" r="5" class="ok"/>
+<rect class="ok" x="249.42857142857144" y="20" width="104" height="50" rx="6"/><text class="b" x="301.42857142857144" y="42.0" text-anchor="middle">2014 AWS</text><text class="s" x="301.42857142857144" y="58.0" text-anchor="middle">Lambda</text>
+<line class="a d" x1="301" y1="70" x2="301" y2="85"/>
+<circle cx="379" cy="90" r="5" class="hi"/>
+<rect class="hi" x="326.57142857142856" y="115" width="104" height="50" rx="6"/><text class="b" x="378.57142857142856" y="137.0" text-anchor="middle">2017 Azure</text><text class="s" x="378.57142857142856" y="153.0" text-anchor="middle">AKS, hübriid</text>
+<line class="a d" x1="379" y1="115" x2="379" y2="95"/>
+<circle cx="533" cy="90" r="5" class="bad"/>
+<rect class="bad" x="480.8571428571429" y="20" width="104" height="50" rx="6"/><text class="b" x="532.8571428571429" y="42.0" text-anchor="middle">2023 kõik</text><text class="s" x="532.8571428571429" y="58.0" text-anchor="middle">tehisaru teenused</text>
+<line class="a d" x1="533" y1="70" x2="533" y2="85"/>
+<circle cx="610" cy="90" r="5" class="bad"/>
+<rect class="bad" x="558.0" y="115" width="104" height="50" rx="6"/><text class="b" x="610.0" y="137.0" text-anchor="middle">2026 EL</text><text class="s" x="610.0" y="153.0" text-anchor="middle">suveräänsed pilved</text>
+<line class="a d" x1="610" y1="115" x2="610" y2="95"/>
+</svg>
+<figcaption>Joonis 4.1. Kolme pakkuja ajalugu (Talvik, 2026).</figcaption>
+</figure>
+
 ??? note "Tabel 4.1. Põhiteenuste nimed"
     | Teenus | AWS | Azure | Google Cloud |
     |---|---|---|---|
@@ -262,7 +684,7 @@ Kolmel suurel on üle poole maailma pilvetaristu turust ([Synergy Research Group
 
 AWS-il on üle kahesaja teenuse ja kõiki ei tunne keegi. Alustamiseks piisab neljast. **EC2** annab virtuaalmasinad, kuhu saad käsurealt sisse ja kus teed, mida tahad. **S3** hoiab faile ja jagab neid veebi kaudu. **RDS** annab valmis andmebaasiserveri: käsurida sinna ei saa, aga uuendused ja varundused teeb AWS. **IAM** määrab, kes mida kontol teha tohib, näiteks raamatupidaja võib arveid vaadata, aga mitte masinaid kustutada.
 
-Selle kursuse praktikumid on AWS-is, sest seal saab uue konto ilma krediitkaardita. Azure'i ja Google Cloudi vaatad K3 ja K4 loengus ning nende teenustega kirjeldad sama arhitektuuri.
+Selle kursuse praktikumid on AWS-is, sest seal saab uue konto ilma krediitkaardita. Azure'it vaatad lähemalt K4-s, Google Cloudi lehel [Kolm pilve kõrvuti](../kolm-pilve.md), ning nende teenustega kirjeldad sama arhitektuuri.
 
 ## 5. Regioon ja käideldavustsoon
 
@@ -351,6 +773,38 @@ Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioon
 
 Pilves maksad kasutuse eest: masina tööaja, salvestatud andmete ja internetti saadetud andmete eest. Seisvas olekus masin ei maksa protsessori eest, aga ketas ja avalik IP-aadress maksavad edasi. Kustutatud masin ei maksa midagi. Seepärast on igas praktikumis viimane osa koristus.
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 250" role="img" aria-label="Mis maksab töötava, seisatud ja kustutatud masina puhul: tööaeg, ketas, avalik IP, snapshot ja andmeliiklus" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="b" x="260" y="22" text-anchor="middle">Töötab</text>
+<text class="b" x="400" y="22" text-anchor="middle">Seisatud</text>
+<text class="b" x="540" y="22" text-anchor="middle">Kustutatud</text>
+<text class="s" x="160" y="57" text-anchor="end">Masina tööaeg</text>
+<rect class="bad" x="200" y="35" width="120" height="30" rx="6"/><text class="b" x="260.0" y="55.0" text-anchor="middle">maksab</text>
+<rect class="ok" x="340" y="35" width="120" height="30" rx="6"/><text class="b" x="400.0" y="55.0" text-anchor="middle">ei maksa</text>
+<rect class="ok" x="480" y="35" width="120" height="30" rx="6"/><text class="b" x="540.0" y="55.0" text-anchor="middle">ei maksa</text>
+<text class="s" x="160" y="95" text-anchor="end">Ketas (EBS)</text>
+<rect class="bad" x="200" y="73" width="120" height="30" rx="6"/><text class="b" x="260.0" y="93.0" text-anchor="middle">maksab</text>
+<rect class="bad" x="340" y="73" width="120" height="30" rx="6"/><text class="b" x="400.0" y="93.0" text-anchor="middle">maksab</text>
+<rect class="ok" x="480" y="73" width="120" height="30" rx="6"/><text class="b" x="540.0" y="93.0" text-anchor="middle">ei maksa</text>
+<text class="s" x="160" y="133" text-anchor="end">Avalik IPv4</text>
+<rect class="bad" x="200" y="111" width="120" height="30" rx="6"/><text class="b" x="260.0" y="131.0" text-anchor="middle">maksab</text>
+<rect class="ok" x="340" y="111" width="120" height="30" rx="6"/><text class="b" x="400.0" y="131.0" text-anchor="middle">ei maksa</text>
+<rect class="ok" x="480" y="111" width="120" height="30" rx="6"/><text class="b" x="540.0" y="131.0" text-anchor="middle">ei maksa</text>
+<text class="s" x="160" y="171" text-anchor="end">Snapshot</text>
+<rect class="bad" x="200" y="149" width="120" height="30" rx="6"/><text class="b" x="260.0" y="169.0" text-anchor="middle">maksab</text>
+<rect class="bad" x="340" y="149" width="120" height="30" rx="6"/><text class="b" x="400.0" y="169.0" text-anchor="middle">maksab</text>
+<rect class="bad" x="480" y="149" width="120" height="30" rx="6"/><text class="b" x="540.0" y="169.0" text-anchor="middle">maksab</text>
+<text class="s" x="160" y="209" text-anchor="end">Andmeliiklus välja</text>
+<rect class="bad" x="200" y="187" width="120" height="30" rx="6"/><text class="b" x="260.0" y="207.0" text-anchor="middle">maksab</text>
+<rect class="ok" x="340" y="187" width="120" height="30" rx="6"/><text class="b" x="400.0" y="207.0" text-anchor="middle">ei maksa</text>
+<rect class="ok" x="480" y="187" width="120" height="30" rx="6"/><text class="b" x="540.0" y="207.0" text-anchor="middle">ei maksa</text>
+<text class="s" x="345" y="240" text-anchor="middle">Snapshot jääb alles ka pärast masina kustutamist ja tuleb eraldi kustutada.</text>
+</svg>
+<figcaption>Joonis 6.1. Mis maksab masina eri olekutes (Talvik, 2026).</figcaption>
+</figure>
+
 ??? note "Tabel 6.1. Mis maksab AWS-is"
     | Ressurss | Millal maksab | Näide |
     |---|---|---|
@@ -379,6 +833,24 @@ Uus AWS-i konto saab tasuta plaani **Free plan**: 100 dollarit krediiti, ülesan
 Konto loomisel tekib **root-kasutaja**, kes saab kontoga teha kõike ja kelle õigusi ei saa piirata. Root'iga logid sisse ainult konto seadete ja arvete jaoks. Igapäevaseks tööks teed **IAM**-kasutaja, kelle õigusi saab muuta ja kelle saab vajaduse korral kustutada. Mõlemal on teine kinnitusviis (**MFA**): paroolile lisaks küsitakse koodi telefonist.
 
 AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptoraha kaevandamiseks. MFA ja eelarvehäired on seepärast esimene asi, mida uuel kontol teed. Täpsed sammud on [AWS-i konto juhendis](../aws-konto.md). Dokumentatsioon: [root-kasutaja parimad tavad](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html), [IAM-i turvasoovitused](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html).
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 180" role="img" aria-label="Root-kasutaja on ainult konto ja arvelduse jaoks; igapäevaseks tööks on IAM-kasutaja admin; masinad saavad õigused IAM-rolliga" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bad" x="10" y="30" width="170" height="70" rx="6"/><text class="b" x="95.0" y="62.0" text-anchor="middle">Root-kasutaja</text><text class="s" x="95.0" y="78.0" text-anchor="middle">e-post, kõik õigused</text>
+<text class="s" x="95" y="120" text-anchor="middle">MFA, kasutad ainult</text>
+<text class="s" x="95" y="136" text-anchor="middle">arvelduse ja konto jaoks</text>
+<line class="a" x1="180" y1="65" x2="228" y2="65" marker-end="url(#lxa)"/><text class="s" x="204.0" y="59.0" text-anchor="middle">loob</text>
+<rect class="hi" x="230" y="30" width="170" height="70" rx="6"/><text class="b" x="315.0" y="62.0" text-anchor="middle">IAM-kasutaja admin</text><text class="s" x="315.0" y="78.0" text-anchor="middle">igapäevane töö, MFA</text>
+<line class="a" x1="400" y1="50" x2="458" y2="30" marker-end="url(#lxa)"/>
+<line class="a" x1="400" y1="80" x2="458" y2="100" marker-end="url(#lxa)"/>
+<rect class="ok" x="460" y="10" width="220" height="50" rx="6"/><text class="b" x="570.0" y="32.0" text-anchor="middle">IAM-roll masinale</text><text class="s" x="570.0" y="48.0" text-anchor="middle">ajutised võtmed</text>
+<rect class="ok" x="460" y="80" width="220" height="50" rx="6"/><text class="b" x="570.0" y="102.0" text-anchor="middle">IAM-kasutaja õppijale</text><text class="s" x="570.0" y="118.0" text-anchor="middle">ainult vajalikud õigused</text>
+<text class="s" x="345" y="170" text-anchor="middle">Vähim õigus: igaüks saab täpselt need õigused, mida tööks vaja, mitte rohkem.</text>
+</svg>
+<figcaption>Joonis 7.1. Root, IAM-kasutaja ja roll (Talvik, 2026).</figcaption>
+</figure>
 
 ## 8. Veebirakendus pilves
 
