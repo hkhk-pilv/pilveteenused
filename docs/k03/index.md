@@ -23,7 +23,7 @@
 ## Mida teed
 
 - **Loeng.** VPC, alamvõrgud kahes tsoonis, avalik ja privaatne alamvõrk, internetivärav, NAT ja VPC lõpp-punktid ning nende kulu, turvagrupp ja võrgu ACL. Koormusjaotur, tervisekontroll, Auto Scaling. DNS (Route 53) ja sisuedastusvõrk (CloudFront), servavõrgu pakkuja Cloudflare: vahemälu, DDoS-kaitse ja WAF.
-- **Praktikum, konsoolis.** Oma VPC kahe tsooniga. Veebiserver kolib uude VPC-sse, teine server teise tsooni, mõlemad Session Manageriga. Application Load Balancer ja tervisekontroll. Ühe serveri peatamise katse: leht töötab edasi. Koormusjaotur kustutatakse tunni lõpus.
+- **Praktikum, nõuete järgi.** Oma VPC kahe tsooniga: avalikud alamvõrgud koormusjaoturile, privaatsed serveritele ja andmebaasile. Turvagrupid ahelas: jaotur võtab porti 80 internetist, serverid ainult jaoturi turvagrupist, andmebaas ainult serverite turvagrupist. Serverid mallist privaatsetes alamvõrkudes ilma avaliku IP-ta, ligipääs Session Manageriga VPC lõpp-punktide kaudu. RDS andmebaas alamvõrgu grupis kahes tsoonis. Ühine failisüsteem EFS, mida mõlemad serverid kasutavad. Rikkekatse: üks server ja üks tsoon maas, leht töötab edasi. Koormusjaotur ja andmebaas kustutatakse tunni lõpus.
 
 ## Iseseisev töö, 13 tundi
 
