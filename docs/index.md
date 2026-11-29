@@ -51,17 +51,17 @@ Kursuse jooksul ehitad ühe veebirakenduse taristu ja haldad seda kolmel viisil,
 <svg viewBox="0 0 690 152" role="img" aria-label="Kursuse rada: K1 kuni K3 ehitad veebirakenduse konsoolis, K4 võrdled Azureiga, K5 ja K6 haldad seda koodiga ja opereerid" xmlns="http://www.w3.org/2000/svg">
 <style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
 <defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="ok" x="10" y="40" width="102" height="62" rx="6"/><text class="b" x="61.0" y="68.0" text-anchor="middle">K1 · Pilv ja server</text><text class="s" x="61.0" y="84.0" text-anchor="middle">konsool</text>
+<rect class="ok" x="10" y="40" width="102" height="62" rx="6"/><text class="b" x="61.0" y="68.0" text-anchor="middle">K1 · masin</text><text class="s" x="61.0" y="84.0" text-anchor="middle">konsool</text>
 <line class="a" x1="112" y1="71" x2="121" y2="71" marker-end="url(#lxa)"/>
-<rect class="ok" x="123" y="40" width="102" height="62" rx="6"/><text class="b" x="174.0" y="68.0" text-anchor="middle">K2 · Andmed</text><text class="s" x="174.0" y="84.0" text-anchor="middle">konsool</text>
+<rect class="ok" x="123" y="40" width="102" height="62" rx="6"/><text class="b" x="174.0" y="68.0" text-anchor="middle">K2 · andmed</text><text class="s" x="174.0" y="84.0" text-anchor="middle">konsool</text>
 <line class="a" x1="225" y1="71" x2="234" y2="71" marker-end="url(#lxa)"/>
-<rect class="ok" x="236" y="40" width="102" height="62" rx="6"/><text class="b" x="287.0" y="68.0" text-anchor="middle">K3 · Võrk</text><text class="s" x="287.0" y="84.0" text-anchor="middle">konsool</text>
+<rect class="ok" x="236" y="40" width="102" height="62" rx="6"/><text class="b" x="287.0" y="68.0" text-anchor="middle">K3 · võrk</text><text class="s" x="287.0" y="84.0" text-anchor="middle">konsool</text>
 <line class="a" x1="338" y1="71" x2="347" y2="71" marker-end="url(#lxa)"/>
 <rect class="hi" x="349" y="40" width="102" height="62" rx="6"/><text class="b" x="400.0" y="68.0" text-anchor="middle">K4 · Azure</text><text class="s" x="400.0" y="84.0" text-anchor="middle">teine pilv</text>
 <line class="a" x1="451" y1="71" x2="460" y2="71" marker-end="url(#lxa)"/>
-<rect class="bad" x="462" y="40" width="102" height="62" rx="6"/><text class="b" x="513.0" y="68.0" text-anchor="middle">K5 · CLI ja kood</text><text class="s" x="513.0" y="84.0" text-anchor="middle">OpenTofu</text>
+<rect class="bad" x="462" y="40" width="102" height="62" rx="6"/><text class="b" x="513.0" y="68.0" text-anchor="middle">K5 · kood</text><text class="s" x="513.0" y="84.0" text-anchor="middle">CLI, OpenTofu</text>
 <line class="a" x1="564" y1="71" x2="573" y2="71" marker-end="url(#lxa)"/>
-<rect class="bad" x="575" y="40" width="102" height="62" rx="6"/><text class="b" x="626.0" y="68.0" text-anchor="middle">K6 · Opereerimine</text><text class="s" x="626.0" y="84.0" text-anchor="middle">kulu, valik</text>
+<rect class="bad" x="575" y="40" width="102" height="62" rx="6"/><text class="b" x="626.0" y="68.0" text-anchor="middle">K6 · jälgimine</text><text class="s" x="626.0" y="84.0" text-anchor="middle">kulu, valik</text>
 <line class="a" x1="10" y1="122" x2="337" y2="122"/>
 <text class="s" x="173" y="140" text-anchor="middle">1 · ehitad käsitsi, hiirega</text>
 <line class="a d" x1="349" y1="122" x2="450" y2="122"/>
@@ -106,7 +106,7 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 
 **Loeng.** Pilve omadused, oma serveriruum ja pilv, IaaS, PaaS ja SaaS, jagatud vastutus, kolm pakkujat, regioonid ja tsoonid, andmekeskused ja riigipilv Eestis, hinnamudelid. Veebirakenduse osad pilves: DNS, koormusjaotur, tulemüür, server, andmebaas, failid, jälgimine. EC2 osad, IAM-kasutaja, roll ja poliitika, Session Manager SSH asemel.
 
-**Praktikum, konsoolis.** Konto turvamine: MFA, IAM-administraator, kuluhoiatus. Veebiserver user data skriptiga, turvagrupp pordiga 80, IAM-roll ja Session Manager ilma SSH-võtmeta. Ketta snapshot. Masin jääb alles ja seisatakse.
+**Praktikum 1, konsoolis hiirega.** Konto turvamine, regioonid ja masina tüübid, masin `veeb-1` ja turvagrupp, sildid, jälgimine, seiskamine ja Elastic IP, teine masin teises tsoonis. **Praktikum 2.** Session Manager ei tööta, põhjuse leidmine ja IAM-roll, terminalis veebiserver nginx, ketta snapshot, õpetaja kutsumine meeskonda. Masin jääb alles ja seisatakse.
 
 **Iseseisev töö, 13 h.** Praktikum 2 lõpetamine (2 h). Loengu osad 4–7 lugemine (3 h). Joonis oma kontost (1 h). AWS Cloud Practitioner Essentials moodulid 1–3 (4 h). Google Skillsi labor Compute Engine'iga ja Microsoft Learni pilve põhimõistete moodul (2 h). Konto ülevaatus: MFA, kuluhoiatus, kustutamata ressursid (1 h).
 
