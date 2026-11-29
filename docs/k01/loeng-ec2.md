@@ -141,6 +141,24 @@ Masin saab tavaliselt iga käivitusega uue avaliku IP-aadressi. Kui aadress peab
     ??? success "Vastus"
         Ketas ja selle sisu jäävad samaks. Avalik IP-aadress on uus, kui masinal pole Elastic IP-d. Seiskamise ajal maksab ainult ketas.
 
+??? question "Kontrolli ennast: masina tüübi nimi"
+    Mida ütleb tüübi nimi `t4g.small`?
+
+    ??? success "Vastus"
+        `t` on üldotstarbeline perekond, kus protsessor võib lühiajaliselt rohkem anda, `4` on põlvkond, `g` tähendab ARM-protsessorit ja `small` on suurus.
+
+??? question "Kontrolli ennast: mis maksab eraldi?"
+    Millised neist maksavad: Amazon Linuxi AMI, EBS-ketas, key pair, snapshot?
+
+    ??? success "Vastus"
+        EBS-ketas maksab, ka seisatud masina juures, ja snapshot maksab gigabaidi kohta. AWS-i enda AMI ja key pair on tasuta. Marketplace'i AMI eest võib tulla lisatasu.
+
+??? question "Kontrolli ennast: palju snapshot'id ruumi võtavad?"
+    Ketas on 8 GB. Teed viis päeva järjest snapshot'i ja muutusi on vahepeal 0,3, 0,1, 0,5 ja 0,2 GB. Palju salvestust kokku kasutatakse?
+
+    ??? success "Vastus"
+        Umbes 9,1 GB: esimene snapshot on terve ketas ja järgmised salvestavad ainult muudetud plokid (joonis 1.4).
+
 ## 2. IAM-kasutaja, roll ja poliitika
 
 **IAM-kasutaja** on inimene või programm, kellel on püsiv parool või püsivad võtmed. **Poliitika** on JSON-dokument, mis ütleb, milliseid toiminguid millistel ressurssidel tohib teha. **IAM-roll** on õiguste komplekt, millel ei ole püsivat parooli ega võtit. Rolli võtab ajutiselt kasutusele keegi teine: masin, teine teenus või inimene teisest kontost.
@@ -185,6 +203,22 @@ Masin saab rolli **instance profile** kaudu. Masinas töötav tarkvara küsib me
     ??? success "Vastus"
         Rolli võtmed on ajutised ja vahetuvad ise. Püsivad võtmed võivad lekkida koodist, logist või varukoopiast ja kehtivad seni, kuni keegi need käsitsi tühistab.
 
+??? question "Kontrolli ennast: kasutaja, roll või poliitika?"
+    1. Inimene, kellel on püsiv parool.
+    2. EC2 masin, mis peab lugema faile S3-st.
+    3. JSON-dokument, mis ütleb, mida ja millel tohib teha.
+
+    ??? success "Vastus"
+        1. IAM-kasutaja.
+        2. IAM-roll, mille masin saab instance profile'i kaudu.
+        3. Poliitika.
+
+??? question "Kontrolli ennast: rolli kaks poolt"
+    Kumb poliitika ütleb, kes tohib rolli võtta, ja kumb, mida rolliga teha tohib?
+
+    ??? success "Vastus"
+        Usalduspoliitika ütleb, kes tohib rolli võtta, siin EC2 teenus. Õiguste poliitika ütleb, mida tohib teha, Session Manageri jaoks `AmazonSSMManagedInstanceCore`.
+
 ## 3. SSH ja Session Manager
 
 SSH-ga sisselogimiseks peab masinal olema avatud port 22 ja igal administraatoril privaatvõti. Port on internetis nähtav ja seda proovitakse pidevalt. Võtmeid tuleb jagada, hoida ja töölt lahkunud inimese võti eemaldada kõigist masinatest.
@@ -228,6 +262,18 @@ Amazon Linux 2023 AMI-s on SSM Agent juba paigaldatud ([eelpaigaldatud agent](ht
     ??? success "Vastus"
         SSH puhul tuleb töötaja avalik võti eemaldada kõigi 30 serveri failist `authorized_keys` ja kontrollida, et ta ei jätnud oma võtit kuhugi mujale. Session Manageri puhul eemaldatakse töötaja IAM-kasutaja või tema õigused ühest kohast ja ligipääs kaob kõigisse serveritesse korraga.
 
+??? question "Kontrolli ennast: Connect on endiselt hall"
+    Masinal on roll olemas, aga Session Manageri **Connect** on hall. Mida kontrollid järgmisena?
+
+    ??? success "Vastus"
+        Kolmest eeldusest on roll korras. Kontrolli, et SSM Agent töötab ja et masin pääseb HTTPS-iga väljapoole: turvagrupi väljuvad reeglid ning alamvõrgu marsruut internetti või VPC lõpp-punkt.
+
+??? question "Kontrolli ennast: kust näed, kes masinas käis?"
+    Kus näed seda Session Manageri puhul ja kus SSH puhul?
+
+    ??? success "Vastus"
+        Session Manageri seansid on Session Manageri ajaloos ja CloudTrailis, soovi korral ka käsud S3-s või CloudWatchis. SSH puhul ainult masina enda logis, mille sissetungija võib ära kustutada.
+
 ## 4. Kolm viisi sama masina jaoks
 
 Konsoolis näed kõiki valikuid ja saad aru, millest masin koosneb. CLI käsud saab salvestada ja skripti panna. Kui aga skripti teist korda käivitada, loob see teise masina, sest skript ei tea, mis on juba olemas.
@@ -244,6 +290,18 @@ Konsoolis näed kõiki valikuid ja saad aru, millest masin koosneb. CLI käsud s
     | Sobib | õppimiseks ja vaatamiseks | ühekordseteks ülesanneteks | püsiva taristu jaoks |
 
 K5-s kirjeldad kogu taristu OpenTofu koodina. AWS-i provider ja ressursi kirjeldused on [OpenTofu registris](https://search.opentofu.org/provider/hashicorp/aws/latest/docs/resources/instance).
+
+??? question "Kontrolli ennast: konsool, CLI või OpenTofu?"
+    1. Tahad näha kõiki valikuid ja õppida.
+    2. Ühekordne ülesanne, näiteks kõigi masinate loend.
+    3. Taristu, mida mitu inimest aastaid muudab.
+    4. Käivitad masina loomise CLI skripti teist korda. Mis juhtub? Mis juhtuks OpenTofuga?
+
+    ??? success "Vastus"
+        1. Konsool.
+        2. CLI.
+        3. OpenTofu, sest kood on Gitis, muudatus käib plaani kaudu ja ajalugu on näha.
+        4. CLI skript loob teise masina, sest ei tea, mis on juba olemas. OpenTofu võrdleb koodi, olekufaili ja tegelikku olukorda ega muuda midagi, kui kõik klapib.
 
 ??? abstract "Kokkuvõte"
     | Mõiste | Lühidalt |
