@@ -265,15 +265,14 @@ Vajuta **Launch instance**.
 <rect class="box" x="460" y="45" width="200" height="120" rx="8" style="fill-opacity:.3"/>
 <text class="b" x="560" y="65" text-anchor="middle">eu-north-1c</text>
 <text class="s" x="560" y="115" text-anchor="middle">vaba tsoon</text>
-<text class="s" x="345" y="205" text-anchor="middle">Kaks samasugust masinat eri andmekeskustes. K3-s tuleb mõlema ette koormusjaotur.</text>
+<text class="s" x="345" y="205" text-anchor="middle">Kaks samasugust masinat eri andmekeskustes. Sammus 2.4 tuleb mõlema ette koormusjaotur.</text>
 </svg>
-<figcaption>Joonis 6.1. Kaks masinat eri tsoonides (Talvik, 2026).</figcaption>
+<figcaption>Joonis 2.1. Kaks masinat eri tsoonides (Talvik, 2026).</figcaption>
 </figure>
 
 ??? success "Oodatav tulemus"
     Loendis on kaks masinat eri tsoonides. `veeb-2` avalik aadress näitab brauseris sama lehte, sest mallis on nginx ja leht. Lehel on `veeb-1` hostinimi, sest leht kopeeriti mallist.
 
-??
 
 ### 2.3 Lehel näha, kumb server vastab
 
