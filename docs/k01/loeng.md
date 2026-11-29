@@ -322,6 +322,41 @@ Pilves ei ole veebirakendus üks server. Kasutaja päring läbib mitu teenust ja
 
 Kaks veebiserverit eri tsoonides tähendab, et ühe andmekeskuse rike ei peata rakendust. Koormusjaotur kontrollib serverite tervist ja saadab päringud ainult töötavatele. Turvagrupp on iga ressursi ümber: koormusjaotur võtab vastu porti 443 internetist, veebiserver ainult koormusjaoturilt ja andmebaas ainult veebiserverilt. Juhend: [AWS: veebirakenduse majutus pilves](https://docs.aws.amazon.com/whitepapers/latest/web-application-hosting-best-practices/an-aws-cloud-architecture-for-web-hosting.html).
 
+### Oma võrk pilves: VPC
+
+**VPC** (Virtual Private Cloud) on sinu privaatne võrk pakkuja andmekeskuses. See on nagu kooli võrk, mis on eraldatud teiste klientide võrkudest, ainult kaableid ja kommutaatoreid ei ole: kõik seadistad konsoolis. VPC kuulub ühte regiooni ja sellel on oma IP-aadresside vahemik, näiteks `10.0.0.0/16`.
+
+VPC jagatakse **alamvõrkudeks** ja iga alamvõrk on ühes tsoonis. Avalikul alamvõrgul on marsruut **internetivärava** (internet gateway) kaudu internetti, seal on koormusjaotur ja veebiserverid. Privaatsel alamvõrgul sellist marsruuti ei ole, seal on andmebaas. Liiklust masinate vahel piiravad turvagrupid.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 270" role="img" aria-label="VPC kahe tsooniga: kummaski avalik alamvõrk internetivärava kaudu ja privaatne alamvõrk andmebaasi jaoks" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="10" width="670" height="250" rx="10"/>
+<text class="t" x="28" y="32" text-anchor="start">VPC 10.0.0.0/16 · regioon eu-north-1</text>
+<rect class="hi" x="255" y="40" width="180" height="40" rx="6"/><text class="b" x="345.0" y="57.0" text-anchor="middle">Internetivärav</text><text class="s" x="345.0" y="73.0" text-anchor="middle">ühendus internetti</text>
+<rect class="ok" x="30" y="100" width="300" height="140" rx="8" style="fill-opacity:.07"/>
+<text class="b" x="45" y="120" text-anchor="start">Tsoon a</text>
+<rect class="ok" x="360" y="100" width="300" height="140" rx="8" style="fill-opacity:.07"/>
+<text class="b" x="375" y="120" text-anchor="start">Tsoon b</text>
+<rect class="box" x="45" y="130" width="270" height="44" rx="6"/><text class="b" x="180.0" y="149.0" text-anchor="middle">Avalik alamvõrk 10.0.1.0/24</text><text class="s" x="180.0" y="165.0" text-anchor="middle">koormusjaotur, veebiserver</text>
+<rect class="box" x="375" y="130" width="270" height="44" rx="6"/><text class="b" x="510.0" y="149.0" text-anchor="middle">Avalik alamvõrk 10.0.2.0/24</text><text class="s" x="510.0" y="165.0" text-anchor="middle">koormusjaotur, veebiserver</text>
+<rect class="bad" x="45" y="184" width="270" height="44" rx="6"/><text class="b" x="180.0" y="203.0" text-anchor="middle">Privaatne alamvõrk 10.0.11.0/24</text><text class="s" x="180.0" y="219.0" text-anchor="middle">andmebaas, internetist ei pääse</text>
+<rect class="bad" x="375" y="184" width="270" height="44" rx="6"/><text class="b" x="510.0" y="203.0" text-anchor="middle">Privaatne alamvõrk 10.0.12.0/24</text><text class="s" x="510.0" y="219.0" text-anchor="middle">andmebaasi koopia</text>
+<line class="a" x1="300" y1="80" x2="180" y2="128" marker-end="url(#lxa)"/>
+<line class="a" x1="390" y1="80" x2="510" y2="128" marker-end="url(#lxa)"/>
+</svg>
+<figcaption>Joonis 8.2. VPC ja alamvõrgud (Talvik, 2026).</figcaption>
+</figure>
+
+Igas regioonis on konto loomisel olemas **vaikimisi VPC** (default VPC): igas tsoonis üks avalik alamvõrk ja internetivärav. Esimeses praktikumis läheb masin sinna, sest seal töötab kõik kohe. Oma VPC avaliku ja privaatse osaga teed K3-s. Azure'is on sama asi **Virtual Network** (VNet), Google Cloudis **VPC network**, mis erinevalt AWS-ist ulatub üle kõigi regioonide. Dokumentatsioon: [Amazon VPC](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html), [vaikimisi VPC](https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc.html).
+
+??? question "Kontrolli ennast"
+    Kas kaks masinat eri tsoonides võivad olla samas alamvõrgus?
+
+    ??? success "Vastus"
+        Ei. Alamvõrk on alati ühes tsoonis. Kaks masinat eri tsoonides on eri alamvõrkudes, aga võivad olla samas VPC-s ja suhelda omavahel privaatsete aadressidega.
+
 ??? question "Kontrolli ennast"
     Miks ei ole andmebaasil avalikku aadressi?
 
