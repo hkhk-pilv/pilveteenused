@@ -20,7 +20,7 @@ Kooli või ettevõtte serveriruumis teeb virtuaalmasina tavaliselt administraato
     - arvutad, mis maksab sama masina puhul, kui see töötab, seisab või on kustutatud.
 
 !!! tip "Klassis ja kodus"
-    Klassis räägime osad 1, 3, 5 ja 8. Osad 2, 4, 6, 7 ja 9 loe kodus enne järgmist kohtumist.
+    Klassis räägime osad 1, 3, 5 ja 8. Osad 2, 4, 6, 7, 9, 10 ja 11 loe kodus enne järgmist kohtumist.
 
 ## 1. Mis on pilv ja mis ei ole
 
@@ -1100,7 +1100,37 @@ Igas regioonis on konto loomisel olemas **vaikimisi VPC** (default VPC): igas ts
     ??? success "Vastus"
         Andmebaasi kasutab ainult veebiserver. Kui andmebaas on internetist kättesaamatu, ei saa keegi väljast selle parooli ära arvata ega viga ära kasutada. Turvagrupp lubab ühendused ainult veebiserveri turvagrupist.
 
-## 9. Pilv ühel pildil
+## 9. Hästi ehitatud pilv
+
+*Kodus.*
+
+AWS-i **Well-Architected Framework** on kontrollnimekiri, mille järgi hinnatakse, kas pilvesüsteem on hästi ehitatud. Sellel on kuus sammast ja kursuse praktikumid katavad neid järjest ([Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)). Azure'il ja Google Cloudil on samasugused raamistikud.
+
+??? note "Tabel 9.1. Kuus sammast"
+    | Sammas | Küsimus | Kursuses |
+    |---|---|---|
+    | Opereerimine (operational excellence) | kas muudatused ja tõrked on kontrolli all? | K5 kood, K6 jälgimine |
+    | Turvalisus (security) | kas õigused, võrk ja andmed on kaitstud? | K1 roll, K3 võrk |
+    | Töökindlus (reliability) | kas süsteem talub riket ja taastub? | K1 kaks tsooni, K6 taaste |
+    | Jõudlus (performance efficiency) | kas ressursid sobivad koormusega? | K1 masina tüüp, K3 skaleerimine |
+    | Kulu (cost optimization) | kas maksad ainult vajaliku eest? | K1 kulu, K6 õige suurus |
+    | Jätkusuutlikkus (sustainability) | kas kasutad energiat ja riistvara säästlikult? | K1 andmekeskused |
+
+## 10. Kolimine pilve
+
+*Kodus.*
+
+Olemasoleva süsteemi kolimiseks on seitse strateegiat, lühidalt **7 R** ([kolimise strateegiad](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)). Kolm levinumat: **rehost** (masin kolib pilve samal kujul, näiteks Application Migration Service'iga), **replatform** (väike muudatus, näiteks andmebaas läheb RDS-i) ja **refactor** (rakendus kirjutatakse ümber pilveteenuste jaoks). Lisaks saab rakenduse asendada SaaS-iga (repurchase), alles jätta (retain) või ära kaotada (retire). Kolimise plaanimiseks on AWS-il raamistik **Cloud Adoption Framework** ([CAF](https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html)).
+
+Litsentse saab sageli pilve kaasa võtta (**BYOL**, bring your own license): näiteks Windows Serveri või SQL Serveri litsents, mille ettevõte on juba ostnud. Siis maksad pilves ainult masina eest.
+
+??? question "Kontrolli ennast"
+    Ettevõttel on serveriruumis 20 virtuaalmasinat, serverite leping lõpeb kolme kuu pärast ja aega ümberkirjutamiseks pole. Milline strateegia sobib esimeseks sammuks?
+
+    ??? success "Vastus"
+        Rehost: masinad kolitakse samal kujul. Hiljem, kui kõik töötab, saab neid järk-järgult muuta, näiteks andmebaasi RDS-i viia (replatform).
+
+## 11. Pilv ühel pildil
 
 *Kodus.*
 
@@ -1147,7 +1177,7 @@ Pilve valikul on neli kihti. Kõigepealt nõuded: mida rakendus vajab, kui palju
 <rect class="box" x="427" y="410" width="122" height="30" rx="6"/><text class="b" x="488.0" y="430.0" text-anchor="middle">DigitalOcean</text>
 <rect class="box" x="556" y="410" width="122" height="30" rx="6"/><text class="b" x="617.0" y="430.0" text-anchor="middle">Telia</text>
 </svg>
-<figcaption>Joonis 9.1. Pilv ühel pildil (Talvik, 2026).</figcaption>
+<figcaption>Joonis 11.1. Pilv ühel pildil (Talvik, 2026).</figcaption>
 </figure>
 
 ??? abstract "Kokkuvõte"
