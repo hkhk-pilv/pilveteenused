@@ -4,6 +4,10 @@ Kursus tutvustab kolme suurimat avaliku pilve pakkujat: Amazon Web Services (AWS
 
 DevOps Lite kursusel automatiseerisid oma virtuaalmasinaid Ansible'i, konteinerite ja GitHub Actionsiga. Siin kasutad samu oskusi pilves. Fookus on teenustel ja nende haldamisel: mida valida, kuidas seadistada turvaliselt, kuidas jälgida, varundada ja kulu kontrolli all hoida. Need on asjad, mida süsteemiadministraator pilves igapäevaselt teeb.
 
+## Kellele
+
+Kursus on ITS-25 rühmale pärast DevOps Lite'i. Eeldame, et oskad Linuxi käsurida, SSH-d ja Giti ning tead, mis on virtuaalmasin. Ansible'i, konteinerite ja GitHub Actionsi kogemus tuleb kasuks K5-s, aga pole kohustuslik. Pilvekogemust pole vaja.
+
 ??? abstract "Kursuse õpiväljundid"
     Kursuse lõpuks oskad:
 
@@ -140,6 +144,17 @@ Lõpuülesanne on lühike ja tehakse pärast K6. Võta K1–K3 veebirakendus, mi
 - kuukulu AWS-is, Azure'is ja Google Cloudis hinnakalkulaatoriga, ekraanipilt või link;
 - kumba pakkujat soovitaksid ja miks, 3–5 lauset.
 
+## Hindamine
+
+??? note "Tabel 3. Hindamine ja õpiväljundid"
+    | Mida | Kuidas kontrollitakse | Õpiväljundid |
+    |---|---|---|
+    | Praktikumid K1–K6 | automaatkontroll GitHubis: logifailid ja ekraanipildid | 1–5 |
+    | Kodutööd | boonus, automaatkontroll | 2, 3, 6 |
+    | Lõpuülesanne | õpetaja hindab: joonis, teenuste valik, kuukulu kolmes pilves, soovitus | 2, 5, 6 |
+
+Arvestuse saamiseks on praktikumid esitatud ja automaatkontrollid läbitud ning lõpuülesanne esitatud. Tähtajad näed Classroom 50-s.
+
 ## Iseseisev töö
 
 Kursusel on 80 tundi iseseisvat tööd, umbes 13 tundi kohtumise kohta (tabel 1). Pakkujate kursused ja proovieksam võtavad sellest umbes 30 tundi ja lõpuülesanne 6 tundi. Pakkujate tasuta kursused: [AWS Skill Builder](https://skillbuilder.aws/), [Microsoft Learn](https://learn.microsoft.com/training/) ja [Google Skills](https://www.skills.google/). Need valmistavad ette algtaseme sertifikaatideks: AWS Certified Cloud Practitioner, Microsoft Azure Fundamentals (AZ-900) ja Google Cloud Digital Leader.
@@ -154,3 +169,22 @@ Oma Azure'i ja Google Cloudi kontot ei pea tegema. K4-s töötad Azure'is õpeta
 - **Google Cloud:** [Free Trial](https://docs.cloud.google.com/free/docs/free-cloud-features), 300 dollarit krediiti 90 päevaks. Tasuta e2-micro masin on ainult USA regioonides.
 
 Siis saad iga praktikumi lisaülesandes teha sama asja ka Azure'is või Google Cloudis. Kui krediit või aeg lõpeb, peatab pakkuja ressursid ise ja raha ei võeta, kui sa ise tasulisele kontole üle ei lähe. Ilma kaardita saad Google Cloudi konsooli proovida [Google Skillsi](https://www.skills.google/) laborites, mis annavad ajutise projekti.
+
+## Küsimused
+
+??? question "Kas AWS võtab minult raha?"
+    Free planil ei võeta kaardilt raha ja kaarti ei küsita. Kui krediit või 6 kuud saavad otsa, peatab AWS konto, kuni lähed ise tasulisele plaanile. Seda ei pea tegema.
+
+??? question "Mis saab, kui krediit saab enne kursuse lõppu otsa?"
+    Kustuta iga praktikumi lõpus see, mida juhend käsib, ja seiska masin, kui tööd ei tee. Siis kulub kogu kursuse peale mõni dollar. Konsooli avalehel **Earn AWS credits** saab tegevuste eest juurde kuni 100 dollarit.
+
+??? question "Konto kinnitamine ei õnnestu."
+    Kinnitamine võib võtta tunde. Kui see ei õnnestu päeva jooksul, kirjuta õpetajale. Esimeses tunnis saad vajadusel töötada koos kaaslasega.
+
+??? question "Jäin tunnist puudu."
+    Kõik juhendid on sellel saidil. Tee praktikum iseseisva töö ajal ja esita see tähtajaks.
+
+## Kontakt
+
+Õpetaja Maria Talvik, maria.talvik@hkhk.edu.ee. Küsimused praktikumide kohta lisa veateate või ekraanipildiga, aga eemalda sealt konto number, paroolid ja võtmed.
+
