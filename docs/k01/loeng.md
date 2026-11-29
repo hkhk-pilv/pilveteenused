@@ -439,6 +439,16 @@ Pakkujate selgitused: [AWS: pilve tüübid](https://docs.aws.amazon.com/whitepap
 
 Pilve hinda võrreldakse sageli ainult serveri hinnaga, aga see on vaid osa kulust. **Kogukulu** (TCO, total cost of ownership) arvestab kõike, mis teenuse pidamiseks vaja: riistvara, elekter ja jahutus, litsentsid, hooldus, varundus, riistvara vahetus ja inimesed, kes seda haldavad. Pilves kaob suur osa riistvara kuludest, aga inimesi on endiselt vaja, sest pilve tuleb seadistada, jälgida ja kulu kontrollida.
 
+Pilve arve kasvab tavaliselt viiel põhjusel:
+
+- **liiga suured masinad**, sest „igaks juhuks“ valitakse suurem tüüp, kui vaja;
+- **masinad töötavad öösel ja nädalavahetusel**, kuigi neid kasutatakse ainult tööajal;
+- **keegi ei tea, mis kontol on**, sest ressurssidel pole silte ja omanikku;
+- **andmete väljaviimine** internetti või teise regiooni maksab iga gigabaidi eest;
+- **unustatud ressursid**: ketas, snapshot või koormusjaotur jääb pärast katset alles.
+
+Abinõud on vastavalt õige suurus mõõdikute järgi, ajastatud seiskamine, sildid koos kuluhoiatusega, vahemälu kasutaja lähedal (CDN) ja koristus. Pideva koormuse eest saab pikema lubadusega maksta vähem (Savings Plans, osa 6).
+
 Pilve kasutamisel tekib ka uusi probleeme. Iseteenindus tähendab, et töötajad saavad ise masinaid luua, ja kui keegi neid ei jälgi, tekivad unustatud ressursid ja ootamatud arved. Mida rohkem teenuseid, seda raskem on ülevaadet hoida ja seda suurem on rünnatav pind. Sellepärast on sildid, kuluhoiatused ja koristus kursusel igas praktikumis.
 
 ??? note "Tabel 2.3. Avalik pilv, oma privaatpilv ja hallatud privaatpilv"
