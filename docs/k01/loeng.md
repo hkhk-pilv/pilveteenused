@@ -97,6 +97,10 @@ Mõte jagada ühte suurt arvutit paljude kasutajate vahel on vana. 1960. aastate
 
 Aastatuhande lõpus tulid kaks olulist asja. **Virtualiseerimine** (VMware 1999) võimaldas ühes füüsilises serveris käitada mitut virtuaalmasinat. **Salesforce** hakkas samal aastal müüma kliendihaldustarkvara veebis kuutasuga, ilma paigaldamata: see oli esimene suur SaaS-teenus.
 
+Enne pilve oli oma server kallis ja aeglane. Ettevõte pidi ostma riistvara tuhandete eurode eest, ootama tarnet nädalaid, rentima ruumi ja palkama inimese, kes seda hooldaks. Väikesel ettevõttel või üksikul arendajal polnud selleks raha.
+
+Pilv muutis selle odavaks. Pakkuja ostab riistvara suurtes kogustes ja jagab seda tuhandete klientide vahel, nii et ühe kliendi osa on väike. Serveri hind langes tuhandetelt eurodelt mõnele sendile tunnis ja ostu asemel sai maksta ainult kasutatud aja eest. Kui hind langes, hakkasid pilve kasutama kõik: idufirmad, koolid ja lõpuks ka pangad ja riigiasutused.
+
 2006 avas Amazon S3 ja EC2 ning igaüks sai krediitkaardiga mõne minutiga serveri. 2008 tuli Google App Engine ja 2010 Microsoft Azure. 2011 avaldas NIST pilve definitsiooni, mida kasutatakse siiani. 2014 tõid Lambda ja Kubernetes serverita teenused ja konteinerid. Viimastel aastatel on pilve kasvu põhjus tehisaru, mille treenimiseks ja kasutamiseks rendivad ettevõtted pilvest graafikaprotsessoreid.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
