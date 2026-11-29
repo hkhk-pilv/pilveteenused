@@ -1,11 +1,11 @@
 site_name: Pilveteenused
 site_description: "AWS, Azure ja Google Cloud: mõisted kolmes pilves, praktika AWS-is"
 site_author: Maria Talvik
-site_url: https://hkhk-cloud.github.io/pilveteenused
+site_url: https://hkhk-pilv.github.io/pilveteenused
 copyright: Maria Talvik &middot; CC BY-SA 4.0
 
-repo_name: hkhk-cloud/pilveteenused
-repo_url: https://github.com/hkhk-cloud/pilveteenused
+repo_name: hkhk-pilv/pilveteenused
+repo_url: https://github.com/hkhk-pilv/pilveteenused
 edit_uri: edit/main/docs/
 
 theme:
@@ -124,4 +124,4 @@ markdown_extensions:
 extra:
   social:
   - icon: fontawesome/brands/github
-    link: https://github.com/hkhk-cloud
+    link: https://github.com/hkhk-pilv
