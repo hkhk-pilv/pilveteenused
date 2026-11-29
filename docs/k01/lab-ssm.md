@@ -67,6 +67,21 @@ Kui Session Manager masinat ei näe, kontrolli rolli (samm 1.2) ja taaskäivita 
 
 ## Osa 1 · Roll ja Session Manager
 
+### 1.0 Proovi ühenduda
+
+Vali `veeb-1`, vajuta **Connect** ja ava vaheleht **Session Manager**.
+
+??? success "Oodatav tulemus"
+    Nupp **Connect** on hall ja all on teade, et SSM Agent ei ole ühendatud või masinal puudub vajalik roll.
+
+Masinas töötab SSM Agent, aga ta ei saa Systems Manageriga rääkida, sest tal pole õigust. Õigus tuleb IAM-rollist, mida masinal veel pole. Seda viga näed töökohas sageli: masin on üleval, aga Session Manager seda ei näe.
+
+??? question "Leia põhjus"
+    Ava masina vaheleht **Security**. Mis on väljal **IAM Role**? Ava ka [Session Manageri veaotsingu juhend](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-troubleshooting.html) ja leia, mis on masina jaoks kolm eeldust.
+
+    ??? success "Vastus"
+        **IAM Role** on tühi. Eeldused on: masinas töötab SSM Agent (Amazon Linux 2023-s on see olemas), masinal on roll poliitikaga `AmazonSSMManagedInstanceCore` ja masin saab väljuva HTTPS-ühenduse Systems Manageri teenusesse. Puudu on teine.
+
 ### 1.1 IAM-roll
 
 Masin vajab õigust Systems Manageriga suhelda. Õiguse annab roll, mida EC2 tohib kasutada.
