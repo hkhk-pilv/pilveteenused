@@ -7,7 +7,7 @@ tags:
 
 # Praktikum: esimene masin konsoolis
 
-Täna teed AWS-i konsoolis brauseris hiirega oma esimese virtuaalmasina `veeb-1`. Põhiosas ühtegi käsku ei kirjuta. Vaatad, kust masina saab, millest see koosneb, mida see maksab ja mis juhtub, kui seda seisata. Proovid ka teist masinat teises tsoonis ja püsivat IP-aadressi.
+Täna teed AWS-i konsoolis brauseris hiirega oma esimese virtuaalmasina `veeb-1`. Põhiosas ühtegi käsku ei kirjuta. Vaatad, kust masina saab, millest see koosneb, mida see maksab ja mis juhtub, kui seda seisata. Proovid masina suuruse muutmist, lisaketast, automaatset taastamist ja püsivat IP-aadressi.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 238" role="img" aria-label="Konsoolis hiirega luuakse turvagrupp veeb-sg, masin veeb-1 tsoonis a ja proovimiseks veeb-2 tsoonis b ning Elastic IP" xmlns="http://www.w3.org/2000/svg">
@@ -48,7 +48,7 @@ Sinu ülesanne:
 - luua masin `veeb-1` ja turvagrupp `veeb-sg` ning lisada sildid;
 - jälgida masinat süsteemilogi, olekukontrollide ja graafikutega;
 - seisata ja käivitada masin, siduda ja vabastada Elastic IP;
-- teha teises tsoonis samasugune masin `veeb-2` ja see kustutada;
+- muuta masina suurust, lisada kustutamise kaitse, lisaketas ja taastamise alarm;
 - teha ekraanipilt masinate loendist ja laadida see GitHubi faili `logid/01-masinad.png`.
 
 Esitad ühe faili: ekraanipildi `logid/01-masinad.png`. Automaatkontroll kontrollib, et see on olemas ja on PNG-pilt.
@@ -59,14 +59,11 @@ Esitad ühe faili: ekraanipildi `logid/01-masinad.png`. Automaatkontroll kontrol
     3. Lood konsoolis EC2 masina ja selgitad, mida teevad AMI, masina tüüp, turvagrupp ja avalik IP.
     4. Jälgid masina olekut ilma sisse logimata.
     5. Selgitad, mis muutub masina seiskamisel ja millal on vaja Elastic IP-d.
-    6. Lood samasuguse masina teises tsoonis ja põhjendad, miks seda tehakse.
+    6. Muudad masina tüüpi ja lisad masinale eraldi andmeketta.
 
 Kohtumise õpiväljundid on [K1 kava lehel](index.md).
 
 Proovi iga samm kõigepealt ise. Oodatava tulemuse ava vajaduse korral.
-
-!!! tip "Klassis ja kodus"
-    Klassis teed osad 1–3, 6 ja 7, umbes 60 minutit. Osad 4 ja 5 (jälgimine, seiskamine ja Elastic IP) tee kodus, umbes 30 minutit. Lisaülesanded on vabatahtlikud.
 
 ## Abi ja taastamine
 
@@ -300,51 +297,66 @@ DNS-kirje jaoks on vaja aadressi, mis ei muutu. Ava **EC2 → Elastic IPs → Al
 !!! warning "Tähelepanu: Elastic IP maksab"
     Elastic IP maksab iga tunni eest, ka siis, kui masin on seisatud. Kui katse on tehtud, vali **Actions → Disassociate Elastic IP address** ja siis **Release Elastic IP addresses**.
 
-## Osa 6 · Teine masin teises tsoonis
+## Osa 6 · Suurus, kaitse ja lisaketas
 
-[Loengu osas 5](loeng.md#5-regioon-ja-kaideldavustsoon) on rakendus kahes tsoonis. Teed nüüd teise masina, mis on täpselt nagu esimene, aga teises tsoonis.
+### 6.1 Masina suuruse muutmine
 
-Vali `veeb-1` ja **Actions → Image and templates → Launch more like this** ([Launch more like this](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/launch-more-like-this.html)). Muuda:
+Kui masinal jääb mälu väheks, saab tüüpi muuta ilma uut masinat tegemata. Selleks peab masin seisma ([suuruse muutmine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html)).
 
-- **Name**: `veeb-2`;
-- **Network settings → Edit → Subnet**: vali ise alamvõrk, mille tsoon erineb `veeb-1` tsoonist.
-
-Kontrolli, et turvagrupp `veeb-sg` tuli kaasa, ja vajuta **Launch instance**.
-
-<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
-<svg viewBox="0 0 690 215" role="img" aria-label="Masin veeb-1 tsoonis a ja veeb-2 tsoonis b, kolmas tsoon c on vaba" xmlns="http://www.w3.org/2000/svg">
-<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
-<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="box" x="10" y="10" width="670" height="170" rx="10"/>
-<text class="t" x="28" y="32" text-anchor="start">eu-north-1</text>
-<rect class="box" x="30" y="45" width="200" height="120" rx="8" style="fill-opacity:.3"/>
-<text class="b" x="130" y="65" text-anchor="middle">eu-north-1a</text>
-<rect class="ok" x="60" y="80" width="140" height="56" rx="6"/><text class="b" x="130.0" y="105.0" text-anchor="middle">veeb-1</text><text class="s" x="130.0" y="121.0" text-anchor="middle">t3.micro · eu-north-1a</text>
-<rect class="box" x="245" y="45" width="200" height="120" rx="8" style="fill-opacity:.3"/>
-<text class="b" x="345" y="65" text-anchor="middle">eu-north-1b</text>
-<rect class="hi" x="275" y="80" width="140" height="56" rx="6"/><text class="b" x="345.0" y="105.0" text-anchor="middle">veeb-2</text><text class="s" x="345.0" y="121.0" text-anchor="middle">t3.micro · eu-north-1b</text>
-<rect class="box" x="460" y="45" width="200" height="120" rx="8" style="fill-opacity:.3"/>
-<text class="b" x="560" y="65" text-anchor="middle">eu-north-1c</text>
-<text class="s" x="560" y="115" text-anchor="middle">vaba tsoon</text>
-<text class="s" x="345" y="205" text-anchor="middle">Kaks samasugust masinat eri andmekeskustes. K3-s tuleb mõlema ette koormusjaotur.</text>
-</svg>
-<figcaption>Joonis 6.1. Kaks masinat eri tsoonides (Talvik, 2026).</figcaption>
-</figure>
+1. Seiska `veeb-1`.
+2. **Actions → Instance settings → Change instance type**, vali `t3.small` ja vajuta **Change**.
+3. Käivita masin ja vaata vahelehelt **Details**, mis tüüp on.
+4. Muuda tüüp tagasi `t3.micro`-ks samamoodi.
 
 ??? success "Oodatav tulemus"
-    Loendis on kaks masinat, mõlemal olek **Running**. Veerus **Availability Zone** on neil eri tsoonid.
+    Pärast käivitamist on tüüp `t3.small`, masina ID ja ketas on samad. Tagasi muutmisel jälle `t3.micro`.
 
 ??? question "Kontrolli ennast"
-    Väike e-pood müüb jõulude ajal kümme korda rohkem kui muidu. Kas soovitaksid ühte masinat, kahte masinat eri tsoonides või midagi muud? Põhjenda kahe-kolme lausega.
+    Miks ei saa töötava masina tüüpi muuta?
 
-    ??? success "Mõned argumendid"
-        Üks masin on odavaim, aga tsooni või masina rike peatab poe ja jõulude koormus võib selle üle koormata. Kaks masinat eri tsoonides koos koormusjaoturiga (K3) kaitsevad tsooni rikke eest. Automaatne skaleerimine lisab jõulude ajaks masinaid ja võtab need hiljem ära.
+    ??? success "Vastus"
+        Uus tüüp tähendab teist füüsilist serverit, kus on rohkem protsessoreid ja mälu. Masin tuleb peatada, et AWS saaks selle teise serverisse käivitada. Seda nimetatakse **vertikaalseks skaleerimiseks**. Masinate lisamine on **horisontaalne skaleerimine**, seda teed järgmises praktikumis.
 
-## Osa 7 · Ekraanipilt ja koristus
+### 6.2 Kaitse kogemata kustutamise eest
 
-Lisa masinate loendisse veerg **Availability Zone**, kui seda pole (hammasrattaikoon tabeli kohal). Tee ekraanipilt loendist, kus on näha `veeb-1` ja `veeb-2`, nende olek ja tsoonid. Windowsis teeb ekraanipildi klahvikombinatsioon ++win+shift+s++.
+Vali `veeb-1` ja **Actions → Instance settings → Change termination protection**, märgi **Enable** ja salvesta. Proovi nüüd masinat kustutada: **Instance state → Terminate instance** ([kustutamise kaitse](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingDisableAPITermination.html)).
 
-Siis kustuta `veeb-2`: **Instance state → Terminate instance**. K3-s teed uue.
+??? success "Oodatav tulemus"
+    AWS annab vea, et masinal on kustutamise kaitse. Masin jääb tööle. Kaitse jääb sisse, sest `veeb-1` on vaja järgmistes kohtumistes.
+
+### 6.3 Lisaketas
+
+Andmed hoitakse tavaliselt operatsioonisüsteemist eraldi kettal. Siis saab ketta teise masinasse tõsta või eraldi varundada ([ketta loomine](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-volume.html)).
+
+1. Vaata `veeb-1` vahelehelt **Details** tema tsoon.
+2. Ava **EC2 → Volumes → Create volume**. Tüüp `gp3`, suurus `2` GiB, **Availability Zone** sama mis `veeb-1`-l. Lisa silt `Name` = `veeb-andmed`.
+3. Vali uus ketas ja **Actions → Attach volume**, masin `veeb-1`.
+
+??? success "Oodatav tulemus"
+    Ketas `veeb-andmed` on olekus **In-use**. Masina vahelehel **Storage** on kaks ketast. Järgmises praktikumis vormindad selle terminalis ja võtad kasutusele.
+
+??? question "Kontrolli ennast"
+    Proovi teha ketas teises tsoonis ja lisada see `veeb-1`-le. Mis juhtub ja miks?
+
+    ??? success "Vastus"
+        Teises tsoonis ketast masinate loendis ei pakuta. EBS-ketas on ühes tsoonis ja seda saab lisada ainult sama tsooni masinale. Teise tsooni saab ketta viia snapshot'i kaudu (praktikum 2).
+
+### 6.4 Masin taastab end ise
+
+Kui füüsiline server, millel masin töötab, läheb katki, ebaõnnestub **System status check**. Alarm võib siis masina automaatselt teise serverisse taastada ([alarmi tegevused](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UsingAlarmActions.html)).
+
+Vali `veeb-1`, vaheleht **Status and alarms → Manage CloudWatch alarms → Create an alarm**:
+
+- **Alarm action**: **Recover**;
+- **Alarm thresholds**: **Status check failed: system**, 2 järjestikust perioodi 1 minut;
+- **Alarm name**: `veeb-1-taastamine`.
+
+??? success "Oodatav tulemus"
+    **CloudWatch → Alarms** all on `veeb-1-taastamine` olekus **OK**. Kümme alarmi on Free planil tasuta.
+
+## Osa 7 · Ekraanipilt
+
+Lisa masinate loendisse veerg **Availability Zone**, kui seda pole (hammasrattaikoon tabeli kohal). Tee ekraanipilt loendist, kus on näha `veeb-1`, tema olek, tsoon ja tüüp. Windowsis teeb ekraanipildi klahvikombinatsioon ++win+shift+s++.
 
 Ava **Billing and Cost Management → Free plan** ja vaata, kui palju krediiti kulus. Masin `veeb-1` jääb järgmiseks praktikumiks alles. Kui täna rohkem ei jätka, seiska see: **Instance state → Stop instance**.
 
@@ -500,8 +512,17 @@ Tulemuse näed Classroom 50-s.
     aws ec2 delete-security-group --group-id "$SG"
     ```
 
-??? example "3 · Hind enne masinat"
+??? example "3 · Sama veebileht PaaS-is: Elastic Beanstalk"
+    Elastic Beanstalk on AWS-i PaaS: annad rakenduse, AWS teeb ise masina, koormusjaoturi ja skaleerimise ([alustamine](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/GettingStarted.html)). Ava **Elastic Beanstalk → Create application**, platvorm **Python**, rakendus **Sample application**, **Single instance (free tier eligible)**. Ava loodud aadress brauseris. Vaata siis **EC2 → Instances**: mida Beanstalk sinu eest lõi? Kustuta lõpuks kogu keskkond (**Actions → Terminate environment**).
+
+    ??? success "Vastus"
+        Beanstalk lõi EC2 masina, turvagrupi ja Auto Scaling grupi. Sina neid ei seadistanud. See on IaaS-i ja PaaS-i vahe.
+
+??? example "4 · Lihtne server: Lightsail"
+    Lightsail on lihtsustatud virtuaalserver kuutasuga, kus võrk, IP ja tulemüür on ühel lehel ([Lightsail](https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html)). Tee **Lightsail → Create instance** odavaim Linuxi server ja võrdle EC2-ga: mida saad valida, mida mitte, kuidas makstakse? Kustuta server lõpuks.
+
+??? example "5 · Hind enne masinat"
     Ava [AWS Pricing Calculator](https://calculator.aws/), vali EC2, regioon `eu-north-1`, tüüp `t3.micro` ja kasutus 24 tundi päevas terve kuu. Lisa avalik IPv4-aadress ja 8 GB ketas. Võrdle sama masinaga Azure'i ([kalkulaator](https://azure.microsoft.com/pricing/calculator/), `B1s`) ja Google Cloudis ([kalkulaator](https://cloud.google.com/products/calculator), `e2-micro`) Rootsi või Soome regioonis.
 
-??? example "4 · Sama masin Azure'is või Google Cloudis"
+??? example "6 · Sama masin Azure'is või Google Cloudis"
     Kui sul on Azure'i või Google Cloudi konto, loo sama masin seal. Azure'is on turvagrupi vaste **Network security group** ja user data vaste **Custom data**, Google Cloudis **firewall rule** ja **startup script**. Kustuta masin pärast lehe kontrollimist.

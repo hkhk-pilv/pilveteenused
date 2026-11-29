@@ -6,7 +6,7 @@ Klassis 180 minutit: loeng 50, praktikum 1 60, loeng 2 20, praktikum 2 algus 40,
 
 **Loeng.** Pilve omadused, oma serveriruum ja pilv, IaaS, PaaS ja SaaS, jagatud vastutus, kolm pakkujat, regioonid ja tsoonid, andmekeskused ja riigipilv Eestis, hinnamudelid. Veebirakenduse osad pilves: DNS, koormusjaotur, tulemüür, server, andmebaas, failid, jälgimine. EC2 osad, IAM-kasutaja, roll ja poliitika, Session Manager SSH asemel.
 
-**Praktikum 1, konsoolis hiirega.** Konto turvamine, regioonid ja masina tüübid, masin `veeb-1` ja turvagrupp, sildid, jälgimine, seiskamine ja Elastic IP, teine masin teises tsoonis. **Praktikum 2.** Session Manager ei tööta, põhjuse leidmine ja IAM-roll, terminalis veebiserver nginx, ketta snapshot, õpetaja kutsumine meeskonda. Masin jääb alles ja seisatakse.
+**Praktikum 1, konsoolis hiirega.** Konto turvamine, regioonid ja masina tüübid, masin `veeb-1`, sildid, jälgimine, seiskamine ja Elastic IP, suuruse muutmine, kustutamise kaitse, lisaketas, taastamise alarm.
 
 **Iseseisev töö, 13 h.** Praktikum 2 lõpetamine (2 h). Loengu osad 4–7 lugemine (3 h). AWS Cloud Practitioner Essentials moodulid 1–3 (4 h). Google Skillsi labor Compute Engine'iga ja Microsoft Learni pilve põhimõistete moodul (2 h). Konto ülevaatus: MFA, kuluhoiatus, kustutamata ressursid (1 h).
 

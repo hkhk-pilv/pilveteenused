@@ -8,7 +8,7 @@ tags:
 
 # Praktikum: roll, Session Manager ja varukoopia
 
-Esimeses praktikumis tegid konsoolis masina `veeb-1`, aga masinasse sisse ei pääsenud. Nüüd lisad masinale IAM-rolli ja avad terminali Session Manageriga, ilma SSH-võtme ja avatud pordita 22. Terminalis paigaldad veebiserveri ja avad lehe brauseris. Lõpus teed kettast varukoopia ja seiskad masina järgmise kohtumiseni.
+Esimeses praktikumis tegid konsoolis masina `veeb-1`, aga masinasse sisse ei pääsenud. Nüüd lisad masinale IAM-rolli ja avad terminali Session Manageriga, ilma SSH-võtme ja avatud pordita 22. Terminalis paigaldad veebiserveri ja võtad kasutusele lisaketta. Siis teed serverist malli, mallist teise serveri teise tsooni ja paned mõlema ette koormusjaoturi. Lõpus teed varukoopia ja koristad.
 
 Kõik teed konsoolis piirkonnas `eu-north-1` (Stockholm).
 
@@ -48,18 +48,18 @@ Masin `veeb-1` ja turvagrupp `veeb-sg` on esimesest praktikumist olemas.
 
 Sinu ülesanne:
 
-- luua IAM-roll `veeb-roll` ja lisada see masinale;
-- avada Session Manageriga terminal, paigaldada nginx ja salvestada käskude väljund faili `logid/02-ssm.txt`;
-- teha masina kettast snapshot;
-- seisata masin järgmiseks kohtumiseks.
+- leida, miks Session Manager ei tööta, ja parandada see IAM-rolliga;
+- paigaldada terminalis nginx ja võtta kasutusele lisaketas;
+- teha `veeb-1`-st mall ja mallist `veeb-2` teise tsooni;
+- panna mõlema ette koormusjaotur ja proovida, et leht töötab ühe serveri rikkel;
+- teha snapshot, koristada ja esitada `logid/02-ssm.txt`.
 
 ??? abstract "Õpiväljundid"
-    Pärast praktikumi oskad:
-
-    - luua IAM-rolli ja lisada selle olemasolevale masinale;
-    - avada masinas terminali Session Manageriga ja leida seansi ajaloost, kes masinas käis;
-    - kontrollida Linuxi serveris teenust, logi ja kettaruumi;
-    - teha EC2 kettast snapshot'i ja selgitada, millal seda vaja on.
+    - leiad, miks Session Manager masinat ei näe, ja parandad selle IAM-rolliga;
+    - kontrollid Linuxi serveris teenust, logi ja kettaruumi;
+    - võtad masinas kasutusele lisaketta;
+    - lood masinast malli ja mallist samasuguse masina teise tsooni;
+    - seadistad koormusjaoturi, mis jätab peatatud serveri välja.
 
 ## Abi ja taastamine
 
@@ -158,6 +158,7 @@ sudo dnf install -y nginx
 echo "<h1>Tere pilvest!</h1><p>$(hostname)</p>" | sudo tee /usr/share/nginx/html/index.html
 sudo systemctl enable --now nginx
 sudo systemctl status nginx --no-pager | head -3
+sudo journalctl -u nginx --no-pager | tail -5
 curl -s localhost
 ```
 
@@ -179,7 +180,32 @@ Ava brauseris `http://<avalik-IP>`. Turvagrupp `veeb-sg` lubab porti 80 juba esi
 
 Vali terminalis kogu väljund hiirega, kopeeri (`Ctrl+C`) ja salvesta oma arvutis faili `02-ssm.txt`.
 
-### 1.5 Kes masinas käis
+### 1.5 Lisaketas kasutusele
+
+Esimeses praktikumis lisasid masinale 2 GiB ketta `veeb-andmed`. Linux näeb seda, aga sellel pole veel failisüsteemi ([ketta kasutusele võtmine](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-using-volumes.html)).
+
+```bash
+lsblk
+sudo mkfs -t xfs /dev/nvme1n1
+sudo mkdir -p /andmed
+sudo mount /dev/nvme1n1 /andmed
+echo "/dev/nvme1n1 /andmed xfs defaults,nofail 0 2" | sudo tee -a /etc/fstab
+df -h /andmed
+```
+
+??? success "Oodatav tulemus"
+    `lsblk` näitab kahte ketast: `nvme0n1` (8G, süsteem) ja `nvme1n1` (2G). Lõpus on `/andmed` umbes 2 GB suurune.
+
+??? warning "Kui ketta nimi on teine"
+    Vaata `lsblk` väljundist 2G ketta nime ja kasuta seda. `mkfs` kustutab kettalt kõik, seega ära kasuta seda 8G ketta peal.
+
+??? question "Kontrolli ennast"
+    Milleks on rida failis `/etc/fstab`?
+
+    ??? success "Vastus"
+        Ilma selleta ei ühendata ketast pärast taaskäivitust uuesti. `nofail` hoiab ära, et masin ei käivitu, kui ketas puudub.
+
+### 1.6 Kes masinas käis
 
 Ava **Systems Manager → Session Manager → Session history**. Seal on sinu seanss, kasutaja ja aeg. Sama info on CloudTrailis, mis salvestab kõik AWS-i API kutsed.
 
@@ -189,9 +215,9 @@ Ava **Systems Manager → Session Manager → Session history**. Seal on sinu se
     ??? success "Vastus"
         SSH puhul tuleb töötaja võti eemaldada kõigi 30 serveri failist `authorized_keys`. Session Manageri puhul eemaldatakse tema IAM-kasutaja või õigused ühest kohast ja ligipääs kaob kõigisse serveritesse korraga.
 
-### 1.6 Õpetajale ligipääs
+### 1.7 Õpetajale ligipääs
 
-Õpetaja peab nägema sinu masinaid, kui vajad abi või kui tööd kontrollitakse. Kutsu õpetaja oma AWS-i meeskonda.
+Õpetaja peab nägema sinu masinaid, kui vajad abi või kui tööd kontrollitakse. Kutsu õpetaja oma AWS-i meeskonda. Meeskonna liige saab arendaja õigused sinu projektis, aga ei saa muuta arveldust ega kontot. Õpetaja ainult vaatab, kui vajad abi.
 
 1. Ava konsooli avalehel **Manage team** (või aadress `settings.aws.com/team`).
 2. Vajuta **Invite new team member**.
@@ -203,7 +229,94 @@ Ava **Systems Manager → Session Manager → Session history**. Seal on sinu se
 
 Ligipääsu saad igal ajal ära võtta: vali õpetaja loendist ja vajuta **Remove**.
 
-## Osa 2 · Varukoopia snapshot'iga
+## Osa 2 · Kaks serverit ja koormusjaotur
+
+### 2.1 Mall
+
+Nüüd on `veeb-1` töötav veebiserver. Teed sellest malli ehk oma **AMI**, mallist teise serveri teise tsooni ja paned mõlema ette koormusjaoturi. Mallist saab teha kümme ühesugust masinat, kus on kõik sama tarkvara ja seadistus ([AMI loomine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html)).
+
+1. Vali `veeb-1` ja **Actions → Image and templates → Create image**. Nimi `veeb-mall`, märgi **Reboot instance**. Vajuta **Create image**.
+2. Ava **EC2 → AMIs** ja oota, kuni olek on **Available**, see võtab paar minutit.
+
+??? success "Oodatav tulemus"
+    Loendis on `veeb-mall`. Selle juurde tekkis ka snapshot (**EC2 → Snapshots**).
+
+### 2.2 Teine server teises tsoonis
+
+Vali `veeb-mall` ja **Launch instance from AMI**. Täida:
+
+- **Name**: `veeb-2`, **Instance type** `t3.micro`, **Key pair** ilma võtmeta;
+- **Network settings → Edit → Subnet**: vali ise alamvõrk, mille tsoon erineb `veeb-1` tsoonist. **Select existing security group**: `veeb-sg`.
+
+Vajuta **Launch instance**.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 215" role="img" aria-label="Masin veeb-1 tsoonis a ja veeb-2 tsoonis b, kolmas tsoon c on vaba" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="10" width="670" height="170" rx="10"/>
+<text class="t" x="28" y="32" text-anchor="start">eu-north-1</text>
+<rect class="box" x="30" y="45" width="200" height="120" rx="8" style="fill-opacity:.3"/>
+<text class="b" x="130" y="65" text-anchor="middle">eu-north-1a</text>
+<rect class="ok" x="60" y="80" width="140" height="56" rx="6"/><text class="b" x="130.0" y="105.0" text-anchor="middle">veeb-1</text><text class="s" x="130.0" y="121.0" text-anchor="middle">t3.micro · eu-north-1a</text>
+<rect class="box" x="245" y="45" width="200" height="120" rx="8" style="fill-opacity:.3"/>
+<text class="b" x="345" y="65" text-anchor="middle">eu-north-1b</text>
+<rect class="hi" x="275" y="80" width="140" height="56" rx="6"/><text class="b" x="345.0" y="105.0" text-anchor="middle">veeb-2</text><text class="s" x="345.0" y="121.0" text-anchor="middle">t3.micro · eu-north-1b</text>
+<rect class="box" x="460" y="45" width="200" height="120" rx="8" style="fill-opacity:.3"/>
+<text class="b" x="560" y="65" text-anchor="middle">eu-north-1c</text>
+<text class="s" x="560" y="115" text-anchor="middle">vaba tsoon</text>
+<text class="s" x="345" y="205" text-anchor="middle">Kaks samasugust masinat eri andmekeskustes. K3-s tuleb mõlema ette koormusjaotur.</text>
+</svg>
+<figcaption>Joonis 6.1. Kaks masinat eri tsoonides (Talvik, 2026).</figcaption>
+</figure>
+
+??? success "Oodatav tulemus"
+    Loendis on kaks masinat eri tsoonides. `veeb-2` avalik aadress näitab brauseris sama lehte, sest mallis on nginx ja leht. Lehel on `veeb-1` hostinimi, sest leht kopeeriti mallist.
+
+??
+
+### 2.3 Lehel näha, kumb server vastab
+
+Ava `veeb-2` Session Manageriga (roll on mallist kaasas) ja kirjuta lehele selle masina nimi:
+
+```bash
+echo "<h1>Tere pilvest!</h1><p>$(hostname)</p>" | sudo tee /usr/share/nginx/html/index.html
+```
+
+### 2.4 Koormusjaotur
+
+**Application Load Balancer** võtab päringud vastu ühel aadressil ja jagab need serverite vahel. Kui server ei vasta tervisekontrollile, jätab jaotur selle välja ([ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html), [loomise juhend](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-application-load-balancer.html)).
+
+1. **EC2 → Target Groups → Create target group**: tüüp **Instances**, nimi `veeb-tg`, protokoll HTTP 80, tervisekontroll `/`. Vali `veeb-1` ja `veeb-2`, **Include as pending below**, **Create target group**.
+2. **EC2 → Load Balancers → Create load balancer → Application Load Balancer**: nimi `veeb-alb`, **Internet-facing**, vali vähemalt kaks tsooni, kus su masinad on. Turvagrupp `veeb-sg`. Kuulaja HTTP 80 suunab sihtgruppi `veeb-tg`.
+3. Oota, kuni olek on **Active** (paar minutit), ja ava jaoturi **DNS name** brauseris. Värskenda lehte mitu korda.
+
+Tõend jaoturi kohta tee `veeb-1` terminalis ja lisa väljund faili `02-ssm.txt`:
+
+```bash
+for i in 1 2 3 4; do curl -s http://<jaoturi-DNS-nimi>; echo; done
+```
+
+??? success "Oodatav tulemus"
+    Leht näitab vaheldumisi `veeb-1` ja `veeb-2` hostinime. **Target Groups → veeb-tg → Targets** all on mõlemad olekus **healthy**.
+
+### 2.5 Rikkekatse
+
+Seiska `veeb-1` ja värskenda jaoturi lehte.
+
+??? success "Oodatav tulemus"
+    Mõne sekundi pärast vastab ainult `veeb-2`. Sihtgrupis on `veeb-1` olekus **unused** või **unhealthy**. Kasutaja jaoks leht töötab edasi. Käivita `veeb-1` uuesti.
+
+??? question "Kontrolli ennast"
+    Kumb on parem: üks suur masin või kaks väikest eri tsoonides koormusjaoturi taga? Millal on ikkagi mõistlik üks masin?
+
+    ??? success "Vastus"
+        Kaks masinat eri tsoonides talub masina ja tsooni riket ning masinaid saab ükshaaval uuendada. Üks masin on odavam ja lihtsam, see sobib testimiseks või süsteemile, mille katkestus ei ole kriitiline.
+
+!!! warning "Tähelepanu: koormusjaotur maksab tunni kaupa"
+    Kustuta lõpus `veeb-alb`, sihtgrupp `veeb-tg` ja masin `veeb-2`. Mall `veeb-mall` ja `veeb-1` jäävad alles, K3-s ehitad sama taristu oma võrku.
+
+## Osa 3 · Varukoopia snapshot'iga
 
 Masina ketas on eraldi EBS-ressurss. Snapshot on ketta koopia, millest saab hiljem uue ketta või masina luua ([EBS snapshots](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-snapshots.html)).
 
@@ -218,15 +331,26 @@ Masina ketas on eraldi EBS-ressurss. Snapshot on ketta koopia, millest saab hilj
     Snapshot maksab gigabaidi kohta kuus. Miks on see odavam kui seisatud masin?
 
     ??? success "Vastus"
-        Snapshot hoiab ainult kasutatud andmeid ja hoiab neid odavamas salvestuses. Seisatud masina ketas on alati täies suuruses ja kallim.
+        Snapshot hoiab ainult kasutatud ja muutunud andmeid, seega on see tavaliselt odavam. Seisatud masina ketas maksab alati täies suuruses.
 
-## Osa 3 · Masin seisma
+## Osa 4 · Koristus ja masin seisma
 
-Vali `veeb-1` ja **Instance state → Stop instance**. Masin, roll, turvagrupp ja snapshot jäävad alles järgmiseks kohtumiseks. Seisatud masin ei maksa tööaja eest, ainult ketta eest.
+Kustuta `veeb-alb`, `veeb-tg` ja `veeb-2`. Siis vali `veeb-1` ja **Instance state → Stop instance**. Masin, roll, turvagrupp, mall ja snapshot jäävad alles järgmiseks kohtumiseks. Seisatud masin ei maksa tööaja eest, ainult ketta eest.
 
 ## Töö esitamine
 
-Laadi fail `02-ssm.txt` oma repositooriumi kausta `logid` (**Add file → Upload files**).
+Enne esitamist kontrolli:
+
+- [ ] `veeb-1`-l on roll `veeb-roll` ja Session Manager töötab;
+- [ ] snapshot `veeb-1-k1` on olekus **Completed**, mall `veeb-mall` on **Available**;
+- [ ] `veeb-alb`, `veeb-tg` ja `veeb-2` on kustutatud, `veeb-1` on **Stopped**.
+
+Laadi fail `02-ssm.txt` oma repositooriumi kausta `logid` (**Add file → Upload files**). Automaatkontroll otsib failist:
+
+- `ssm-user` (käsk `whoami`);
+- nginx `active (running)` ja „Tere pilvest“ (käsud `systemctl status` ja `curl localhost`);
+- lisaketas `/andmed` (käsk `df -h /andmed`);
+- jaoturi päringutest kaks erinevat hostinime, mis algavad `ip-`.
 
 Tulemuse näed Classroom 50-s.
 
@@ -246,7 +370,7 @@ Lisaülesannetes teed sama asja teisel viisil.
     Seansist väljud käsuga `exit`.
 
 ??? example "2 · Käsk ilma terminalita"
-    Session Manager oskab käivitada üksiku käsu, ilma et keegi terminali avaks. Seda kasutatakse skriptides ja mitme masina korraga haldamisel (K4).
+    Session Manager oskab käivitada üksiku käsu, ilma et keegi terminali avaks. Seda kasutatakse skriptides ja mitme masina korraga haldamisel (K5).
 
     ```bash
     CMD=$(aws ssm send-command --instance-ids "$ID" --document-name AWS-RunShellScript \
@@ -262,7 +386,7 @@ Lisaülesannetes teed sama asja teisel viisil.
         `send-command` käivitab käsu agendi nimel, agent töötab administraatori õigustes. Interaktiivne seanss avatakse eraldi kasutajana `ssm-user`, kellel on `sudo` õigus.
 
 ??? example "3 · Roll ja instance profile käsurealt"
-    Rolli loomisel tegi konsool korraga usalduspoliitikaga rolli, lisas poliitika ja lõi instance profile'i. Tee sama CLI-ga rolliga `veeb-roll-cli` ([IAM CLI](https://docs.aws.amazon.com/cli/latest/reference/iam/)): `create-role`, `attach-role-policy`, `create-instance-profile`, `add-role-to-instance-profile`. Kustuta pärast kõik neli sammu tagurpidi järjekorras.
+    Rolli loomisel tegi konsool korraga usalduspoliitikaga rolli, lisas poliitika ja lõi instance profile'i. Tee sama CLI-ga rolliga `veeb-roll-cli` ([IAM CLI](https://docs.aws.amazon.com/cli/latest/reference/iam/)): `create-role`, `attach-role-policy`, `create-instance-profile`, `add-role-to-instance-profile`. Kustuta pärast tagurpidi järjekorras: `remove-role-from-instance-profile`, `delete-instance-profile`, `detach-role-policy`, `delete-role`.
 
 ??? example "4 · Masin snapshot'ist"
     Tee snapshot'ist uus ketas teises tsoonis (**Snapshots → Actions → Create volume from snapshot**) ja vaata, et suurus ja sisu on samad. Kustuta ketas pärast. Kus seda töökohas vaja läheb?
