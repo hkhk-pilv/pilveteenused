@@ -212,6 +212,19 @@ Pilves maksad kasutuse eest: masina tööaja, salvestatud andmete ja internetti 
     | Ketas (EBS) | Iga kuu gigabaidi kohta, ka siis, kui masin seisab | 8 GB umbes 70 senti kuus |
     | Andmeliiklus internetti | Iga gigabaidi kohta pärast tasuta piiri | Praktikumis peaaegu null |
 
+Sama masina eest saab maksta mitmel viisil. Praktikumis kasutad **on-demand** hinda: masin töötab nii kaua, kui vaja, ja tasu arvestatakse sekundi kaupa. Kui ettevõte teab, et vajab serverit terve aasta, saab ta pikema lubaduse eest soodsama hinna.
+
+??? note "Tabel 6.2. EC2 hinnamudelid"
+    | Mudel | Mida lubad | Soodustus on-demand hinnast | Sobib |
+    |---|---|---|---|
+    | On-demand | mitte midagi, maksad kasutuse eest | 0 | katsetamine, kõikuv koormus |
+    | Savings Plans | kindel kulu tunnis 1 või 3 aastat | kuni ~70% | pidev koormus, masina tüüp võib muutuda |
+    | Reserved Instances | kindel masina tüüp 1 või 3 aastat | kuni ~70% | pidevalt töötav server |
+    | Spot | mitte midagi, AWS võib masina 2 minuti hoiatusega ära võtta | kuni 90% | katkestatavad arvutused |
+    | Dedicated Host | terve füüsiline server ainult sulle | ei ole | litsentsid, mis on seotud füüsilise serveriga |
+
+    Allikas: [EC2 hinnad](https://aws.amazon.com/ec2/pricing/).
+
 Uus AWS-i konto saab tasuta plaani **Free plan**: 100 dollarit krediiti, ülesandeid tehes veel kuni 100 dollarit, ja kuus kuud aega. Kui krediit või aeg saab otsa, suletakse konto ja arvet ei tule. Täpsed hinnad näed [AWS Pricing Calculatoris](https://calculator.aws/) ja kulu kontol lehel **Billing and Cost Management**.
 
 ## 7. Konto ja õigused
