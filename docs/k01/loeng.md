@@ -928,7 +928,7 @@ Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioon
 
 **Põhiidee.** Pilves maksad iga töötava ressursi eest, ka siis, kui seda keegi ei kasuta.
 
-Arvel on masina tööaeg, salvestatud andmete ja internetti saadetud andmete eest. Seisvas olekus masin ei maksa protsessori eest, aga ketas ja avalik IP-aadress maksavad edasi. Kustutatud masin ei maksa midagi. Seepärast on igas praktikumis viimane osa koristus.
+Arvel on masina tööaeg, salvestatud andmed ja internetti saadetud andmed. Seisvas olekus masin ei maksa protsessori eest, aga ketas ja avalik IP-aadress maksavad edasi. Kustutatud masin ei maksa midagi. Seepärast on igas praktikumis viimane osa koristus.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 290" role="img" aria-label="Mis maksab töötava, seisatud ja kustutatud masina puhul: tööaeg, ketas, avalik IP, snapshot ja andmeliiklus" xmlns="http://www.w3.org/2000/svg">
