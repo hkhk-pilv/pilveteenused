@@ -161,7 +161,7 @@ Ava **Systems Manager → Session Manager → Session history**. Seal on sinu se
 Kui vajad abi või kui tööd kontrollitakse, peab õpetaja nägema sinu kontot. Selleks lood rolli, mida tohib kasutada ainult õpetaja AWS-i konto. Parooli ega võtit sa kellelegi ei anna ja ligipääsu saad igal ajal ära võtta, kui rolli kustutad ([rolli loomine teisele kontole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html)).
 
 1. Ava **IAM → Roles → Create role**.
-2. **Trusted entity type**: **AWS account**, vali **Another AWS account** ja kirjuta **Account ID** väljale õpetaja konto number `OPETAJA_KONTO`. Vajuta **Next**.
+2. **Trusted entity type**: **AWS account**, vali **Another AWS account** ja kirjuta **Account ID** väljale õpetaja konto number. Selle leiad oma repositooriumi failist `README.md`. Vajuta **Next**.
 3. Otsi ja märgi kaks poliitikat: `ReadOnlyAccess` ja `AmazonSSMFullAccess`. Vajuta **Next**.
 4. **Role name**: `opetaja`. Vajuta **Create role**.
 
