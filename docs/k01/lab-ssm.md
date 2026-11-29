@@ -12,6 +12,36 @@ Esimeses praktikumis tegid veebiserveri `veeb-1`, aga masinasse sisse ei pääse
 
 Kõik teed konsoolis piirkonnas `eu-north-1` (Stockholm).
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 232" role="img" aria-label="Brauser avab Session Manageri kaudu terminali masinas veeb-1, mille SSM Agent ühendub ise välja ja mille õigused annab veeb-roll; masina kettast tehakse snapshot" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<g transform="translate(20,40) scale(1.2)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="22" height="15" rx="1"/><path d="M5 30 h30 l-3-5 h-24z"/></g>
+<text class="b" x="45" y="105" text-anchor="middle">Brauser</text>
+<text class="s" x="45" y="121" text-anchor="middle">konsool</text>
+<line class="a" x1="75" y1="65" x2="160" y2="65" marker-end="url(#lxa)"/>
+<text class="s" x="117" y="58" text-anchor="middle">Connect</text>
+<g transform="translate(175,40) scale(1.2)" stroke="var(--md-primary-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 h22 a7 7 0 0 0 0-14 a10 10 0 0 0-19-3 a8 8 0 0 0-3 17z"/></g>
+<text class="b" x="200" y="105" text-anchor="middle">Systems Manager</text>
+<text class="s" x="200" y="121" text-anchor="middle">Session Manager</text>
+<line class="a" x1="330" y1="65" x2="240" y2="65" marker-end="url(#lxa)"/>
+<text class="s" x="287" y="58" text-anchor="middle">HTTPS välja</text>
+<rect class="ok" x="335" y="20" width="200" height="120" rx="10" style="fill-opacity:.08"/>
+<text class="b" x="435" y="40" text-anchor="middle">veeb-1</text>
+<g transform="translate(355,50) scale(1)" stroke="var(--md-default-fg-color)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="24" height="8" rx="1"/><rect x="8" y="16" width="24" height="8" rx="1"/><rect x="8" y="26" width="24" height="8" rx="1"/><path d="M12 10 h2 M12 20 h2 M12 30 h2"/></g>
+<text class="s" x="375" y="105" text-anchor="middle">SSM Agent</text>
+<g transform="translate(455,50) scale(1)" stroke="#2e7d32" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="20" height="15" rx="2"/><path d="M14 18 v-5 a6 6 0 0 1 12 0 v5"/><circle cx="20" cy="25" r="2"/></g>
+<text class="s" x="475" y="105" text-anchor="middle">veeb-roll</text>
+<rect class="bad" x="345" y="150" width="180" height="40" rx="6"/><text class="b" x="435.0" y="167.0" text-anchor="middle">veeb-sg</text><text class="s" x="435.0" y="183.0" text-anchor="middle">sisse ainult port 80, 22 kinni</text>
+<g transform="translate(590,40) scale(1.2)" stroke="#2e7d32" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="28" height="18" rx="2"/><circle cx="20" cy="21" r="5"/><path d="M14 12 l2-4 h8 l2 4"/></g>
+<text class="b" x="615" y="105" text-anchor="middle">Snapshot</text>
+<text class="s" x="615" y="121" text-anchor="middle">veeb-1-k1</text>
+<line class="a" x1="537" y1="80" x2="585" y2="70" marker-end="url(#lxa)"/>
+<text class="s" x="345" y="220" text-anchor="middle">SSH-võtit ega avatud porti 22 pole. Terminal tuleb agendi enda ühenduse kaudu.</text>
+</svg>
+<figcaption>Joonis 1. Mida praktikumis ehitad (Talvik, 2026).</figcaption>
+</figure>
+
 ## Algseis ja tulemus
 
 Masin `veeb-1` ja turvagrupp `veeb-sg` on olemas ja leht avaneb.
@@ -157,7 +187,7 @@ Lisaülesannetes teed sama asja teisel viisil.
         `send-command` käivitab käsu agendi nimel, agent töötab administraatori õigustes. Interaktiivne seanss avatakse eraldi kasutajana `ssm-user`, kellel on `sudo` õigus.
 
 ??? example "3 · Roll ja instance profile käsurealt"
-    Konsool tegi rolli juures kolm asja: usalduspoliitikaga rolli, poliitika lisamise ja instance profile'i. Tee sama CLI-ga rolliga `veeb-roll-cli` ([IAM CLI](https://docs.aws.amazon.com/cli/latest/reference/iam/)): `create-role`, `attach-role-policy`, `create-instance-profile`, `add-role-to-instance-profile`. Kustuta pärast kõik neli sammu tagurpidi järjekorras.
+    Rolli loomisel tegi konsool korraga usalduspoliitikaga rolli, lisas poliitika ja lõi instance profile'i. Tee sama CLI-ga rolliga `veeb-roll-cli` ([IAM CLI](https://docs.aws.amazon.com/cli/latest/reference/iam/)): `create-role`, `attach-role-policy`, `create-instance-profile`, `add-role-to-instance-profile`. Kustuta pärast kõik neli sammu tagurpidi järjekorras.
 
 ??? example "4 · Masin snapshot'ist"
     Tee snapshot'ist uus ketas teises tsoonis (**Snapshots → Actions → Create volume from snapshot**) ja vaata, et suurus ja sisu on samad. Kustuta ketas pärast. Kus seda töökohas vaja läheb?
