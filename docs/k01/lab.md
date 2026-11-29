@@ -9,6 +9,29 @@ tags:
 
 Täna teed AWS-is veebiserveri kaks korda: kõigepealt konsoolis hiirega, siis CloudShellis käskudega. Mõlemad masinad paigaldavad esimesel käivitusel nginx'i ja näitavad lehte, kus on masina ID ja käideldavustsoon. Lõpuks kustutad kõik ja kontrollid, et kontole ei jäänud midagi, mis raha maksab.
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 240" role="img" aria-label="Brauser jõuab security groupi kaudu pordile 80, CloudShell loob masina EC2 API kaudu" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="40" width="150" height="56" rx="6"/><text class="b" x="85.0" y="65.0" text-anchor="middle">Sinu brauser</text><text class="s" x="85.0" y="81.0" text-anchor="middle">http://<avalik IP></text>
+<rect class="hi" x="10" y="150" width="150" height="56" rx="6"/><text class="b" x="85.0" y="175.0" text-anchor="middle">CloudShell</text><text class="s" x="85.0" y="191.0" text-anchor="middle">aws ec2 run-instances</text>
+<rect class="box" x="220" y="10" width="460" height="220" rx="10"/>
+<text class="t" x="240" y="32" text-anchor="start">AWS · regioon eu-north-1</text>
+<rect class="bad" x="250" y="50" width="170" height="60" rx="6"/><text class="b" x="335.0" y="77.0" text-anchor="middle">security group</text><text class="s" x="335.0" y="93.0" text-anchor="middle">sisse ainult port 80</text>
+<rect class="ok" x="480" y="50" width="180" height="160" rx="6"/><text class="b" x="570.0" y="135.0" text-anchor="middle">EC2 t3.micro</text>
+<text class="s" x="570" y="110" text-anchor="middle">Amazon Linux 2023</text>
+<text class="s" x="570" y="132" text-anchor="middle">user data →</text>
+<text class="s" x="570" y="152" text-anchor="middle">nginx, avaleht</text>
+<text class="s" x="570" y="172" text-anchor="middle">ID ja tsoon</text>
+<rect class="box" x="250" y="150" width="170" height="60" rx="6"/><text class="b" x="335.0" y="177.0" text-anchor="middle">EC2 API</text><text class="s" x="335.0" y="193.0" text-anchor="middle">loob ja kustutab</text>
+<line class="a" x1="160" y1="68" x2="248" y2="80" marker-end="url(#lxa)"/><text class="s" x="204.0" y="68.0" text-anchor="middle">HTTP</text>
+<line class="a" x1="420" y1="80" x2="478" y2="80" marker-end="url(#lxa)"/>
+<line class="a" x1="160" y1="178" x2="248" y2="180" marker-end="url(#lxa)"/><text class="s" x="204.0" y="173.0" text-anchor="middle">API-päring</text>
+<line class="a" x1="420" y1="180" x2="478" y2="180" marker-end="url(#lxa)"/>
+</svg>
+<figcaption>Joonis 1. Mida praktikumis ehitad (Talvik, 2026).</figcaption>
+</figure>
+
 ## Algseis ja tulemus
 
 Sul on AWS-i konto Free planiga ja brauser. Midagi ei pea oma arvutisse paigaldama: käsud käivitad CloudShellis, mis on brauseris töötav terminal.

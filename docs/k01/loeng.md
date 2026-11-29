@@ -57,7 +57,7 @@ Oma serveriruumis ostab ettevõte serverid ette, tavaliselt viieks kuni seitsmek
     | Kontroll | Täielik: tead, kus andmed on ja mis riistvara see on | Väiksem: valid regiooni, aga riistvara ei näe |
     | Sõltuvus | Riistvaratootjast | Pakkuja teenustest, teise pakkuja juurde kolimine võtab aega |
 
-Pilv ei ole alati odavam. Pidevalt sama koormusega süsteem võib oma serveris maksta vähem, eriti kui serverid ja oskused on juba olemas. Pilv võidab siis, kui koormus kõigub, teenus peab kiiresti valmima või ettevõttel pole serveriruumi hoidmiseks inimesi. Paljud ettevõtted kasutavad mõlemat korraga ja seda nimetatakse **hübriidpilveks**.
+Pilv ei ole alati odavam. Pidevalt sama koormusega süsteem võib oma serveris maksta vähem, eriti kui serverid ja oskused on juba olemas. Pilv võidab siis, kui koormus kõigub, teenus peab kiiresti valmima või ettevõttel pole serveriruumi hoidmiseks inimesi. Paljud ettevõtted kasutavad mõlemat korraga ja seda nimetatakse **hübriidpilveks**. Pakkujate selgitused: [AWS: What is cloud computing?](https://aws.amazon.com/what-is-cloud-computing/), [Microsoft: What is cloud computing?](https://azure.microsoft.com/resources/cloud-computing-dictionary/what-is-cloud-computing), [Google: What is cloud computing?](https://cloud.google.com/learn/what-is-cloud-computing).
 
 ??? note "Tabel 2.2. Avalik, privaatne ja hübriidpilv"
     | Mudel | Kes kasutab | Näide |
@@ -121,6 +121,8 @@ Pilveteenused jagatakse kolme mudelisse selle järgi, kui suure osa haldab pakku
 
 Mida rohkem haldab pakkuja, seda vähem on sul tööd ja seda vähem saad ise valida. IaaS-masinasse paigaldad ise uuendused ja tulemüüri, PaaS-is seda teha ei saa ega pea. Rusikareegel on lihtne: mida saad ise juhtida, selle eest vastutad ise. Turvavigade eest vastutavad pakkuja ja klient koos: AWS kaitseb andmekeskust ja riistvara, klient oma andmeid, õigusi ja masinate seadistust ([jagatud vastutuse mudel](https://aws.amazon.com/compliance/shared-responsibility-model/)).
 
+Enamik ettevõtteid kasutab kõiki kolme korraga: e-post ja dokumendid on SaaS-is, oma rakendus PaaS-is ja erinõuetega süsteemid virtuaalmasinates. Mida rohkem mudel peidab, seda kiiremini saab alustada ja seda vähem saab ise muuta. Selgitus koos joonisega: [Microsoft: IaaS, PaaS ja SaaS](https://azure.microsoft.com/resources/cloud-computing-dictionary/types-of-cloud-computing), [Google Cloud: PaaS, IaaS ja SaaS](https://cloud.google.com/learn/paas-vs-iaas-vs-saas).
+
 ??? note "Tabel 3.1. Sama mudel kolme pakkuja juures"
     | Mudel | AWS | Azure | Google Cloud |
     |---|---|---|---|
@@ -144,7 +146,7 @@ Pilve teenuse kättesaadavust lubab pakkuja **SLA**-s (Service Level Agreement):
 
 Amazon kasvas raamatupoest kõike müüvaks e-poeks ja ehitas selleks kümnetest tuhandetest serveritest koosneva taristu. Selle haldamiseks tuli serverite loomine ja hooldus standardiseerida ning automatiseerida. Sama süsteemi hakkas Amazon müüma ka teistele: arendaja ei pea enam ostma servereid suurima koormuse jaoks, vaid võtab neid juurde siis, kui külastajaid on palju.
 
-Kolmel suurel on üle poole maailma pilvetaristu turust ([Synergy Research Group](https://www.srgresearch.com/)). Põhiteenused on kõigil sarnased: virtuaalmasin, objektisalvestus, andmebaas, võrk ja õigused. Erinevad nimed, hinnad, liidesed ja mõned eriteenused.
+Kolmel suurel on üle poole maailma pilvetaristu turust ([Synergy Research Group](https://www.srgresearch.com/)). Iga pakkuja kirjeldab oma teenuseid ise: [AWS-i tooted](https://aws.amazon.com/products/), [Azure'i tooted](https://azure.microsoft.com/products/), [Google Cloudi tooted](https://cloud.google.com/products). Teenuste vastavus kolmes pilves on lehel [Kolm pilve kõrvuti](../kolm-pilve.md). Põhiteenused on kõigil sarnased: virtuaalmasin, objektisalvestus, andmebaas, võrk ja õigused. Erinevad nimed, hinnad, liidesed ja mõned eriteenused.
 
 ??? note "Tabel 4.1. Põhiteenuste nimed"
     | Teenus | AWS | Azure | Google Cloud |
@@ -192,13 +194,57 @@ Pilve taga on andmekeskused kindlates kohtades. **Regioon** on geograafiline pii
 </figure>
 
 
-Kui masinad on kahes tsoonis, töötab teenus edasi ka siis, kui ühes andmekeskuses kaob vool. Ka suurtel pakkujatel on olnud mitmetunniseid katkestusi, mis on peatanud terve regiooni teenused. Seepärast hoitakse olulisi süsteeme mitmes tsoonis ja kõige olulisemaid mitmes regioonis. Regiooni valid nelja küsimuse järgi: kui kaugel on kasutajad, kus tohivad andmed seaduse järgi asuda, kas vajalik teenus on seal olemas ja mis on hind. Eestis ühelgi kolmest suurest regiooni ei ole. Lähimad on Stockholm (AWS `eu-north-1`, Azure Sweden Central) ja Soome (Google `europe-north1`).
+Kui masinad on kahes tsoonis, töötab teenus edasi ka siis, kui ühes andmekeskuses kaob vool. Ka suurtel pakkujatel on olnud mitmetunniseid katkestusi, mis on peatanud terve regiooni teenused. Seepärast hoitakse olulisi süsteeme mitmes tsoonis ja kõige olulisemaid mitmes regioonis. Regiooni valid nelja küsimuse järgi: kui kaugel on kasutajad, kus tohivad andmed seaduse järgi asuda, kas vajalik teenus on seal olemas ja mis on hind. Eestis ühelgi kolmest suurest regiooni ei ole. Lähimad on Stockholm (AWS `eu-north-1`, Azure Sweden Central) ja Soome (Google `europe-north1`). Dokumentatsioon: [AWS-i regioonid ja tsoonid](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html).
 
 ??? question "Kontrolli ennast"
     Lõid praktikumis masina regioonis `eu-north-1`. Järgmisel päeval avad konsooli, aga loendis masinat ei ole. Mis on kõige tõenäolisem põhjus?
 
     ??? success "Vastus"
         Konsoolis on valitud teine regioon. Konsool näitab ainult valitud regiooni ressursse.
+
+### Andmekeskus
+
+Iga regioon koosneb andmekeskustest. **Andmekeskus** on ruum, hoone või terve kompleks, kus on serverid, salvestus ja võrguseadmed. Seadmed peavad töötama ööpäev läbi, seepärast on seal ka jahutus, katkematu toide (UPS), generaatorid, tulekustutus ja füüsiline turve.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 250" role="img" aria-label="Andmekeskuse osad: serverid, salvestus ja võrk ning neid toetavad jahutus, varutoide ja turve" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="10" width="670" height="230" rx="10"/>
+<text class="t" x="30" y="34" text-anchor="start">Andmekeskus</text>
+<rect class="hi" x="30" y="50" width="200" height="56" rx="6"/><text class="b" x="130.0" y="75.0" text-anchor="middle">Serverid</text><text class="s" x="130.0" y="91.0" text-anchor="middle">arvutus</text>
+<rect class="hi" x="245" y="50" width="200" height="56" rx="6"/><text class="b" x="345.0" y="75.0" text-anchor="middle">Salvestus</text><text class="s" x="345.0" y="91.0" text-anchor="middle">kettamassiivid</text>
+<rect class="hi" x="460" y="50" width="200" height="56" rx="6"/><text class="b" x="560.0" y="75.0" text-anchor="middle">Võrk</text><text class="s" x="560.0" y="91.0" text-anchor="middle">kommutaatorid, ruuterid</text>
+<rect class="box" x="30" y="130" width="200" height="56" rx="6"/><text class="b" x="130.0" y="155.0" text-anchor="middle">Jahutus</text><text class="s" x="130.0" y="171.0" text-anchor="middle">kliima, vesi</text>
+<rect class="box" x="245" y="130" width="200" height="56" rx="6"/><text class="b" x="345.0" y="155.0" text-anchor="middle">UPS ja generaator</text><text class="s" x="345.0" y="171.0" text-anchor="middle">vool rikke ajal</text>
+<rect class="box" x="460" y="130" width="200" height="56" rx="6"/><text class="b" x="560.0" y="155.0" text-anchor="middle">Turve</text><text class="s" x="560.0" y="171.0" text-anchor="middle">uksed, kaamerad, tulekustutus</text>
+<text class="s" x="345" y="220" text-anchor="middle">Ülemine rida töötleb andmeid. Alumine rida hoiab ülemise töös.</text>
+</svg>
+<figcaption>Joonis 5.2. Mis on andmekeskuses (Talvik, 2026).</figcaption>
+</figure>
+
+??? note "Tabel 5.1. Andmekeskuste liigid"
+    | Liik | Kellele kuulub | Kes haldab servereid | Näide |
+    |---|---|---|---|
+    | Oma serveriruum | ettevõttele | ettevõte | kooli serveriruum, kus töötab Proxmox |
+    | Kaasasukoht (colocation) | andmekeskuse ettevõttele | klient, oma serverid renditud riiulis | ettevõte rendib Tallinnas riiuli, toidet ja võrku |
+    | Hallatud teenus | andmekeskuse ettevõttele | andmekeskus, klient rendib servereid | virtuaalserver Eesti majutusettevõttelt |
+    | Pilv ja hüperskaala | pilvepakkujale | pakkuja, klient kasutab API kaudu | AWS-i, Azure'i ja Google'i regioonid |
+    | Servandmekeskus (edge) | pakkujale või sideettevõttele | pakkuja | väike andmekeskus kasutajate lähedal, et vastus jõuaks kiiremini |
+
+Andmekeskused kasutavad palju elektrit. Rahvusvahelise Energiaagentuuri hinnangul kahekordistub andmekeskuste elektritarbimine 2030. aastaks umbes 945 teravatt-tunnini, peamiselt tehisaru arvutuste tõttu ([IEA, Energy and AI](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)). Seepärast ehitatakse andmekeskusi sinna, kus on odav ja puhas elekter ning külm kliima, näiteks Põhjamaadesse.
+
+### Andmekeskused Eestis
+
+Kolmel suurel pakkujal Eestis regiooni ei ole, aga Eestis on mitu andmekeskust. Suurim on Greenergy Data Centers Hüürus Tallinna lähedal ([ERR](https://www.err.ee/1610088518/ettevotjad-investeerisid-kumneid-miljoneid-eesti-suurimasse-andmekeskusse)). Sinna paigaldab Nebius 2026. aastal Baltikumi esimese tehisaru arvutuskeskuse, mille võimsus on alguses 22 MW ([ERR](https://www.err.ee/1610108437/eestisse-tuleb-baltikumi-esimene-ai-tehas)). Andmekeskusi on ka sideettevõtetel ja majutusettevõtetel, kes pakuvad kaasasukohta ja virtuaalservereid.
+
+Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioonitehnoloogia Keskus RIT ([riigipilv.ee](https://www.riigipilv.ee/)). See on privaatpilv: andmed on Eestis asuvates andmekeskustes ja teenused on ainult riigile. Eesti tähtsamate andmete varukoopia on Luksemburgis **andmesaatkonnas**. Selle serveritel on saatkonnaga sama puutumatus, nii et Eesti saab riigi töö taastada ka siis, kui Eesti andmekeskused ei tööta ([e-Estonia: data embassy](https://e-estonia.com/service/e-governance/data-embassy/)).
+
+??? question "Kontrolli ennast"
+    Miks ei hoia Eesti riik kõiki andmeid AWS-is, kuigi see oleks lihtsam?
+
+    ??? success "Vastus"
+        Riigi andmete puhul on tähtis, millise riigi seadused neile kehtivad ja kes pääseb neile ligi. Riigipilves on andmed Eestis ja riigi kontrolli all. Mitte kõik riigi teenused ei vaja seda: avalikke andmeid võib hoida ka avalikus pilves.
 
 ## 6. Mille eest pilves maksad
 
@@ -225,13 +271,13 @@ Sama masina eest saab maksta mitmel viisil. Praktikumis kasutad **on-demand** hi
 
     Allikas: [EC2 hinnad](https://aws.amazon.com/ec2/pricing/).
 
-Uus AWS-i konto saab tasuta plaani **Free plan**: 100 dollarit krediiti, ülesandeid tehes veel kuni 100 dollarit, ja kuus kuud aega. Kui krediit või aeg saab otsa, suletakse konto ja arvet ei tule. Täpsed hinnad näed [AWS Pricing Calculatoris](https://calculator.aws/) ja kulu kontol lehel **Billing and Cost Management**.
+Uus AWS-i konto saab tasuta plaani **Free plan**: 100 dollarit krediiti, ülesandeid tehes veel kuni 100 dollarit, ja kuus kuud aega. Kui krediit või aeg saab otsa, suletakse konto ja arvet ei tule. Tasuta plaani tingimused on lehel [AWS Free Tier](https://aws.amazon.com/free/). Täpsed hinnad näed [AWS Pricing Calculatoris](https://calculator.aws/) ja kulu kontol lehel **Billing and Cost Management**.
 
 ## 7. Konto ja õigused
 
 Konto loomisel tekib **root-kasutaja**, kes saab kontoga teha kõike ja kelle õigusi ei saa piirata. Root'iga logid sisse ainult konto seadete ja arvete jaoks. Igapäevaseks tööks teed **IAM**-kasutaja, kelle õigusi saab muuta ja kelle saab vajaduse korral kustutada. Mõlemal on teine kinnitusviis (**MFA**): paroolile lisaks küsitakse koodi telefonist.
 
-AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptoraha kaevandamiseks. MFA ja eelarvehäired on seepärast esimene asi, mida uuel kontol teed. Täpsed sammud on [AWS-i konto juhendis](../aws-konto.md).
+AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptoraha kaevandamiseks. MFA ja eelarvehäired on seepärast esimene asi, mida uuel kontol teed. Täpsed sammud on [AWS-i konto juhendis](../aws-konto.md). Dokumentatsioon: [root-kasutaja parimad tavad](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html), [IAM-i turvasoovitused](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html).
 
 ??? abstract "Kokkuvõte"
     | Mõiste | Lühidalt |
