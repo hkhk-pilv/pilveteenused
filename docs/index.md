@@ -146,7 +146,7 @@ Kursusel on 80 tundi iseseisvat tööd, umbes 13 tundi kohtumise kohta (tabel 1)
 
 ## Keskkond
 
-Igal õppijal on oma AWS-i konto Free planiga. Tee konto enne esimest kohtumist [AWS-i konto juhendi](aws-konto.md) järgi, sest kinnitamine võib võtta tunde. Free planil kaardilt raha ei võeta. Andmebaas ja koormusjaotur kulutavad krediiti tunni kaupa, seepärast kustutad need tunni lõpus. Masin on kohtumiste vahel seisatud. Kuluhoiatus annab teada, kui kulu ületab 10 dollarit.
+Igal õppijal on oma AWS-i konto Free planiga. Konsooli avalehel on plokk **Explore AWS → Earn AWS credits**: viis tegevust annavad igaüks 20 dollarit lisakrediiti. Need tulevad kursuse jooksul niikuinii ette: eelarve Budgetsis (K1), RDS-i andmebaas, DynamoDB tabel ja Lambda veebirakendus (K2) ning keelemudel Bedrocki katsekeskkonnas (lisaülesanne). Tee konto enne esimest kohtumist [AWS-i konto juhendi](aws-konto.md) järgi, sest kinnitamine võib võtta tunde. Free planil kaardilt raha ei võeta. Andmebaas ja koormusjaotur kulutavad krediiti tunni kaupa, seepärast kustutad need tunni lõpus. Masin on kohtumiste vahel seisatud. Kuluhoiatus annab teada, kui kulu ületab 10 dollarit.
 
 Azure'i ja Google Cloudi kontot ei pea tegema, sest mõlemad küsivad registreerimisel krediit- või deebetkaarti. Raha kaardilt ei võeta, kaardile tehakse ainult ajutine kuni 1-dollariline broneering. Kui sul on kaart ja tahad proovida, tee konto:
 
