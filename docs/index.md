@@ -2,7 +2,35 @@
 
 Kursus tutvustab kolme suurimat avaliku pilve pakkujat: Amazon Web Services (AWS), Microsoft Azure ja Google Cloud. Mõisted ja teenused õpid kõigi kolme kohta. Praktikumid on AWS-is, sest seal saab uue konto ilma krediitkaardita. Azure'is töötad K4-s õpetaja tellimuses.
 
-DevOps Lite kursusel automatiseerisid oma virtuaalmasinaid Ansible'i, konteinerite ja GitHub Actionsiga. Siin kasutad samu oskusi pilves. Fookus on teenustel ja nende haldamisel: mida valida, kuidas seadistada turvaliselt, kuidas jälgida, varundada ja kulu kontrolli all hoida. Need on asjad, mida süsteemiadministraator pilves igapäevaselt teeb.
+<div class="grid cards" markdown>
+
+-   :fontawesome-brands-aws:{ .lg style="color:#FF9900" } **Amazon Web Services**
+
+    ---
+
+    Kõik praktikumid. Konto Free planiga, kaarti pole vaja.
+
+    [:octicons-arrow-right-24: AWS-i konto](aws-konto.md)
+
+-   :fontawesome-brands-microsoft:{ .lg style="color:#0078D4" } **Microsoft Azure**
+
+    ---
+
+    K4 praktikum õpetaja tellimuses, Microsoft 365 ja hübriidpilv.
+
+    [:octicons-arrow-right-24: K4 · Azure](k04/loeng.md)
+
+-   :fontawesome-brands-google:{ .lg style="color:#4285F4" } **Google Cloud**
+
+    ---
+
+    Teenuste võrdlus ja Google Skillsi laborid ajutises projektis.
+
+    [:octicons-arrow-right-24: Kolm pilve kõrvuti](kolm-pilve.md)
+
+</div>
+
+Kursuse fookus on teenustel ja nende haldamisel: mida valida, kuidas seadistada turvaliselt, kuidas jälgida, varundada ja kulu kontrolli all hoida. Need on asjad, mida süsteemiadministraator pilves igapäevaselt teeb.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 415" role="img" aria-label="Tüüpiline veebirakendus AWS-is: DNS, koormusjaotur, kaks veebiserverit eri tsoonides, andmebaas, failid S3-s ja jälgimine, kõik VPC sees turvagruppidega" xmlns="http://www.w3.org/2000/svg">
@@ -31,7 +59,7 @@ DevOps Lite kursusel automatiseerisid oma virtuaalmasinaid Ansible'i, konteineri
 
 ## Kellele
 
-Kursus on ITS-25 rühmale pärast DevOps Lite'i. Eeldame, et oskad Linuxi käsurida, SSH-d ja Giti ning tead, mis on virtuaalmasin. Ansible'i, konteinerite ja GitHub Actionsi kogemus tuleb kasuks K5-s, aga pole kohustuslik. Pilvekogemust pole vaja.
+Kursus sobib süsteemiadministraatorile ja IT-tugiisikule, kes oskab Linuxi käsurida, SSH-d ja Giti ning teab, mis on virtuaalmasin. Pilvekogemust pole vaja. Ansible'i, konteinerite ja GitHub Actionsi kogemus tuleb kasuks K5-s, aga pole kohustuslik.
 
 ??? abstract "Kursuse õpiväljundid"
     Kursuse lõpuks oskad:

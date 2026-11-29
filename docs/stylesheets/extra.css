@@ -83,3 +83,24 @@
   width: 100%;
   display: block;
 }
+
+/* Laiem sisu suurel ekraanil: joonised ja tabelid on suuremad */
+.md-grid { max-width: 1440px; }
+.md-typeset figure.lx { max-width: 100% !important; }
+
+/* Pakkujate kaardid avalehel */
+.pakkuja { font-weight: 700; }
+.pakkuja .twemoji, .pakkuja svg { height: 1.4em; vertical-align: -.3em; }
+
+/* Printimine: ainult sisu, plokid lahti, joonis ei katke lehe vahel */
+@media print {
+  .md-header, .md-tabs, .md-sidebar, .md-footer, .md-source, .md-content__button,
+  .headerlink { display: none !important; }
+  .md-main__inner { margin: 0; }
+  .md-content { max-width: 100%; margin: 0 !important; }
+  .md-typeset { font-size: 10pt; }
+  .md-typeset abbr { text-decoration: none; border: 0; }
+  .md-typeset figure, .md-typeset table, .md-typeset details { break-inside: avoid; }
+  .md-typeset h2, .md-typeset h3 { break-after: avoid; }
+  .md-typeset a { color: inherit; }
+}

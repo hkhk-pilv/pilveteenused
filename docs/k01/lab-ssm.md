@@ -112,7 +112,7 @@ Masinas töötav SSM Agent märkab rolli mõne minuti jooksul. Kui pärast 5 min
 
 ### 1.3 Terminal brauseris
 
-Vali masin, vajuta **Connect**, vahelehel **Session Manager** vajuta **Connect**. Avaneb Linuxi terminal brauseris. See on sama terminal nagu DevOps Lite'i masinates, ainult SSH-d pole vaja.
+Vali masin, vajuta **Connect**, vahelehel **Session Manager** vajuta **Connect**. Avaneb Linuxi terminal brauseris. See on sama Linuxi terminal nagu SSH-ga, ainult võtit ja avatud porti pole vaja.
 
 Vaata kõigepealt, kes sa oled ja mis masinas töötab:
 

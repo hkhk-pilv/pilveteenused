@@ -104,6 +104,9 @@ nav:
     - Praktikum: k06/lab.md
     - Kodutöö: k06/kodutoo.md
 
+extra_javascript:
+- javascripts/print.js
+
 extra_css:
 - stylesheets/extra.css
 
@@ -127,6 +130,9 @@ markdown_extensions:
     line_spans: __span
     pygments_lang_class: true
 - pymdownx.inlinehilite
+- pymdownx.emoji:
+    emoji_index: !!python/name:material.extensions.emoji.twemoji
+    emoji_generator: !!python/name:material.extensions.emoji.to_svg
 - pymdownx.keys
 - pymdownx.mark
 - pymdownx.smartsymbols

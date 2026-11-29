@@ -8,7 +8,7 @@ tags:
 
 Töökohas küsitakse süsteemiadministraatorilt sageli: kas kolime oma serverid pilve, mis see maksab ja kas see on turvaline? Vastamiseks tuleb teada, mis pilv on, mille eest seal makstakse ja mille eest vastutab pakkuja. Selle loengu järel oskad seda selgitada.
 
-DevOps Lite kursusel töötasid kooli Proxmoxi virtuaalmasinates, mille keegi oli enne sinu jaoks valmis teinud. Pilves teed masina ise mõne minutiga, maksad ainult töötatud aja eest ja kustutad selle, kui seda enam vaja ei ole. Täna vaatad, mis teeb teenusest pilve, mille poolest pilv erineb oma serveriruumist ja kes on kolm suurt pakkujat.
+Kooli või ettevõtte serveriruumis teeb virtuaalmasina tavaliselt administraator ja sina saad selle valmis kujul. Pilves teed masina ise mõne minutiga, maksad ainult töötatud aja eest ja kustutad selle, kui seda enam vaja ei ole. Täna vaatad, mis teeb teenusest pilve, mille poolest pilv erineb oma serveriruumist ja kes on kolm suurt pakkujat.
 
 ??? abstract "Õpiväljundid"
     Pärast loengut ja praktikumi oskad:
@@ -669,7 +669,7 @@ Teine tüüpiline kasutus on töö, mis tuleb teha siis, kui midagi juhtub. Süs
     | Kui päringuid pole | maksab edasi | maksab, kui konteiner töötab | ei maksa |
     | Järsk koormus | lisa masinaid (Auto Scaling) | lisa konteinereid | AWS käivitab ise rohkem koopiaid |
     | Esimese päringu viivitus | ei ole | ei ole | külmkäivitus, kuni sekund |
-    | Sobib | vana tarkvara, pidev koormus, erinõuded | veebirakendus, API, DevOps Lite rakendus | sündmused, automaatika, kõikuv koormus |
+    | Sobib | vana tarkvara, pidev koormus, erinõuded | veebirakendus, API | sündmused, automaatika, kõikuv koormus |
     | Azure | Virtual Machines | Container Apps | Functions |
     | Google Cloud | Compute Engine | Cloud Run | Cloud Run functions |
 

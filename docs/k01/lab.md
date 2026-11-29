@@ -226,7 +226,7 @@ Silt (tag) on võti ja väärtus, mille paned ressursile. Siltide järgi leiad r
 
 Vali `veeb-1`, vaheleht **Tags → Manage tags** ja lisa:
 
-- `Kursus` = `ITS-25`
+- `Kursus` = `pilveteenused`
 - `Keskkond` = `test`
 - `Omanik` = sinu kasutajanimi
 
