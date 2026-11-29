@@ -8,7 +8,7 @@ tags:
 
 # Loeng: EC2 lähemalt, IAM-roll ja Session Manager
 
-Esimeses praktikumis tegid veebiserveri konsoolis ja AWS CLI-ga. Masinasse sisse ei saanud, sest SSH-võtit ega avatud porti 22 ei olnud. Täna saad masinasse sisse ilma SSH-ta: masin saab IAM-rolli kaudu õiguse ühenduda AWS Systems Manageriga ja sina avad terminali brauserist või CloudShellist.
+Esimeses praktikumis tegid veebiserveri konsoolis. Masinasse sisse ei saanud, sest SSH-võtit ega avatud porti 22 ei olnud. Täna saad masinasse sisse ilma SSH-ta: masin saab IAM-rolli kaudu õiguse ühenduda AWS Systems Manageriga ja sina avad terminali brauserist või CloudShellist.
 
 ??? abstract "Õpiväljundid"
     Pärast loengut ja praktikumi oskad:
