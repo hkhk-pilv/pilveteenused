@@ -34,7 +34,7 @@
 | Töö | Tunde |
 |---|---|
 | Microsoft Learn: Azure Fundamentals | 4 |
-| ja Intune'i alused sertifikaadi MD-102 õppematerjalist ([Microsoft 365 Endpoint Administrator](https://learn.microsoft.com/credentials/certifications/modern-desktop/)) | 3 |
+| Microsoft Learn: Intune'i alused sertifikaadi MD-102 õppematerjalist ([Microsoft 365 Endpoint Administrator](https://learn.microsoft.com/credentials/certifications/modern-desktop/)) | 3 |
 | Praktikumi lõpetamine | 2 |
-| Kodutöö: uue töötaja töökoha juhend, mis kasutaja, grupi, litsentsi ja seadme reegliga peab olema | 2 |
+| Kodutöö: sama veebiserver Azure CLI (`az`) käskudega Cloud Shellis | 2 |
 | Loengu lugemine | 2 |
