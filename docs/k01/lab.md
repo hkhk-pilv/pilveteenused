@@ -116,23 +116,57 @@ Masina teed konsoolis. Nii näed kõiki valikuid, millest masin koosneb. Sama ma
 
 ### 3.1 Masina skript
 
-**User data** on skript, mille masin käivitab esimesel käivitusel. Selle skriptiga paigaldab masin nginx'i ja kirjutab avalehe. Masina ID ja tsooni küsib user data skript masina enda metaandmete teenusest aadressil `169.254.169.254`, mis on kättesaadav ainult masina seest.
+Kogu masina teed konsoolis hiirega. Ainus tekst, mida kuhugi kleebid, on lühike skript, mille annad masinale loomisel kaasa (samm 3.2, väli **User data**). Masin käivitab selle ise esimesel käivitusel ja paigaldab veebiserveri. Skripti ei pea ise kirjutama: kopeeri see allolevast plokist.
 
-??? example "Skript: kopeeri see"
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 222" role="img" aria-label="User data skripti kuus sammu: masin käivitub, cloud-init loeb skripti, paigaldab nginxi, küsib metaandmete teenusest ID ja tsooni, kirjutab lehe ja käivitab nginxi" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="15" width="205" height="62" rx="6"/><text class="b" x="112.5" y="43.0" text-anchor="middle">1 · Masin käivitub</text><text class="s" x="112.5" y="59.0" text-anchor="middle">esimest korda</text>
+<line class="a" x1="215" y1="46" x2="236" y2="46" marker-end="url(#lxa)"/>
+<rect class="hi" x="238" y="15" width="205" height="62" rx="6"/><text class="b" x="340.5" y="43.0" text-anchor="middle">2 · cloud-init</text><text class="s" x="340.5" y="59.0" text-anchor="middle">loeb user data skripti</text>
+<line class="a" x1="443" y1="46" x2="464" y2="46" marker-end="url(#lxa)"/>
+<rect class="box" x="466" y="15" width="205" height="62" rx="6"/><text class="b" x="568.5" y="43.0" text-anchor="middle">3 · dnf install nginx</text><text class="s" x="568.5" y="59.0" text-anchor="middle">paigaldab veebiserveri</text>
+<rect class="hi" x="10" y="110" width="205" height="62" rx="6"/><text class="b" x="112.5" y="138.0" text-anchor="middle">4 · küsib 169.254.169.254</text><text class="s" x="112.5" y="154.0" text-anchor="middle">masina ID ja tsoon</text>
+<line class="a" x1="215" y1="141" x2="236" y2="141" marker-end="url(#lxa)"/>
+<rect class="box" x="238" y="110" width="205" height="62" rx="6"/><text class="b" x="340.5" y="138.0" text-anchor="middle">5 · kirjutab index.html</text><text class="s" x="340.5" y="154.0" text-anchor="middle">lehe tekst</text>
+<line class="a" x1="443" y1="141" x2="464" y2="141" marker-end="url(#lxa)"/>
+<rect class="ok" x="466" y="110" width="205" height="62" rx="6"/><text class="b" x="568.5" y="138.0" text-anchor="middle">6 · käivitab nginx</text><text class="s" x="568.5" y="154.0" text-anchor="middle">leht on üleval</text>
+<path class="a" d="M 571 77 v 12 h -458 v 18" marker-end="url(#lxa)"/>
+<text class="s" x="345" y="210" text-anchor="middle">Kõik see juhtub ilma, et keegi masinasse sisse logiks. Kokku umbes üks minut.</text>
+</svg>
+<figcaption>Joonis 3.1. Mis juhtub masina esimesel käivitusel (Talvik, 2026).</figcaption>
+</figure>
+
+??? example "Skript ja selgitus rida-realt"
     ```bash
     #!/bin/bash
-    dnf install -y nginx
-    TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
-    AZ=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/placement/availability-zone)
-    ID=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)
+    dnf install -y nginx # (1)!
+    TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300") # (2)!
+    AZ=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/placement/availability-zone) # (3)!
+    ID=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id) # (4)!
     cat > /usr/share/nginx/html/index.html <<EOF
     <h1>Tere pilvest!</h1>
     <p>Masin $ID, tsoon $AZ.</p>
     EOF
-    systemctl enable --now nginx
+    systemctl enable --now nginx # (5)!
     ```
 
-Amazon Linux 2023 kasutab paketihaldurit `dnf` nagu AlmaLinux, seega on käsud tuttavad. Esimene `curl` küsib metaandmete teenuselt lühiajalise võtme ja järgmised kasutavad seda. Seda nõuab metaandmete teenuse versioon 2 ([IMDSv2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html)).
+    1. Paigaldab veebiserveri nginx. Amazon Linux kasutab paketihaldurit `dnf` nagu AlmaLinux.
+    2. Küsib metaandmete teenuselt ajutise võtme, mis kehtib 300 sekundit. Ilma võtmeta teenus ei vasta, see kaitseb masinat ([IMDSv2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html)).
+    3. Küsib võtmega masina tsooni, näiteks `eu-north-1b`, ja paneb selle muutujasse `AZ`.
+    4. Küsib võtmega masina ID, näiteks `i-0abc…`, ja paneb selle muutujasse `ID`.
+    5. Käivitab nginxi kohe ja lülitab sisse ka järgmisteks käivitusteks.
+
+    Read `cat > … <<EOF` kuni `EOF` kirjutavad lehe faili `index.html`. Muutujate `$ID` ja `$AZ` asemele tulevad masina andmed.
+
+Masin küsib oma ID ja tsooni AWS-i **metaandmete teenusest** aadressil `169.254.169.254`. See aadress vastab ainult masina seest ja annab infot masina enda kohta.
+
+??? question "Kontrolli ennast"
+    Mitu korda masin selle skripti käivitab, kui seiskad ja käivitad masina kolm korda?
+
+    ??? success "Vastus"
+        Üks kord, ainult esimesel käivitusel. nginx töötab ka hiljem, sest viimane rida lülitas selle sisse käsuga `systemctl enable`.
 
 ### 3.2 Masina loomine
 
@@ -186,7 +220,7 @@ Ava **EC2**, vasakult **Instances**, ja vajuta **Launch instance**. Täida välj
 <rect x="280" y="340" width="155" height="34" rx="6" fill="#ec7211"/>
 <text x="357" y="362" text-anchor="middle" style="font-size:14px;fill:#fff;font-weight:700">Launch instance</text>
 </svg>
-<figcaption>Joonis 3.1. Launch instance vorm: mida kuhu kirjutad (Talvik, 2026).</figcaption>
+<figcaption>Joonis 3.2. Launch instance vorm: mida kuhu kirjutad (Talvik, 2026).</figcaption>
 </figure>
 
 Vajuta **Launch instance**. Juhend piltidega on AWS-i dokumentatsioonis: [EC2 masina käivitamine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html).
