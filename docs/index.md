@@ -4,6 +4,31 @@ Kursus tutvustab kolme suurimat avaliku pilve pakkujat: Amazon Web Services (AWS
 
 DevOps Lite kursusel automatiseerisid oma virtuaalmasinaid Ansible'i, konteinerite ja GitHub Actionsiga. Siin kasutad samu oskusi pilves. Fookus on teenustel ja nende haldamisel: mida valida, kuidas seadistada turvaliselt, kuidas jälgida, varundada ja kulu kontrolli all hoida. Need on asjad, mida süsteemiadministraator pilves igapäevaselt teeb.
 
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 415" role="img" aria-label="Tüüpiline veebirakendus AWS-is: DNS, koormusjaotur, kaks veebiserverit eri tsoonides, andmebaas, failid S3-s ja jälgimine, kõik VPC sees turvagruppidega" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="255" y="10" width="180" height="44" rx="6"/><text class="b" x="345.0" y="29.0" text-anchor="middle">Kasutaja</text><text class="s" x="345.0" y="45.0" text-anchor="middle">brauser</text>
+<line class="a" x1="345" y1="54" x2="345" y2="72" marker-end="url(#lxa)"/>
+<rect class="box" x="235" y="74" width="220" height="44" rx="6"/><text class="b" x="345.0" y="93.0" text-anchor="middle">DNS · Route 53</text><text class="s" x="345.0" y="109.0" text-anchor="middle">nimi → aadress</text>
+<line class="a" x1="345" y1="118" x2="345" y2="136" marker-end="url(#lxa)"/>
+<rect class="hi" x="215" y="138" width="260" height="44" rx="6"/><text class="b" x="345.0" y="157.0" text-anchor="middle">Koormusjaotur · ELB</text><text class="s" x="345.0" y="173.0" text-anchor="middle">jagab päringud</text>
+<rect class="box" x="20" y="200" width="650" height="120" rx="8" style="fill:none;stroke-dasharray:5 4"/>
+<text class="s" x="32" y="218" text-anchor="start">VPC · turvagrupp ehk tulemüür iga osa ümber</text>
+<line class="a" x1="300" y1="182" x2="190" y2="232" marker-end="url(#lxa)"/>
+<line class="a" x1="390" y1="182" x2="500" y2="232" marker-end="url(#lxa)"/>
+<rect class="ok" x="110" y="232" width="170" height="44" rx="6"/><text class="b" x="195.0" y="251.0" text-anchor="middle">EC2 · tsoon a</text><text class="s" x="195.0" y="267.0" text-anchor="middle">veebiserver</text>
+<rect class="ok" x="410" y="232" width="170" height="44" rx="6"/><text class="b" x="495.0" y="251.0" text-anchor="middle">EC2 · tsoon b</text><text class="s" x="495.0" y="267.0" text-anchor="middle">veebiserver</text>
+<line class="a" x1="195" y1="276" x2="300" y2="334" marker-end="url(#lxa)"/>
+<line class="a" x1="495" y1="276" x2="390" y2="334" marker-end="url(#lxa)"/>
+<rect class="box" x="235" y="336" width="220" height="44" rx="6"/><text class="b" x="345.0" y="355.0" text-anchor="middle">Andmebaas · RDS</text><text class="s" x="345.0" y="371.0" text-anchor="middle">privaatne alamvõrk</text>
+<rect class="box" x="20" y="336" width="170" height="44" rx="6"/><text class="b" x="105.0" y="355.0" text-anchor="middle">Failid · S3</text><text class="s" x="105.0" y="371.0" text-anchor="middle">pildid, varukoopiad</text>
+<rect class="box" x="500" y="336" width="170" height="44" rx="6"/><text class="b" x="585.0" y="355.0" text-anchor="middle">CloudWatch</text><text class="s" x="585.0" y="371.0" text-anchor="middle">mõõdikud, logid, alarm</text>
+<text class="s" x="345" y="405" text-anchor="middle">Kursuse jooksul ehitad selle osade kaupa: K1 masin ja tulemüür, K2 andmed, K3 võrk ja jaotur.</text>
+</svg>
+<figcaption>Joonis 1. Veebirakendus, mille kursuse jooksul ehitad (Talvik, 2026).</figcaption>
+</figure>
+
 ## Kellele
 
 Kursus on ITS-25 rühmale pärast DevOps Lite'i. Eeldame, et oskad Linuxi käsurida, SSH-d ja Giti ning tead, mis on virtuaalmasin. Ansible'i, konteinerite ja GitHub Actionsi kogemus tuleb kasuks K5-s, aga pole kohustuslik. Pilvekogemust pole vaja.
@@ -11,16 +36,42 @@ Kursus on ITS-25 rühmale pärast DevOps Lite'i. Eeldame, et oskad Linuxi käsur
 ??? abstract "Kursuse õpiväljundid"
     Kursuse lõpuks oskad:
 
-    - selgitada pilvandmetöötluse mõisteid, teenusemudeleid (IaaS, PaaS, SaaS) ja jagatud vastutuse mudelit;
-    - valida ülesande jaoks sobiva arvutus-, salvestus-, andmebaasi- ja võrguteenuse ning põhjendada valikut;
-    - luua ja hallata pilveressursse konsoolis, käsureal ja koodina ning koristada need pärast tööd;
-    - seadistada ligipääsu ja turvalisuse põhiasjad: IAM-rollid, vähim õigus, saladused, võrgu reeglid, logid;
-    - jälgida teenuseid, varundada andmeid ja plaanida taastet;
-    - hinnata kulu ja võrrelda AWS-i, Azure'i ja Google Cloudi teenuseid.
+    1. selgitad näite varal, mille eest vastutab pakkuja ja mille eest klient IaaS-, PaaS- ja SaaS-teenuse puhul;
+    2. põhjendad etteantud rakenduse jaoks arvutus-, salvestus-, andmebaasi- ja võrguteenuse valikut;
+    3. lood AWS-is töötava veebirakenduse taristu, mis kasutab kahte käideldavustsooni;
+    4. seadistad ressurssidele ligipääsu vähima õiguse põhimõttel IAM-rollide ja turvagruppidega;
+    5. taastad rakenduse andmed varukoopiast ja mõõdad taasteaega;
+    6. võrdled sama rakenduse kuukulu AWS-is, Azure'is ja Google Cloudis hinnakalkulaatoriga.
 
 ## Teemad kohtumiste kaupa
 
 Kursuse jooksul ehitad ühe veebirakenduse taristu ja haldad seda kolmel viisil, nagu töökohas tavaliselt juhtub. Kõigepealt teed kõik käsitsi konsoolis, et näha, millest rakendus koosneb (K1–K3). K4-s ehitad sama rakenduse Azure'is ja näed, mis on teistsugune. K5-s haldad AWS-i taristut käsurealt ja Systems Manageriga ning impordid selle OpenTofu koodi. Edasi muudad seda ainult koodiga (K5–K6).
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 152" role="img" aria-label="Kursuse rada: K1 kuni K3 ehitad veebirakenduse konsoolis, K4 võrdled Azureiga, K5 ja K6 haldad seda koodiga ja opereerid" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="ok" x="10" y="40" width="102" height="62" rx="6"/><text class="b" x="61.0" y="68.0" text-anchor="middle">K1 · Pilv ja server</text><text class="s" x="61.0" y="84.0" text-anchor="middle">konsool</text>
+<line class="a" x1="112" y1="71" x2="121" y2="71" marker-end="url(#lxa)"/>
+<rect class="ok" x="123" y="40" width="102" height="62" rx="6"/><text class="b" x="174.0" y="68.0" text-anchor="middle">K2 · Andmed</text><text class="s" x="174.0" y="84.0" text-anchor="middle">konsool</text>
+<line class="a" x1="225" y1="71" x2="234" y2="71" marker-end="url(#lxa)"/>
+<rect class="ok" x="236" y="40" width="102" height="62" rx="6"/><text class="b" x="287.0" y="68.0" text-anchor="middle">K3 · Võrk</text><text class="s" x="287.0" y="84.0" text-anchor="middle">konsool</text>
+<line class="a" x1="338" y1="71" x2="347" y2="71" marker-end="url(#lxa)"/>
+<rect class="hi" x="349" y="40" width="102" height="62" rx="6"/><text class="b" x="400.0" y="68.0" text-anchor="middle">K4 · Azure</text><text class="s" x="400.0" y="84.0" text-anchor="middle">teine pilv</text>
+<line class="a" x1="451" y1="71" x2="460" y2="71" marker-end="url(#lxa)"/>
+<rect class="bad" x="462" y="40" width="102" height="62" rx="6"/><text class="b" x="513.0" y="68.0" text-anchor="middle">K5 · CLI ja kood</text><text class="s" x="513.0" y="84.0" text-anchor="middle">OpenTofu</text>
+<line class="a" x1="564" y1="71" x2="573" y2="71" marker-end="url(#lxa)"/>
+<rect class="bad" x="575" y="40" width="102" height="62" rx="6"/><text class="b" x="626.0" y="68.0" text-anchor="middle">K6 · Opereerimine</text><text class="s" x="626.0" y="84.0" text-anchor="middle">kulu, valik</text>
+<line class="a" x1="10" y1="122" x2="337" y2="122"/>
+<text class="s" x="173" y="140" text-anchor="middle">1 · ehitad käsitsi, hiirega</text>
+<line class="a d" x1="349" y1="122" x2="450" y2="122"/>
+<text class="s" x="400" y="140" text-anchor="middle">2 · võrdled</text>
+<line class="a" x1="462" y1="122" x2="676" y2="122"/>
+<text class="s" x="569" y="140" text-anchor="middle">3 · haldad koodiga</text>
+<text class="b" x="345" y="22" text-anchor="middle">Üks veebirakendus läbi kogu kursuse</text>
+</svg>
+<figcaption>Joonis 2. Kursuse rada (Talvik, 2026).</figcaption>
+</figure>
 
 Kursuse maht on 4 EKAP ehk 104 tundi: 24 tundi kontaktõpet (6 kohtumist, igaüks 4 akadeemilist tundi ehk 180 minutit) ja 80 tundi iseseisvat tööd.
 
@@ -60,10 +111,10 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 **Iseseisev töö, 13 h.** Praktikum 2 lõpetamine (2 h). Loengu osad 4–7 lugemine (3 h). Joonis oma kontost (1 h). AWS Cloud Practitioner Essentials moodulid 1–3 (4 h). Google Skillsi labor Compute Engine'iga ja Microsoft Learni pilve põhimõistete moodul (2 h). Konto ülevaatus: MFA, kuluhoiatus, kustutamata ressursid (1 h).
 
 ??? abstract "Õpiväljundid"
-    - selgitad pilve omadusi, teenusemudeleid ja jagatud vastutust;
-    - nimetad veebirakenduse osad pilves ja nende ülesande;
-    - lood konsoolis masina, turvagrupi ja IAM-rolli ning avad terminali Session Manageriga;
-    - selgitad, mille eest maksad töötava ja seisatud masina puhul.
+    - selgitad joonise põhjal, mille eest vastutab pakkuja ja mille eest klient EC2 masina puhul;
+    - lood konsoolis EC2 masina, mille turvagrupp lubab sisse ainult pordi 80;
+    - ühendud masinaga Session Manageriga ilma SSH-võtme ja avatud pordita 22;
+    - arvutad, mis maksab sama masina puhul, kui see töötab, seisab või on kustutatud.
 
 ### K2 · Salvestus, andmebaasid ja saladused
 
@@ -74,10 +125,10 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 **Iseseisev töö, 13 h.** Praktikumi lõpetamine (2 h). Loengu lugemine ning Azure'i ja Google Cloudi salvestuse vasted (3 h). Kodutöö: varundusskript, mis laadib logid S3-sse, ja elutsükli reegel (4 h). Cloud Practitioner Essentials moodulid 4–5 (4 h).
 
 ??? abstract "Õpiväljundid"
-    - valid andmete jaoks sobiva salvestusviisi ja andmebaasi;
-    - seadistad S3 ämbri versioonid, elutsükli ja ligipääsu;
-    - lood hallatud andmebaasi ja ühendad rakenduse ilma parooli koodi panemata;
-    - taastad kustutatud faili ja selgitad andmebaasi varundust.
+    - põhjendad etteantud andmete jaoks valikut S3, EBS ja RDS vahel;
+    - taastad S3 versioonide abil kustutatud faili;
+    - ühendad rakenduse RDS-i andmebaasiga nii, et parool on Parameter Store'is, mitte koodis;
+    - taastad andmebaasi varasemasse ajapunkti.
 
 ### K3 · Võrk ja kõrge käideldavus
 
@@ -88,10 +139,10 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 **Iseseisev töö, 13 h.** Praktikumi lõpetamine (2 h). Loengu lugemine ning Azure'i ja Google Cloudi võrgu vasted (3 h). Kodutöö: võrgu joonis ja turvagruppide tabel K3 rakendusele (3 h). Google Skillsi labor VPC võrguga (2 h). Cloud Practitioner Essentials moodulid 6–7 (3 h).
 
 ??? abstract "Õpiväljundid"
-    - joonistad ja selgitad kahe tsooniga võrgu avaliku ja privaatse osaga;
-    - lood VPC ja turvagrupid, kus andmebaas ei ole internetist kättesaadav;
-    - seadistad koormusjaoturi ja tervisekontrolli;
-    - selgitad, kuidas rakendus jääb tööle, kui üks tsoon ei tööta.
+    - joonistad kahe tsooniga VPC, kus andmebaas on privaatses alamvõrgus;
+    - lood turvagrupid, mis lubavad andmebaasi ühendusi ainult veebiserveritelt;
+    - seadistad koormusjaoturi, mis jätab katkise serveri tervisekontrolliga välja;
+    - demonstreerid, et leht töötab edasi, kui üks server peatatakse.
 
 ### K4 · Azure
 
@@ -102,10 +153,10 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 **Iseseisev töö, 13 h.** Microsoft Learni õpitee [Azure Fundamentals: Describe Azure architecture and services](https://learn.microsoft.com/training/paths/azure-fundamentals-describe-azure-architecture-services/) (6 h). Praktikumi lõpetamine (2 h). Kodutöö: sama veebiserver Azure CLI (`az`) käskudega (3 h). Hübriidpilve ja Microsoft 365 lugemine (2 h).
 
 ??? abstract "Õpiväljundid"
-    - selgitad Azure'i tenanti, tellimuse ja ressursirühma rolli ning võrdled neid AWS-i kontoga;
-    - lood Azure'is virtuaalvõrgu, turvareeglid ja veebiserveri ning kustutad need ressursirühmaga;
-    - võrdled IaaS-i (VM) ja PaaS-i (App Service) lahendust Azure'is;
-    - selgitad, kuidas Active Directory, Entra ID, Intune ja Azure Arc ühendavad serveriruumi ja pilve.
+    - võrdled tabelis Azure'i tenanti, tellimust ja ressursirühma AWS-i konto ja siltidega;
+    - lood Azure'is veebiserveri, mille NSG lubab sisse ainult pordi 80;
+    - põhjendad etteantud rakenduse jaoks valikut Azure VM-i ja App Service'i vahel;
+    - selgitad joonise põhjal, kuidas töötaja konto jõuab Active Directoryst Microsoft 365-sse ja Azure'i.
 
 ### K5 · Haldus käsurealt ja taristu koodina
 
@@ -116,10 +167,10 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 **Iseseisev töö, 14 h.** Praktikumi lõpetamine: GitHub Actions teeb pull requestis plaani ja `main` harus rakendab, ilma püsiva võtmeta (4 h). Kodutöö: K4 Azure'i veebiserver OpenTofu koodina (`azurerm`), `tofu validate` õnnestub (3 h). Lambda, mis õhtul peatab masinad sildiga `Keskkond=test` (2 h). Cloud Practitioner Essentials ülejäänud moodulid (3 h). Loengu lugemine (2 h).
 
 ??? abstract "Õpiväljundid"
-    - leiad ja muudad ressursse AWS CLI-ga ja käivitad käsu mitmes masinas korraga ilma SSH-ta;
-    - impordid käsitsi loodud ressursid OpenTofu koodi ja oleku;
-    - muudad taristut koodiga, loed `tofu plan` väljundit ning leiad triivi;
-    - seadistad koodi tarne GitHub Actionsist AWS-i ajutiste õigustega.
+    - käivitad Run Commandiga käsu kõigis sildiga masinates korraga;
+    - impordid käsitsi loodud ressursid OpenTofu olekusse, kuni `tofu plan` ei näita muudatusi;
+    - leiad `tofu plan` väljundist käsitsi tehtud muudatuse (triivi);
+    - seadistad GitHub Actionsi tarne AWS-i ilma püsiva pääsuvõtmeta.
 
 ### K6 · Opereerimine, kulu ja pakkuja valik
 
@@ -130,10 +181,10 @@ Kohtumiste vahel on 2–4 nädalat. Iga teema juures vaatad, kuidas sama asi on 
 **Iseseisev töö, 14 h.** Lõpuülesanne (6 h). Sertifikaadi proovieksam ja kordamine: Cloud Practitioner, AZ-900 või Cloud Digital Leader (6 h). Konto koristus ja kontroll, et midagi ei maksa (1 h). Eneseanalüüs (1 h).
 
 ??? abstract "Õpiväljundid"
-    - seadistad mõõdikud, logid ja alarmi ning leiad logidest vea põhjuse;
-    - taastad rakenduse koodist ja varukoopiast ning mõõdad taasteaega;
-    - arvutad rakenduse kuukulu kolmes pilves ja leiad kokkuhoiu võimalused;
-    - põhjendad pakkuja valikut tehniliste ja mittetehniliste kriteeriumide järgi.
+    - seadistad CloudWatchi alarmi, mis saadab e-kirja, kui leht ei vasta;
+    - leiad logidest etteantud vea põhjuse;
+    - taastad rakenduse teises regioonis koodist ja varukoopiast;
+    - põhjendad pakkuja valikut vähemalt kolme kriteeriumi järgi.
 
 ## Lõpuülesanne
 
