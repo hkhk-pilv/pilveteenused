@@ -86,7 +86,8 @@
 
 /* Laiem sisu suurel ekraanil: joonised ja tabelid on suuremad */
 .md-grid { max-width: 1440px; }
-.md-typeset figure.lx { max-width: 100% !important; }
+/* Joonis ei ole üle kogu ekraani: kuni 720 px, keskel. Pool laiust oleks liiga väike kiri. */
+.md-typeset figure.lx { max-width: 720px !important; margin-left: auto !important; margin-right: auto !important; }
 
 /* Pakkujate kaardid avalehel */
 .pakkuja { font-weight: 700; }
