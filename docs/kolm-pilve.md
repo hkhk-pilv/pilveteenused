@@ -20,10 +20,10 @@ Praktikumid on AWS-is, aga töökohas võib ees olla Azure või Google Cloud. P�
     | Konsool | AWS Management Console | Azure Portal | Google Cloud Console |
     | Käsurida | `aws` | `az`, PowerShell | `gcloud` |
     | Brauseri terminal | CloudShell | Cloud Shell | Cloud Shell |
-    | Tasuta algus | Free plan: krediit ja 6 kuud, kaarti enamasti ei küsita | krediit 30 päevaks ja osa teenuseid 12 kuud, kaart on vaja | krediit 90 päevaks, kaart on vaja |
+    | Tasuta algus | Free plan: krediit ja 6 kuud, kaarti enamasti ei küsita | krediit 30 päevaks ja osa teenuseid 12 kuud, kaart on vaja | krediit 90 päevaks, kaart on vaja; ka igavesti tasuta teenused (Free Tier) vajavad arveldusvahendiga kontot |
     | Algtaseme sertifikaat | AWS Certified Cloud Practitioner | Azure Fundamentals (AZ-900) | Cloud Digital Leader |
 
-    Tingimused muutuvad. Vaata enne kasutamist: [AWS Free Tier](https://aws.amazon.com/free/), [Azure free account](https://azure.microsoft.com/free/), [Google Cloud Free Program](https://cloud.google.com/free).
+    Tingimused muutuvad. Vaata enne kasutamist: [AWS Free Tier](https://aws.amazon.com/free/), [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account) (kaardi nõue KKK punktis 11), [Google Cloud Free Trial ja Free Tier](https://docs.cloud.google.com/free/docs/free-cloud-features) (kaardi nõue lõigus „What to expect at Free Trial signup“).
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 300" role="img" aria-label="Kontode ülesehitus: AWS organisatsioon ja konto, Azure tenant subscription ja resource group, Google organisatsioon kaust ja projekt" xmlns="http://www.w3.org/2000/svg">
