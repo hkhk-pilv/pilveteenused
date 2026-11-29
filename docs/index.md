@@ -16,7 +16,7 @@ Kursus tutvustab kolme suurimat avaliku pilve pakkujat: Amazon Web Services (AWS
 
     ---
 
-    K4 praktikum õpetaja tellimuses, Microsoft 365 ja hübriidpilv.
+    K4: veebiserver Azure'is ning kasutajad, Outlook ja Intune Microsoft 365-s.
 
     [:octicons-arrow-right-24: K4 · Azure](k04/loeng.md)
 
@@ -106,7 +106,7 @@ Kursus on 4 EKAP ehk 104 tundi: kuus kohtumist, igaüks 4 akadeemilist tundi, ja
 | [K1](k01/index.md) | Pilv ja esimene server | EC2 konsoolis, turvagrupp, Session Manager | Cloud Practitioner 1–3, konto joonis | 13 h |
 | [K2](k02/index.md) | Salvestus, andmebaasid ja saladused | S3, RDS, Parameter Store, Lambda | varundusskript | 13 h |
 | [K3](k03/index.md) | Võrk ja kõrge käideldavus | VPC, kaks tsooni, koormusjaotur | võrgu joonis | 13 h |
-| [K4](k04/index.md) | Azure | sama veebiserver Azure'is, App Service | `az` käsud, Azure Fundamentals | 13 h |
+| [K4](k04/index.md) | Azure ja Microsoft 365 | veebiserver Azure'is; uus töötaja Microsoft 365-s, Intune'i reegel | Azure Fundamentals, Intune'i alused | 13 h |
 | [K5](k05/index.md) | Haldus käsurealt ja taristu koodina | CLI, Systems Manager, import OpenTofusse | GitHub Actionsi tarne | 14 h |
 | [K6](k06/index.md) | Opereerimine, kulu ja pakkuja valik | alarmid, taaste teises regioonis | lõpuülesanne, proovieksam | 14 h |
 
