@@ -849,6 +849,17 @@ Andmekeskused kasutavad palju elektrit. Rahvusvahelise Energiaagentuuri hinnangu
 
 Ühelgi kolmest suurest pakkujast ei ole Eestis regiooni, aga Eestis on mitu andmekeskust. Suurim on Greenergy Data Centers Hüürus Tallinna lähedal (pildid ja andmed [ettevõtte lehel](https://www.gdc.ee/)) ([ERR](https://www.err.ee/1610088518/ettevotjad-investeerisid-kumneid-miljoneid-eesti-suurimasse-andmekeskusse)). Sinna paigaldab Nebius 2026. aastal Baltikumi esimese tehisaru arvutuskeskuse, mille võimsus on alguses 22 MW ([ERR](https://www.err.ee/1610108437/eestisse-tuleb-baltikumi-esimene-ai-tehas)). Andmekeskusi on ka sideettevõtetel ja majutusettevõtetel, kes pakuvad kaasasukohta ja virtuaalservereid.
 
+??? note "Tabel 5.2. Andmekeskused Tallinnas ja lähiümbruses"
+    | Ettevõte | Mida pakub | Leht |
+    |---|---|---|
+    | Greenergy Data Centers | kaasmajutus, tehisaru taristu, vedelikjahutus, taastuvenergia | [gdc.ee](https://www.gdc.ee/) |
+    | WaveCom | andmekeskus, serverid, pilv ja majutus | [wavecom.ee](https://www.wavecom.ee/) |
+    | Telia | kaasmajutus ja sideühendused mitmes Tallinna andmekeskuses | [telia.ee](https://www.telia.ee/) |
+    | Levira | kolm andmekeskust, neist kaks Tallinnas | [levira.com](https://levira.com/) |
+    | Elisa, Zone, DataHouse | serverid, pilv ja veebimajutus | [elisa.ee](https://www.elisa.ee/), [zone.ee](https://www.zone.ee/), [datahouse.ee](https://www.datahouse.ee/) |
+
+Andmekeskusi võrreldakse standardite järgi. **Tier I–IV** näitab, kui palju varusüsteeme on: Tier III andmekeskust saab hooldada ilma teenust peatamata ja Tier IV talub ka ühe süsteemi riket ([Uptime Institute](https://uptimeinstitute.com/tiers)). **N+1** või **N+2** tähendab, et vajalikule hulgale seadmetele (N) on lisatud üks või kaks varuseadet. **EN 50600** on Euroopa andmekeskuste standard ja **ISO 27001** infoturbe juhtimise standard. Eesti jahe kliima, taastuvenergia ja head ühendused naaberriikidega teevad Eestist andmekeskustele sobiva koha.
+
 Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioonitehnoloogia Keskus RIT ([riigipilv.ee](https://www.riigipilv.ee/)). See on privaatpilv: andmed on Eestis asuvates andmekeskustes ja teenused on ainult riigile. Eesti tähtsamate andmete varukoopia on Luksemburgis **andmesaatkonnas**. Selle serveritel on saatkonnaga sama puutumatus, nii et Eesti saab riigi töö taastada ka siis, kui Eesti andmekeskused ei tööta ([e-Estonia: data embassy](https://e-estonia.com/service/e-governance/data-embassy/)).
 
 ??? question "Kontrolli ennast"
