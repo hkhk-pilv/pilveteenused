@@ -7,7 +7,7 @@ tags:
 
 # Praktikum: esimene masin konsoolis
 
-Täna teed AWS-i konsoolis brauseris hiirega oma esimese virtuaalmasina `veeb-1`. Ühtegi käsku ei kirjuta. Vaatad, kust masina saab, millest see koosneb, mida see maksab ja mis juhtub, kui seda seisata. Proovid ka teist masinat teises tsoonis ja püsivat IP-aadressi.
+Täna teed AWS-i konsoolis brauseris hiirega oma esimese virtuaalmasina `veeb-1`. Põhiosas ühtegi käsku ei kirjuta. Vaatad, kust masina saab, millest see koosneb, mida see maksab ja mis juhtub, kui seda seisata. Proovid ka teist masinat teises tsoonis ja püsivat IP-aadressi.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 238" role="img" aria-label="Konsoolis hiirega luuakse turvagrupp veeb-sg, masin veeb-1 tsoonis a ja proovimiseks veeb-2 tsoonis b ning Elastic IP" xmlns="http://www.w3.org/2000/svg">
@@ -27,7 +27,7 @@ Täna teed AWS-i konsoolis brauseris hiirega oma esimese virtuaalmasina `veeb-1`
 <text class="s" x="590" y="65" text-anchor="middle">tsoon b</text>
 <rect class="box" x="525" y="75" width="130" height="50" rx="6"/><text class="b" x="590.0" y="97.0" text-anchor="middle">veeb-2</text><text class="s" x="590.0" y="113.0" text-anchor="middle">proovid ja kustutad</text>
 <rect class="box" x="180" y="125" width="150" height="50" rx="6"/><text class="b" x="255.0" y="147.0" text-anchor="middle">Elastic IP</text><text class="s" x="255.0" y="163.0" text-anchor="middle">proovid ja vabastad</text>
-<text class="s" x="345" y="225" text-anchor="middle">Ühtegi käsku ei kirjuta. Järgmises praktikumis avad veeb-1 terminali ja teed sellest veebiserveri.</text>
+<text class="s" x="345" y="225" text-anchor="middle">Käske ei kirjuta. Järgmises praktikumis avad veeb-1 terminali ja teed sellest veebiserveri.</text>
 </svg>
 <figcaption>Joonis 1.1. Mida praktikumis teed (Talvik, 2026).</figcaption>
 </figure>
@@ -45,35 +45,13 @@ Sinu ülesanne:
 
 - teha konto valmis: MFA, IAM-kasutaja `admin`, eelarvehäired ja regioon;
 - leida konsoolist regioonid, tsoonid, masina tüübid ja Free plani jääk;
-- luua konsoolis veebiserver `veeb-1` ja turvagrupp `veeb-sg` ning lisada sildid;
-- jälgida masinat süsteemilogi, olekukontrollide ja mõõdikutega;
-- seisata ja käivitada masin, siduda ja vabastada Elastic IP;
-- teha teises tsoonis sama masin `veeb-2` ja see kustutada;
-- salvestada leht CloudShellis faili `logid/01-leht.txt`;
-- laadida fail `logid/01-leht.txt` oma repositooriumisse.
-
-Faili kontrollib GitHubis automaatkontroll.
-
-??? abstract "Õpiväljundid"
-    1. Seadistad AWS-i konto nii, et igapäevane töö ei käi root-kasutajaga ja kulu on jälgitav.
-    2. Lood konsoolis EC2 masina, mis seadistab end esimesel käivitusel ise.
-    3. Selgitad, mida teevad turvagrupp, user data ja sildid.
-    4. Leiad süsteemilogist ja mõõdikutest, kas masin ja käivitusskript töötavad.
-    5. Selgitad, mis muutub masina seiskamisel ja millal on vaja Elastic IP-d.
-    6. Muudad user data skripti ja lood oma masina teises tsoonis.
-    7. Põhjendad, kas rakendus vajab ühte või mitut tsooni.
-
-Proovi iga samm kõigepealt ise. Lahenduse ja oodatava tulemuse ava vajaduse korral.
-
-Sinu ülesanne:
-
-- teha konto valmis: MFA, IAM-kasutaja `admin`, eelarvehäired ja regioon;
-- leida konsoolist regioonid, tsoonid, masina tüübid ja Free plani jääk;
 - luua masin `veeb-1` ja turvagrupp `veeb-sg` ning lisada sildid;
 - jälgida masinat süsteemilogi, olekukontrollide ja graafikutega;
 - seisata ja käivitada masin, siduda ja vabastada Elastic IP;
 - teha teises tsoonis samasugune masin `veeb-2` ja see kustutada;
-- teha ekraanipilt masinate loendist ja laadida see GitHubi.
+- teha ekraanipilt masinate loendist ja laadida see GitHubi faili `logid/01-masinad.png`.
+
+Esitad ühe faili: ekraanipildi `logid/01-masinad.png`. Automaatkontroll kontrollib, et see on olemas ja on PNG-pilt.
 
 ??? abstract "Õpiväljundid"
     1. Seadistad AWS-i konto nii, et igapäevane töö ei käi root-kasutajaga ja kulu on jälgitav.
@@ -83,7 +61,12 @@ Sinu ülesanne:
     5. Selgitad, mis muutub masina seiskamisel ja millal on vaja Elastic IP-d.
     6. Lood samasuguse masina teises tsoonis ja põhjendad, miks seda tehakse.
 
+Kohtumise õpiväljundid on [K1 kava lehel](index.md).
+
 Proovi iga samm kõigepealt ise. Oodatava tulemuse ava vajaduse korral.
+
+!!! tip "Klassis ja kodus"
+    Klassis teed osad 1–3, 6 ja 7, umbes 60 minutit. Osad 4 ja 5 (jälgimine, seiskamine ja Elastic IP) tee kodus, umbes 30 minutit. Lisaülesanded on vabatahtlikud.
 
 ## Abi ja taastamine
 
@@ -191,7 +174,7 @@ Ava **EC2**, vasakult **Instances**, ja vajuta **Launch instance**. Joonisel 3.1
 - **Application and OS Images**: **Amazon Linux 2023**, vaikimisi valik;
 - **Instance type**: `t3.micro`;
 - **Key pair**: **Proceed without a key pair**. Masinasse saad järgmises praktikumis brauseri kaudu;
-- **Network settings**: vajuta **Edit**. **Auto-assign public IP**: **Enable**. Vali **Create security group**, nimi `veeb-sg`, kirjeldus „Veebiserver“. Eemalda SSH reegel ja lisa reegel **HTTP**, allikas **Anywhere**. Järgmises praktikumis paned masinasse veebiserveri ja siis on port 80 juba lahti;
+- **Network settings**: vajuta **Edit**. **Auto-assign public IP**: **Enable**. Vali **Create security group**, nimi `veeb-sg`, kirjeldus „Veebiserver“. Eemalda SSH reegel ja lisa reegel **HTTP**, allikas **Anywhere**. Õppimiseks sobib see nii, töökohas kasutatakse HTTPS-i (port 443) ja vajadusel piiratakse allikaid. Järgmises praktikumis paned masinasse veebiserveri ja siis on port 80 juba lahti;
 - ülejäänu jäta vaikimisi.
 
 Vajuta **Launch instance**. Juhend piltidega: [EC2 masina käivitamine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html).
@@ -233,7 +216,7 @@ Vali `veeb-1` ja vaata allpool vahelehti **Details**, **Security**, **Networking
 </figure>
 
 ??? success "Oodatav tulemus"
-    ID algab `i-0`, tsoon on näiteks `eu-north-1b`. Avalik IP on internetis nähtav, privaatne IP algab `172.31.` ja on ainult AWS-i võrgus. Turvagrupp lubab sisse ainult porti 80. Ketas on 8 GiB.
+    ID algab `i-0`, tsoon on näiteks `eu-north-1a`. Avalik IP on internetis nähtav, privaatne IP algab `172.31.` ja on ainult AWS-i võrgus. Turvagrupp lubab sisse ainult porti 80. Ketas on 8 GiB.
 
 ??? question "Kontrolli ennast"
     Miks on masinal kaks IP-aadressi?
@@ -494,7 +477,7 @@ Tulemuse näed Classroom 50-s.
 
     ```bash
     curl -s --retry 12 --retry-delay 10 --retry-all-errors "http://$IP" | tee logid/01-leht.txt
-    aws ec2 describe-instances --filters "Name=tag:Name,Values=veeb-*" \
+    aws ec2 describe-instances --filters "Name=tag:Name,Values=veeb-*" "Name=instance-state-name,Values=pending,running,stopping,stopped" \
       --query 'Reservations[].Instances[].[Tags[?Key==`Name`]|[0].Value,InstanceId,State.Name,Placement.AvailabilityZone,PublicIpAddress]' \
       --output table | tee logid/02-masinad.txt
     ```
@@ -508,7 +491,14 @@ Tulemuse näed Classroom 50-s.
         ??? success "Vastus"
             Käsurida. Käsud on kirjas ja neid saab korrata või skripti panna. Konsoolis peaks iga masina jaoks samad väljad uuesti täitma ja eksimise võimalus on iga kord olemas.
 
-    Pärast kustuta masin `veeb-cli` ja selle turvagrupp, `veeb-1` jääb alles.
+    Pärast kustuta masin `veeb-cli` ja selle turvagrupp, `veeb-1` jääb alles. Turvagruppi saab kustutada alles siis, kui masin on kustutatud:
+
+    ```bash
+    source ids.env
+    aws ec2 terminate-instances --instance-ids "$ID" --output text > /dev/null
+    aws ec2 wait instance-terminated --instance-ids "$ID"
+    aws ec2 delete-security-group --group-id "$SG"
+    ```
 
 ??? example "3 · Hind enne masinat"
     Ava [AWS Pricing Calculator](https://calculator.aws/), vali EC2, regioon `eu-north-1`, tüüp `t3.micro` ja kasutus 24 tundi päevas terve kuu. Lisa avalik IPv4-aadress ja 8 GB ketas. Võrdle sama masinaga Azure'i ([kalkulaator](https://azure.microsoft.com/pricing/calculator/), `B1s`) ja Google Cloudis ([kalkulaator](https://cloud.google.com/products/calculator), `e2-micro`) Rootsi või Soome regioonis.

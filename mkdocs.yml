@@ -78,9 +78,9 @@ nav:
   - K1 · Pilv ja esimene server:
     - Kava: k01/index.md
     - Loeng 1 · Mis on pilv: k01/loeng.md
-    - Praktikum 1 · Veebiserver: k01/lab.md
+    - Praktikum 1 · Esimene masin: k01/lab.md
     - Loeng 2 · EC2 ja IAM: k01/loeng-ec2.md
-    - Praktikum 2 · Session Manager: k01/lab-ssm.md
+    - Praktikum 2 · Session Manager ja veebiserver: k01/lab-ssm.md
     - Kodutöö: k01/kodutoo.md
   - K2 · Salvestus, andmebaasid ja saladused:
     - Kava: k02/index.md
