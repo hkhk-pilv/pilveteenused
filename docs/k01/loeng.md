@@ -279,6 +279,55 @@ Konto loomisel tekib **root-kasutaja**, kes saab kontoga teha kõike ja kelle õ
 
 AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptoraha kaevandamiseks. MFA ja eelarvehäired on seepärast esimene asi, mida uuel kontol teed. Täpsed sammud on [AWS-i konto juhendis](../aws-konto.md). Dokumentatsioon: [root-kasutaja parimad tavad](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html), [IAM-i turvasoovitused](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html).
 
+## 8. Veebirakendus pilves
+
+Pilves ei ole veebirakendus üks server. Kasutaja päring läbib mitu teenust ja igaüks teeb oma tööd. Kõik need osad on olemas ka kooli serveriruumis, pilves on need teenused, mida saab mõne minutiga tellida.
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 415" role="img" aria-label="Tüüpiline veebirakendus AWS-is: DNS, koormusjaotur, kaks veebiserverit eri tsoonides, andmebaas, failid S3-s ja jälgimine, kõik VPC sees turvagruppidega" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="255" y="10" width="180" height="44" rx="6"/><text class="b" x="345.0" y="29.0" text-anchor="middle">Kasutaja</text><text class="s" x="345.0" y="45.0" text-anchor="middle">brauser</text>
+<line class="a" x1="345" y1="54" x2="345" y2="72" marker-end="url(#lxa)"/>
+<rect class="box" x="235" y="74" width="220" height="44" rx="6"/><text class="b" x="345.0" y="93.0" text-anchor="middle">DNS · Route 53</text><text class="s" x="345.0" y="109.0" text-anchor="middle">nimi → aadress</text>
+<line class="a" x1="345" y1="118" x2="345" y2="136" marker-end="url(#lxa)"/>
+<rect class="hi" x="215" y="138" width="260" height="44" rx="6"/><text class="b" x="345.0" y="157.0" text-anchor="middle">Koormusjaotur · ELB</text><text class="s" x="345.0" y="173.0" text-anchor="middle">jagab päringud</text>
+<rect class="box" x="20" y="200" width="650" height="120" rx="8" style="fill:none;stroke-dasharray:5 4"/>
+<text class="s" x="32" y="218" text-anchor="start">VPC · turvagrupp ehk tulemüür iga osa ümber</text>
+<line class="a" x1="300" y1="182" x2="190" y2="232" marker-end="url(#lxa)"/>
+<line class="a" x1="390" y1="182" x2="500" y2="232" marker-end="url(#lxa)"/>
+<rect class="ok" x="110" y="232" width="170" height="44" rx="6"/><text class="b" x="195.0" y="251.0" text-anchor="middle">EC2 · tsoon a</text><text class="s" x="195.0" y="267.0" text-anchor="middle">veebiserver</text>
+<rect class="ok" x="410" y="232" width="170" height="44" rx="6"/><text class="b" x="495.0" y="251.0" text-anchor="middle">EC2 · tsoon b</text><text class="s" x="495.0" y="267.0" text-anchor="middle">veebiserver</text>
+<line class="a" x1="195" y1="276" x2="300" y2="334" marker-end="url(#lxa)"/>
+<line class="a" x1="495" y1="276" x2="390" y2="334" marker-end="url(#lxa)"/>
+<rect class="box" x="235" y="336" width="220" height="44" rx="6"/><text class="b" x="345.0" y="355.0" text-anchor="middle">Andmebaas · RDS</text><text class="s" x="345.0" y="371.0" text-anchor="middle">privaatne alamvõrk</text>
+<rect class="box" x="20" y="336" width="170" height="44" rx="6"/><text class="b" x="105.0" y="355.0" text-anchor="middle">Failid · S3</text><text class="s" x="105.0" y="371.0" text-anchor="middle">pildid, varukoopiad</text>
+<rect class="box" x="500" y="336" width="170" height="44" rx="6"/><text class="b" x="585.0" y="355.0" text-anchor="middle">CloudWatch</text><text class="s" x="585.0" y="371.0" text-anchor="middle">mõõdikud, logid, alarm</text>
+<text class="s" x="345" y="405" text-anchor="middle">Kursuse jooksul ehitad selle osade kaupa: K1 masin ja tulemüür, K2 andmed, K3 võrk ja jaotur.</text>
+</svg>
+<figcaption>Joonis 8.1. Veebirakendus AWS-is (Talvik, 2026).</figcaption>
+</figure>
+
+??? note "Tabel 8.1. Veebirakenduse osad"
+    | Osa | AWS-i teenus | Mida teeb | Serveriruumis | Kursuses |
+    |---|---|---|---|---|
+    | DNS | Route 53 | annab nime järgi aadressi | DNS-server | K3 |
+    | Koormusjaotur | Elastic Load Balancing | jagab päringud serverite vahel, jätab katkise serveri välja | HAProxy, nginx | K3 |
+    | Tulemüür | security group, võrgu ACL | lubab ainult vajalikud pordid ja aadressid | firewalld, riistvaraline tulemüür | K1, K3 |
+    | Võrk | VPC, alamvõrgud | eraldab avaliku ja privaatse osa | VLAN-id | K3 |
+    | Veebiserver | EC2, konteiner, Lambda | täidab rakenduse koodi | virtuaalmasin | K1, K4 |
+    | Andmebaas | RDS | hoiab andmeid, varundab ise | PostgreSQL masinas | K2 |
+    | Failid | S3 | hoiab pilte ja varukoopiaid | failiserver | K2 |
+    | Jälgimine | CloudWatch | mõõdikud, logid, alarmid | Prometheus, Zabbix | K6 |
+
+Kaks veebiserverit eri tsoonides tähendab, et ühe andmekeskuse rike ei peata rakendust. Koormusjaotur kontrollib serverite tervist ja saadab päringud ainult töötavatele. Turvagrupp on iga ressursi ümber: koormusjaotur võtab vastu porti 443 internetist, veebiserver ainult koormusjaoturilt ja andmebaas ainult veebiserverilt. Juhend: [AWS: veebirakenduse majutus pilves](https://docs.aws.amazon.com/whitepapers/latest/web-application-hosting-best-practices/an-aws-cloud-architecture-for-web-hosting.html).
+
+??? question "Kontrolli ennast"
+    Miks ei ole andmebaasil avalikku aadressi?
+
+    ??? success "Vastus"
+        Andmebaasi kasutab ainult veebiserver. Kui andmebaas on internetist kättesaamatu, ei saa keegi väljast selle parooli ära arvata ega viga ära kasutada. Turvagrupp lubab ühendused ainult veebiserveri turvagrupist.
+
 ??? abstract "Kokkuvõte"
     | Mõiste | Lühidalt |
     |---|---|
