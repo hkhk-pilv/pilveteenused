@@ -165,7 +165,7 @@ Kui vajad abi või kui tööd kontrollitakse, peab õpetaja nägema sinu kontot.
 3. Otsi ja märgi kaks poliitikat: `ReadOnlyAccess` ja `AmazonSSMFullAccess`. Vajuta **Next**.
 4. **Role name**: `opetaja`. Vajuta **Create role**.
 
-Täida siis vorm [AWS-i konto number](https://docs.google.com/forms/d/e/1FAIpQLSfB2N3sPKSqPqIC675w7T4Zm3hxFPqupad5h2WTh9FN7__8kQ/viewform). Logi sisse kooli kontoga. Oma konto numbri leiad konsooli paremast ülanurgast.
+Täida siis vorm [AWS-i konto number](https://forms.gle/UqEgDDTTVgnjZboQ7). Logi sisse kooli kontoga. Oma konto numbri leiad konsooli paremast ülanurgast.
 
 ??? success "Oodatav tulemus"
     Rollide loendis on `opetaja`. Rolli lehel **Trust relationships** on õpetaja konto number ja **Permissions** all kaks poliitikat.
