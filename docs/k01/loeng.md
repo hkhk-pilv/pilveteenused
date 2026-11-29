@@ -239,6 +239,12 @@ NIST kirjeldab ka, kes pilves osaleb. **Tarbija** kasutab teenust, **pakkuja** h
     ??? success "Vastus"
         Puuduvad iseteenindus ja kiire elastsus. Ressurssi ei saa ise juurde võtta ja muudatus võtab päevi.
 
+??? question "Kontrolli ennast: kas kooli Proxmox on pilv?"
+    Kooli Proxmoxis saab masina luua veebiliidesest ja API kaudu. Arvet kasutuse järgi ei tehta ja ressursse on piiratud hulk.
+
+    ??? success "Vastus"
+        Osaliselt. Iseteenindus ja ligipääs võrgu kaudu on olemas. Mõõdetud kasutus puudub ning ühine varu ja elastsus on piiratud kooli serveritega. Seega on see privaatne virtualiseerimiskeskkond, mis on pilvele lähedal, aga mitte avalik pilv.
+
 **Kokkuvõte.** Kui teenusel puudub üks viiest omadusest, ei ole see pilv, vaid tavaline serveri rent.
 
 ## 2. Oma serveriruum ja pilv
@@ -723,6 +729,18 @@ Teine tüüpiline kasutus on töö, mis tuleb teha siis, kui midagi juhtub. Süs
         2. Sobib masin, sest tarkvara vajab kindlat operatsioonisüsteemi.
         3. Sobib funktsioon või konteiner. Kümme kuud aastas on koormus peaaegu null ja serverita lahendus ei maksa siis peaaegu midagi.
 
+??? question "Kontrolli ennast: milline mudel?"
+    1. Kool tahab õppeinfosüsteemi, mille eest ainult maksab.
+    2. Arendaja laeb üles rakenduse koodi ega taha operatsioonisüsteemi paigata.
+    3. Vana tarkvara vajab kindlat Linuxi versiooni.
+    4. Andmete arvutus kestab kaks tundi. Kas Lambda sobib?
+
+    ??? success "Vastus"
+        1. SaaS, sest see on valmis rakendus brauseris.
+        2. PaaS, sest operatsioonisüsteemi ja käituskeskkonda haldab pakkuja.
+        3. IaaS, sest operatsioonisüsteemi ja selle versiooni valid ise.
+        4. Ei sobi, sest Lambda käivitus kestab kuni 15 minutit. Pikk arvutus käib masinas või konteineris.
+
 **Kokkuvõte.** Mida saad ise juhtida, selle eest vastutad ise.
 
 ## 4. Kolm suurt pakkujat
@@ -920,6 +938,12 @@ Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioon
     ??? success "Vastus"
         Riigi andmete puhul on tähtis, millise riigi seadused neile kehtivad ja kes pääseb neile ligi. Riigipilves on andmed Eestis ja riigi kontrolli all. Mitte kõik riigi teenused ei vaja seda: avalikke andmeid võib hoida ka avalikus pilves.
 
+??? question "Kontrolli ennast: milline regioon?"
+    Kasutajad on Eestis ja andmed peavad jääma ELi. Millise AWS-i regiooni valid ja miks?
+
+    ??? success "Vastus"
+        Stockholmi `eu-north-1`, sest see on Eestile lähim ja asub ELis. Teine võimalus on Frankfurt `eu-central-1`, kus on rohkem teenuseid, aga pikem viivitus.
+
 **Kokkuvõte.** Kaks tsooni kaitsevad andmekeskuse rikke eest, kaks regiooni terve piirkonna rikke eest.
 
 ## 6. Mille eest pilves maksad
@@ -1013,6 +1037,18 @@ Sama masina eest saab maksta mitmel viisil. Praktikumis kasutad **on-demand** hi
 
 Uus AWS-i konto saab tasuta plaani **Free plan**: 100 dollarit krediiti, ülesandeid tehes veel kuni 100 dollarit, ja kuus kuud aega. Kui krediit või aeg saab otsa, suletakse konto ja arvet ei tule. Tasuta plaani tingimused on lehel [AWS Free Tier](https://aws.amazon.com/free/). Täpsed hinnad näed [AWS Pricing Calculatoris](https://calculator.aws/) ja kulu kontol lehel **Billing and Cost Management**.
 
+??? question "Kontrolli ennast: kuukulu"
+    Masin `t3.micro` töötab terve kuu (720 tundi). Juurde kuuluvad avalik IPv4 ja 8 GB ketas. Kasuta tabeli 6.1 hindu. Palju see kuus maksab ja mis muutub, kui masin seisab öösel 12 tundi?
+
+    ??? success "Vastus"
+        Masin 720 × 1 sent ≈ 7,20 dollarit, IPv4 720 × 0,5 senti = 3,60 dollarit, ketas umbes 0,70 dollarit, kokku umbes 11,50 dollarit. Kui masin seisab öösel, väheneb masina kulu poole võrra (3,60 dollarit) ja IPv4 kulu samuti, sest seisatud masinal avalikku aadressi pole. Ketas maksab edasi. Kokku umbes 6 dollarit.
+
+??? question "Kontrolli ennast: milline hinnamudel?"
+    Ettevõte käivitab öösiti teste, mida võib katkestada ja uuesti alustada. Millise hinnamudeli valid? Kas sama sobib andmebaasile?
+
+    ??? success "Vastus"
+        Spot, sest see on kuni 90% odavam. Andmebaasile ei sobi, sest AWS võib masina kahe minuti hoiatusega ära võtta.
+
 **Kokkuvõte.** Kustutatud ressurss ei maksa, seisatud masina ketas maksab edasi.
 
 ## 7. Konto ja õigused
@@ -1042,6 +1078,12 @@ AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptora
 </svg>
 <figcaption>Joonis 7.1. Root, IAM-kasutaja ja roll (Talvik, 2026).</figcaption>
 </figure>
+
+??? question "Kontrolli ennast: uus konto"
+    Mis on kolm esimest asja, mida uuel AWS-i kontol teed, ja miks?
+
+    ??? success "Vastus"
+        Lülitad root-kasutajale sisse MFA, sest varastatud parooliga tehakse kalleid masinaid. Seadistad kuluhoiatuse, et näha ootamatut kulu kohe. Teed igapäevaseks tööks IAM-kasutaja `admin`, sest root'i õigusi ei saa piirata.
 
 **Kokkuvõte.** Esimene asi uuel kontol on MFA ja kuluhoiatus.
 
