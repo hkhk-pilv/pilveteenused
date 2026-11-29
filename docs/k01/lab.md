@@ -7,28 +7,32 @@ tags:
 
 # Praktikum: esimene server pilves
 
-Täna teed AWS-i konsoolis veebiserveri `veeb-1`. Masin paigaldab esimesel käivitusel nginx'i ja näitab lehte, kus on masina ID ja käideldavustsoon. See masin jääb alles: järgmises praktikumis lisad sellele rolli ja Session Manageri, K2-s andmebaasi ja K3-s oma võrgu.
+Täna teed AWS-i konsoolis veebiserveri `veeb-1`. Masin paigaldab esimesel käivitusel nginx'i ja näitab lehte, kus on masina ID ja käideldavustsoon (AZ), edaspidi lihtsalt tsoon. See masin jääb alles: järgmises praktikumis lisad sellele rolli ja Session Manageri, K2-s andmebaasi ja K3-s oma võrgu.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
-<svg viewBox="0 0 690 195" role="img" aria-label="Brauser jõuab turvagrupi kaudu pordile 80 masinas veeb-1" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 690 170" role="img" aria-label="Brauser jõuab turvagrupi veeb-sg kaudu pordile 80 masinas veeb-1" xmlns="http://www.w3.org/2000/svg">
 <style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
 <defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="box" x="10" y="60" width="140" height="56" rx="6"/><text class="b" x="80.0" y="85.0" text-anchor="middle">Sinu brauser</text><text class="s" x="80.0" y="101.0" text-anchor="middle">http://<avalik IP></text>
-<line class="a" x1="150" y1="88" x2="218" y2="88" marker-end="url(#lxa)"/><text class="s" x="184.0" y="82.0" text-anchor="middle">HTTP</text>
-<rect class="box" x="220" y="10" width="460" height="170" rx="10"/>
+<rect class="box" x="10" y="60" width="150" height="56" rx="6"/><text class="b" x="85.0" y="85.0" text-anchor="middle">Sinu brauser</text><text class="s" x="85.0" y="101.0" text-anchor="middle">http://<avalik-IP></text>
+<line class="a" x1="160" y1="88" x2="218" y2="88" marker-end="url(#lxa)"/><text class="s" x="189.0" y="82.0" text-anchor="middle">HTTP</text>
+<rect class="box" x="220" y="10" width="460" height="150" rx="10"/>
 <text class="t" x="240" y="32" text-anchor="start">AWS · eu-north-1</text>
 <rect class="bad" x="245" y="60" width="165" height="56" rx="6"/><text class="b" x="327.5" y="85.0" text-anchor="middle">turvagrupp veeb-sg</text><text class="s" x="327.5" y="101.0" text-anchor="middle">sisse ainult port 80</text>
 <line class="a" x1="410" y1="88" x2="468" y2="88" marker-end="url(#lxa)"/>
-<rect class="ok" x="470" y="50" width="190" height="76" rx="6"/><text class="b" x="565.0" y="85.0" text-anchor="middle">EC2 veeb-1</text><text class="s" x="565.0" y="101.0" text-anchor="middle">user data → nginx</text>
-<text class="s" x="450" y="165" text-anchor="middle">Masin jääb alles: järgmises praktikumis lisad rolli,</text>
-<text class="s" x="450" y="182" text-anchor="middle">K2-s andmebaasi ja K3-s võrgu.</text>
+<rect class="ok" x="470" y="50" width="190" height="76" rx="6"/><text class="b" x="565.0" y="85.0" text-anchor="middle">EC2 veeb-1</text><text class="s" x="565.0" y="101.0" text-anchor="middle">user data skript → nginx</text>
 </svg>
-<figcaption>Joonis 1. Mida praktikumis ehitad (Talvik, 2026).</figcaption>
+<figcaption>Joonis 1.1. Mida praktikumis ehitad (Talvik, 2026).</figcaption>
 </figure>
+
 
 ## Algseis ja tulemus
 
 Sul on AWS-i konto Free planiga ja brauser. Midagi ei pea oma arvutisse paigaldama.
+
+??? info "Versioonid"
+    Amazon Linux 2023, `t3.micro`, regioon `eu-north-1` (Stockholm).
+
+    Dokumentatsioon: [EC2 kasutusjuhend](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/), [CloudShell](https://docs.aws.amazon.com/cloudshell/latest/userguide/).
 
 Sinu ülesanne:
 
@@ -39,7 +43,7 @@ Sinu ülesanne:
 - seisata ja käivitada masin, siduda ja vabastada Elastic IP;
 - teha teises tsoonis sama masin `veeb-2` ja see kustutada;
 - salvestada leht CloudShellis faili `logid/01-leht.txt`;
-- laadida kaust `logid` oma repositooriumisse.
+- laadida fail `logid/01-leht.txt` oma repositooriumisse.
 
 Faili kontrollib GitHubis automaatkontroll.
 
@@ -49,7 +53,8 @@ Faili kontrollib GitHubis automaatkontroll.
     3. Selgitad, mida teevad turvagrupp, user data ja sildid.
     4. Leiad süsteemilogist ja mõõdikutest, kas masin ja käivitusskript töötavad.
     5. Selgitad, mis muutub masina seiskamisel ja millal on vaja Elastic IP-d.
-    6. Lood samasuguse masina teises tsoonis ja selgitad, miks seda tehakse.
+    6. Muudad user data skripti ja lood oma masina teises tsoonis.
+    7. Põhjendad, kas rakendus vajab ühte või mitut tsooni.
 
 Proovi iga samm kõigepealt ise. Lahenduse ja oodatava tulemuse ava vajaduse korral.
 
@@ -57,24 +62,20 @@ Proovi iga samm kõigepealt ise. Lahenduse ja oodatava tulemuse ava vajaduse kor
 
 Küsi õpetajalt. Lisa küsimusele veateade tekstina. Enne saatmist eemalda konto number, võtmed ja paroolid.
 
-Kui masin ei tööta ja põhjust ei leia, kustuta see (**Instance state → Terminate instance**) ja tee uuesti sama nimega. Uus masin on minutiga valmis.
-
-??? info "Versioonid"
-    Amazon Linux 2023, `t3.micro`, regioon `eu-north-1` (Stockholm).
-
-    Dokumentatsioon: [EC2 kasutusjuhend](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/), [CloudShell](https://docs.aws.amazon.com/cloudshell/latest/userguide/).
+Kui masin ei tööta ja põhjust ei leia, kustuta see (**Instance state → Terminate instance**) ja tee uuesti sama nimega. Turvagrupp `veeb-sg` jääb alles: uue masina loomisel vali **Select existing security group** ja `veeb-sg`, muidu annab konsool nimekonflikti vea.
 
 ## Osa 1 · Konto valmis
 
 Kui tegid konto juba kodus, kontrolli siin ainult tulemust. Kui ei teinud, tee [AWS-i konto juhend](../aws-konto.md) nüüd läbi.
 
-1. Konsooli paremas ülanurgas on `admin @ <konto number>`, mitte root-kasutaja e-posti aadress.
-2. **Billing and Cost Management** näitab kaarti **Free plan** krediidi ja päevade jäägiga.
-3. **Budgets** all on kaks eelarvet.
-4. Regioon paremas ülanurgas on **Europe (Stockholm) eu-north-1**.
+1. Konsooli paremas ülanurgas on `admin @ <konto-number>`, mitte root-kasutaja e-posti aadress.
 
-??? warning "Kui sisse logitud on root-kasutaja"
-    Logi välja ja logi sisse aadressilt, mille kirjutasid üles IAM-kasutaja loomisel (**Console sign-in URL**). Kui aadress kadus, leiad selle root-kasutajana **IAM** avalehelt, rida **Sign-in URL for IAM users**.
+    ??? warning "Kui sisse logitud on root-kasutaja"
+        Logi välja ja logi sisse aadressilt, mille kirjutasid üles IAM-kasutaja loomisel (**Console sign-in URL**). Kui aadress kadus, leiad selle root-kasutajana **IAM** avalehelt, rida **Sign-in URL for IAM users**.
+
+2. **Billing and Cost Management** näitab kaarti **Free plan** krediidi ja päevade jäägiga.
+3. **Budgets** all on kaks eelarvet: null kulu eelarve, mis teatab esimesest sendist, ja kuueelarve 10 dollarit ([konto juhend](../aws-konto.md)).
+4. Regioon paremas ülanurgas on **Europe (Stockholm) eu-north-1**.
 
 ## Osa 2 · Konsool ja regioon
 
@@ -115,7 +116,7 @@ Masina teed konsoolis. Nii näed kõiki valikuid, millest masin koosneb. Sama ma
 
 ### 3.1 Masina skript
 
-**User data** on skript, mille masin käivitab esimesel käivitusel. Selle skriptiga paigaldab masin nginx'i ja kirjutab avalehe. Masina ID ja tsooni küsib skript masina enda metaandmete teenusest aadressil `169.254.169.254`, mis on kättesaadav ainult masina seest.
+**User data** on skript, mille masin käivitab esimesel käivitusel. Selle skriptiga paigaldab masin nginx'i ja kirjutab avalehe. Masina ID ja tsooni küsib user data skript masina enda metaandmete teenusest aadressil `169.254.169.254`, mis on kättesaadav ainult masina seest.
 
 ??? example "Skript: kopeeri see"
     ```bash
@@ -131,17 +132,19 @@ Masina teed konsoolis. Nii näed kõiki valikuid, millest masin koosneb. Sama ma
     systemctl enable --now nginx
     ```
 
-Amazon Linux 2023 kasutab paketihaldurit `dnf` nagu AlmaLinux, seega on käsud tuttavad. Esimene `curl` küsib metaandmete teenuselt lühiajalise võtme ja järgmised kasutavad seda. Seda nõuab metaandmete teenuse teine versioon ([IMDSv2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html)).
+Amazon Linux 2023 kasutab paketihaldurit `dnf` nagu AlmaLinux, seega on käsud tuttavad. Esimene `curl` küsib metaandmete teenuselt lühiajalise võtme ja järgmised kasutavad seda. Seda nõuab metaandmete teenuse versioon 2 ([IMDSv2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html)).
 
 ### 3.2 Masina loomine
+
+**Turvagrupp** (security group) on masina tulemüür AWS-i poolel. Grupp `veeb-sg` lubab porti 80 kõikjalt ja teisi porte ei luba. Nimed `veeb-1` ja `veeb-sg` on olulised, sest K4-s leiad ressursid nende järgi ja K5-s impordid need koodi.
 
 Ava **EC2**, vasakult **Instances**, ja vajuta **Launch instance**. Täida väljad nii:
 
 - **Name**: `veeb-1`;
 - **Application and OS Images**: **Amazon Linux 2023**, vaikimisi valik;
 - **Instance type**: `t3.micro`;
-- **Key pair**: **Proceed without a key pair**, sest SSH-d täna ei kasuta;
-- **Network settings**: vajuta **Edit**, vali **Create security group**, nimi `veeb-sg`, kirjeldus „Veebiserver“. Eemalda SSH reegel ja lisa reegel **HTTP**, allikas **Anywhere**;
+- **Key pair**: **Proceed without a key pair**, sest SSH-d ei kasuta. Masinasse saad järgmises praktikumis Session Manageriga;
+- **Network settings**: vajuta **Edit**. **Auto-assign public IP** peab olema **Enable**, muidu pole masinal avalikku aadressi. Vali **Create security group**, nimi `veeb-sg`, kirjeldus „Veebiserver“. Eemalda SSH reegel ja lisa reegel **HTTP**, allikas **Anywhere**;
 - **Advanced details**, väli **User data**: kleebi skript sammust 3.1.
 
 Vajuta **Launch instance**. Juhend piltidega on AWS-i dokumentatsioonis: [EC2 masina käivitamine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html).
@@ -149,11 +152,9 @@ Vajuta **Launch instance**. Juhend piltidega on AWS-i dokumentatsioonis: [EC2 ma
 ??? success "Oodatav tulemus"
     Loendis **Instances** on `veeb-1`, olek **Running** ja veerus **Status check** mõne minuti pärast `3/3 checks passed`.
 
-**Turvagrupp** (security group) on masina tulemüür AWS-i poolel. Grupp `veeb-sg` lubab porti 80 kõikjalt ja teisi porte ei luba. Nimed `veeb-1` ja `veeb-sg` on olulised, sest K4-s leiad ressursid nende järgi ja K5-s impordid need koodi.
-
 ### 3.3 Leht brauseris
 
-Vali masin ja kopeeri allpool vahekaardilt **Details** väärtus **Public IPv4 address**. Ava brauseris `http://<aadress>`.
+Vali masin ja kopeeri allpool vahekaardilt **Details** väärtus **Public IPv4 address**. Ava brauseris `http://<avalik-IP>`.
 
 **Mõtle enne:** mida näitab leht, kui teed veel ühe samasuguse masina? Mis on samasugune ja mis erineb?
 
@@ -161,10 +162,13 @@ Vali masin ja kopeeri allpool vahekaardilt **Details** väärtus **Public IPv4 a
     Lehel on „Tere pilvest!“, masina ID kujul `i-0…` ja tsoon, näiteks `eu-north-1b`. Teisel masinal on teine ID ja võib-olla teine tsoon, sest AWS valib tsooni ise, kui sa seda ei määra.
 
 ??? warning "Kui leht ei avane"
-    - Brauser vahetas aadressi `https://` vastu. Kirjuta aadressi algusesse `http://`.
-    - Masin käivitus alles. nginx'i paigaldus võtab pärast käivitust umbes minuti.
-    - Vali masin ja **Actions → Monitor and troubleshoot → Get system log**. Logi lõpus on näha, kas skript töötas ja kas `dnf` andis vea.
-    - Vahekaardil **Security** peab grupis olema reegel `HTTP`, port 80, allikas `0.0.0.0/0`.
+    Mõtle enne vihjete avamist: päring läbib brauseri, turvagrupi ja masina. Kus neist võib see peatuda ja kuidas iga kohta kontrollida?
+
+    ??? tip "Vihjed"
+        - Brauser asendas aadressi alguse `http://` väärtusega `https://`. Kirjuta aadressi algusesse `http://`.
+        - Masin alles käivitub. nginx'i paigaldus võtab pärast käivitust umbes minuti.
+        - Vali masin ja **Actions → Monitor and troubleshoot → Get system log**. Logi lõpus on näha, kas skript töötas ja kas `dnf` andis vea.
+        - Vahekaardil **Security** peab grupis olema reegel `HTTP`, port 80, allikas `0.0.0.0/0`.
 
 ??? question "Kontrolli ennast"
     Masinal pole SSH-võtit ja port 22 on suletud. Kuidas sai nginx masinasse?
@@ -234,18 +238,37 @@ DNS-kirje jaoks on vaja aadressi, mis ei muutu. Ava **EC2 → Elastic IPs → Al
 Vali `veeb-1` ja **Actions → Image and templates → Launch more like this** ([Launch more like this](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/launch-more-like-this.html)). Muuda:
 
 - **Name**: `veeb-2`;
-- **Network settings → Edit → Subnet**: vali alamvõrk, mille tsoon erineb `veeb-1` tsoonist.
+- **Network settings → Edit → Subnet**: vali ise alamvõrk, mille tsoon erineb `veeb-1` tsoonist;
+- **Advanced details → User data**: muuda skripti nii, et leht näitab lisaks **masina tüüpi** ja sinu enda lauset.
 
-Kontrolli, et user data ja turvagrupp `veeb-sg` tulid kaasa, ja vajuta **Launch instance**.
+Metaandmete teenuses on masina tüüp aadressil `http://169.254.169.254/latest/meta-data/instance-type`. Leia skriptist rida, mis küsib tsooni, ja tee selle järgi uus rida ning lisa muutuja lehele.
+
+??? example "Näide, kui ikka kinni"
+    ```bash
+    TYPE=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-type)
+    cat > /usr/share/nginx/html/index.html <<EOF
+    <h1>Tere pilvest!</h1>
+    <p>Masin $ID, tsoon $AZ, tüüp $TYPE.</p>
+    <p>Teine masin, teises tsoonis.</p>
+    EOF
+    ```
+
+Kontrolli, et turvagrupp `veeb-sg` tuli kaasa, ja vajuta **Launch instance**.
 
 ??? success "Oodatav tulemus"
-    `veeb-2` leht näitab teist masina ID-d ja teist tsooni. K3-s paned mõlema ette koormusjaoturi, nii et kasutaja näeb ühte aadressi.
+    `veeb-2` leht näitab teist masina ID-d, teist tsooni, masina tüüpi `t3.micro` ja sinu lauset. K3-s paned mõlema ette koormusjaoturi, nii et kasutaja näeb ühte aadressi.
 
 ??? question "Kontrolli ennast"
     Mis juhtub kasutajatega, kui `veeb-1` tsoonis kaob vool, aga koormusjaoturit veel ei ole?
 
     ??? success "Vastus"
         `veeb-1` aadress ei vasta. Kasutaja peaks ise teadma `veeb-2` aadressi. Koormusjaotur teeb selle ümberlülituse automaatselt.
+
+??? question "Kontrolli ennast"
+    Väike e-pood müüb jõulude ajal kümme korda rohkem kui muidu. Kas soovitaksid ühte masinat, kahte masinat eri tsoonides või midagi muud? Põhjenda kahe-kolme lausega.
+
+    ??? success "Mõned argumendid"
+        Üks masin on odavaim, aga tsooni või masina rike peatab poe ja jõulude koormus võib selle üle koormata. Kaks masinat eri tsoonides koos koormusjaoturiga (K3) kaitsevad tsooni rikke eest. Automaatne skaleerimine lisab jõulude ajaks masinaid ja võtab need hiljem ära. Kui poe tarkvara lubab, sobib ka PaaS või serverita lahendus, mille eest makstakse kasutuse järgi.
 
 Kustuta `veeb-2`: **Instance state → Terminate instance**. K3-s teed uue.
 
@@ -255,7 +278,7 @@ Automaatkontroll vajab tõendit, et leht töötab. Ava konsooli ülaribalt **Clo
 
 ```bash
 mkdir -p ~/k01/logid && cd ~/k01
-curl -s http://<avalik IP> | tee logid/01-leht.txt
+curl -s --retry 6 --retry-delay 10 --retry-all-errors http://<avalik-IP> | tee logid/01-leht.txt
 ```
 
 ??? success "Oodatav tulemus"
@@ -265,7 +288,7 @@ Kontrolli **Billing → Free plan**, kui palju krediiti kulus. Masin `veeb-1` j�
 
 ## Töö esitamine
 
-Vali CloudShelli paremast ülanurgast **Actions → Download file** ja kirjuta `k01/logid/01-leht.txt`. Ava oma repositoorium GitHubis, loo kaust `logid` ja laadi fail sinna (**Add file → Upload files**).
+Vali CloudShelli paremast ülanurgast **Actions → Download file** ja kirjuta `k01/logid/01-leht.txt`. Ava oma repositoorium GitHubis, loo kaust `logid` ja laadi fail sinna (**Add file → Upload files**). Lisaülesannete failid ei ole kohustuslikud.
 
 Tulemuse näed Classroom 50-s.
 
@@ -274,9 +297,9 @@ Tulemuse näed Classroom 50-s.
 Lisaülesannetes teed sama asja teisel viisil või vaatad masina sisse.
 
 ??? example "1 · Sama server käsurealt"
-    Konsoolis tegid hiirega neli asja: turvagrupi, reegli, masina ja user data. CloudShellis teed need käskudega. Võrdle pärast: mis oli konsoolis lihtsam ja mis käsureal?
+    Konsoolis lõid neli asja: turvagrupi, reegli, masina ja user data skripti. CloudShellis teed need käskudega. Võrdle pärast: mis oli konsoolis lihtsam ja mis käsureal?
 
-    Konsoolis tegid masina kümne klõpsuga. Käsurealt teed sama nelja käsuga, mida saab salvestada, korrata ja skripti panna. Iga konsooli nupp kutsub tegelikult AWS-i API-t ja `aws` käsk kutsub sama API-t.
+    Konsoolis tegid masina kümne klõpsuga. Käsurealt teed sama mõne käsuga, mida saab salvestada, korrata ja skripti panna. Iga konsooli nupp kutsub tegelikult AWS-i API-t ja `aws` käsk kutsub sama API-t.
 
     **CloudShell**
 
@@ -314,6 +337,9 @@ Lisaülesannetes teed sama asja teisel viisil või vaatad masina sisse.
     head -3 user-data.sh
     ```
 
+    ??? success "Oodatav tulemus"
+        Skripti kolm esimest rida: `#!/bin/bash`, `dnf install -y nginx` ja rida, mis algab `TOKEN=`.
+
     Jutumärkides `'SKRIPT'` tähendab, et CloudShell ei asenda faili kirjutamisel muutujaid `$TOKEN` ja `$ID`. Need täidab masin ise käivitusel.
 
     **Security group**
@@ -333,7 +359,7 @@ Lisaülesannetes teed sama asja teisel viisil või vaatad masina sisse.
 
     **Masin**
 
-    Amazon Linux 2023 malli ehk **AMI** number on igas regioonis erinev ja muutub iga uuendusega. Seepärast küsid uusima numbri AWS-i parameetrite teenusest, mitte ei kirjuta seda käsitsi.
+    Amazon Linux 2023 masinakujutise ehk **AMI** ID on igas regioonis erinev ja muutub iga uuendusega. Seepärast küsid uusima ID Systems Manageri teenusest Parameter Store, käsuga `aws ssm get-parameter`, mitte ei kirjuta seda käsitsi.
 
     ```bash
     AMI=$(aws ssm get-parameter \
@@ -380,10 +406,10 @@ Lisaülesannetes teed sama asja teisel viisil või vaatad masina sisse.
         ??? success "Vastus"
             Käsurida. Käsud on kirjas ja neid saab korrata või skripti panna. Konsoolis peaks iga masina jaoks samad väljad uuesti täitma ja eksimise võimalus on iga kord olemas.
 
-    Kustuta pärast masin `veeb-cli` ja selle turvagrupp, `veeb-1` jääb alles.
+    Pärast kustuta masin `veeb-cli` ja selle turvagrupp, `veeb-1` jääb alles.
 
 ??? example "2 · Hind enne masinat"
-    Ava [AWS Pricing Calculator](https://calculator.aws/), vali EC2, regioon `eu-north-1`, tüüp `t3.micro` ja kasutus 24 tundi päevas terve kuu. Lisa avalik IPv4-aadress ja 8 GB ketas. Võrdle sama masinaga Azure'i ([kalkulaator](https://azure.microsoft.com/pricing/calculator/), `B1s`) ja Google Cloudi ([kalkulaator](https://cloud.google.com/products/calculator), `e2-micro`) Rootsi või Soome regioonis.
+    Ava [AWS Pricing Calculator](https://calculator.aws/), vali EC2, regioon `eu-north-1`, tüüp `t3.micro` ja kasutus 24 tundi päevas terve kuu. Lisa avalik IPv4-aadress ja 8 GB ketas. Võrdle sama masinaga Azure'i ([kalkulaator](https://azure.microsoft.com/pricing/calculator/), `B1s`) ja Google Cloudis ([kalkulaator](https://cloud.google.com/products/calculator), `e2-micro`) Rootsi või Soome regioonis.
 
 ??? example "3 · Sama server Azure'is või Google Cloudis"
     Kui sul on Azure'i või Google Cloudi konto, loo sama masin seal. Azure'is on turvagrupi vaste **Network security group** ja user data vaste **Custom data**, Google Cloudis **firewall rule** ja **startup script**. Kustuta masin pärast lehe kontrollimist.

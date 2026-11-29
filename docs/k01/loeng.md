@@ -6,6 +6,8 @@ tags:
 
 # Loeng: mis on pilv
 
+Töökohas küsitakse süsteemiadministraatorilt sageli: kas kolime oma serverid pilve, mis see maksab ja kas see on turvaline? Vastamiseks tuleb teada, mis pilv on, mille eest seal makstakse ja mille eest vastutab pakkuja. Selle loengu järel oskad seda selgitada.
+
 DevOps Lite kursusel töötasid kooli Proxmoxi virtuaalmasinates, mille keegi oli enne sinu jaoks valmis teinud. Pilves teed masina ise mõne minutiga, maksad ainult töötatud aja eest ja kustutad selle, kui seda enam vaja ei ole. Täna vaatad, mis teeb teenusest pilve, mille poolest pilv erineb oma serveriruumist ja kes on kolm suurt pakkujat.
 
 ??? abstract "Õpiväljundid"
