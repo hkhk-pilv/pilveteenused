@@ -19,8 +19,8 @@ Kooli või ettevõtte serveriruumis teeb virtuaalmasina tavaliselt administraato
     - valid rakendusele regiooni ja põhjendad, miks masinad jagatakse mitmesse tsooni;
     - arvutad, mis maksab sama masina puhul, kui see töötab, seisab või on kustutatud.
 
-!!! info "Selles loengus"
-    Viis pilve omadust, kolm teenusemudelit, viis pilve tüüpi, kolm pakkujat, regioonid ja tsoonid, mis maksab, veebirakenduse osad pilves ning kodus lugemiseks Well-Architected, kolimine pilve ja GDPR.
+!!! info "Ülevaade"
+    Selles loengus vaatame viit pilve omadust, kolme teenusemudelit, viit pilve tüüpi, kolme pakkujat, regioonid ja tsoonid, mis maksab, veebirakenduse osad pilves ning kodus lugemiseks Well-Architected, kolimine pilve ja GDPR.
 
 !!! tip "Klassis ja kodus"
     Klassis räägime osad 1, 3, 5 ja 8. Osad 2, 4, 6, 7 ja 9–12 loe kodus enne järgmist kohtumist.
@@ -28,7 +28,7 @@ Kooli või ettevõtte serveriruumis teeb virtuaalmasina tavaliselt administraato
 ## 1. Mis on pilv ja mis ei ole
 
 
-**Põhiidee.** Pilv on rendi peale antud andmekeskuse võimsus, mida võtad ise ja maksad kasutuse järgi.
+**Põhiidee.** Pilv on andmekeskuse võimsus, mille võtad ise ja mille eest maksad kasutuse järgi.
 
 Sõna „pilv“ on suuresti turundus. Selle taga on **andmekeskused**: hooned, kus on tuhandeid serveririiuleid, igas riiulis kümneid servereid, ning oma vool, jahutus ja võrk. Server on tavaline arvuti, mis on tehtud lamedaks, et seda saaks riiulisse paigaldada. Seda hallatakse võrgu kaudu ilma ekraanita.
 
@@ -365,7 +365,7 @@ Pilv ei ole alati odavam. Pidevalt sama koormusega süsteem võib oma serveris m
 
 ### Pilve tüübid
 
-Pilved jagatakse selle järgi, kellele taristu kuulub ja kes seda kasutab. Kolm põhitüüpi on joonisel 2.4, kõik viis tabelis 2.2. **Avalikus pilves** jagavad kõik kliendid sama pakkuja taristut, igaüks näeb ainult oma ressursse. **Privaatpilv** on ühe organisatsiooni oma: riistvara on tema serveriruumis või renditud, aga sellel on pilve omadused nagu iseteenindus ja API. Eesti riigipilv ja kooli Proxmox on privaatpilved.
+Pilved jagatakse selle järgi, kellele taristu kuulub ja kes seda kasutab. Kolm põhitüüpi on joonisel 2.4, kõik viis tabelis 2.2. **Avalikus pilves** jagavad kõik kliendid sama pakkuja taristut, igaüks näeb ainult oma ressursse. **Privaatpilv** on ühe organisatsiooni oma: riistvara on tema serveriruumis või renditud, aga sellel on pilve omadused nagu iseteenindus ja API. Eesti riigipilv on privaatpilv. Kooli Proxmox on pilvele lähedane virtualiseerimiskeskkond, millel puudub mõõdetud kasutus.
 
 **Hübriidpilv** ühendab serveriruumi ja avaliku pilve ühtseks keskkonnaks: võrk on ühendatud, kasutajad ja haldus on ühised. **Multipilv** tähendab mitme avaliku pilve kasutamist korraga, näiteks rakendus AWS-is, kasutajad ja e-post Microsofti pilves ning andmeanalüüs Google Cloudis. **Suveräänne pilv** on avalik pilv, mille andmed ja haldus on kindlalt ELi sees ja ELi inimeste käes. **Kogukonnapilv** on mitme sarnase organisatsiooni ühine pilv, näiteks ülikoolide või haiglate oma. Seda nõuavad avalik sektor ja reguleeritud valdkonnad ([AWS: digitaalne suveräänsus Euroopas](https://aws.amazon.com/compliance/europe-digital-sovereignty/)).
 
@@ -418,7 +418,7 @@ Pilved jagatakse selle järgi, kellele taristu kuulub ja kes seda kasutab. Kolm 
     | Tüüp | Kes kasutab | Plussid | Miinused | Näide |
     |---|---|---|---|---|
     | Avalik pilv | kõik kliendid jagavad pakkuja taristut | ostukulu pole, kiire, palju teenuseid | andmed teise ettevõtte käes, arve kasvab kasutusega | AWS, Azure, Google Cloud |
-    | Privaatpilv | üks organisatsioon | täielik kontroll, andmed oma majas | riistvara ja inimesed on vaja ise, vähem teenuseid | riigipilv, kooli Proxmox |
+    | Privaatpilv | üks organisatsioon | täielik kontroll, andmed oma majas | riistvara ja inimesed on vaja ise, vähem teenuseid | riigipilv, OpenStack ettevõtte serveriruumis |
     | Hübriidpilv | serveriruum ja avalik pilv koos | kolida saab järk-järgult | keerulisem võrk ja haldus | andmebaas serveriruumis, veebileht pilves |
     | Multipilv | mitu avalikku pilve | iga töö jaoks parim teenus, ei sõltu ühest pakkujast | mitu konsooli, oskust ja arvet | rakendus AWS-is, Microsoft 365, BigQuery |
     | Suveräänne pilv | avalik sektor, pangad, tervishoid | andmed ja haldus ELis | vähem teenuseid, kallim | AWS European Sovereign Cloud |
@@ -460,7 +460,7 @@ Pilve kasutamisel tekib ka uusi probleeme. Iseteenindus tähendab, et töötajad
     | Skaleerimine | minutitega | aeglane ja kallis | pakkuja kaudu, päevadega |
     | Kontroll | väiksem | täielik | keskmine |
     | Sobib | kõikuv koormus, kiire algus | ranged nõuded, suur pidev koormus | tundlikud andmed ilma oma meeskonnata |
-    | Näide | AWS, Azure, Google Cloud | OpenStack, Proxmox oma serveriruumis | riigipilv, Telia hallatud privaatpilv |
+    | Näide | AWS, Azure, Google Cloud | OpenStack oma serveriruumis | riigipilv, Telia hallatud privaatpilv |
 
 **Kokkuvõte.** Pilv ei ole alati odavam, aga see on paindlikum. Paljud ettevõtted kasutavad mõlemat korraga.
 
@@ -621,7 +621,8 @@ Enamik ettevõtteid kasutab kõiki kolme korraga: e-post ja dokumendid on SaaS-i
     | Mudel | AWS | Azure | Google Cloud |
     |---|---|---|---|
     | IaaS: virtuaalmasin | EC2 | Virtual Machines | Compute Engine |
-    | PaaS: rakendus ilma serverita | Elastic Beanstalk, Lambda | App Service, Functions | App Engine, Cloud Run |
+    | PaaS: rakendus ilma masina halduseta | Elastic Beanstalk | App Service | App Engine |
+    | Serverita: funktsioon | Lambda | Functions | Cloud Run functions |
     | SaaS | Amazon WorkMail, vähe teenuseid | Microsoft 365 | Google Workspace |
 
 PaaS teeb rohkem kui annab masina. Kui külastajaid tuleb juurde, lisab platvorm ise masinaid ja võtab need hiljem ära. Andmebaasi, vahemälu või e-posti saad teenusena, mida ei pea ise paigaldama ega uuendama. Selle eest pead rakenduse platvormi reeglitega sobitama: näiteks üleslaaditud faile ei hoita veebiserveri kettal, vaid eraldi salvestusteenuses, sest masin võib iga hetk kaduda.
@@ -977,7 +978,7 @@ Riigiasutuste jaoks on **riigipilv**, mida haldab Riigi Info- ja Kommunikatsioon
 
 **Põhiidee.** Pilves maksad iga töötava ressursi eest, ka siis, kui seda keegi ei kasuta.
 
-Arvel on masina tööaeg, salvestatud andmed ja internetti saadetud andmed. Seisvas olekus masin ei maksa protsessori eest, aga ketas ja avalik IP-aadress maksavad edasi. Kustutatud masin ei maksa midagi. Seepärast on igas praktikumis viimane osa koristus.
+Arvel on masina tööaeg, salvestatud andmed ja internetti saadetud andmed. Seisvas olekus masin ei maksa protsessori eest, aga ketas ja Elastic IP maksavad edasi. Kustutatud masin ei maksa midagi. Seepärast on igas praktikumis viimane osa koristus.
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
 <svg viewBox="0 0 690 290" role="img" aria-label="Mis maksab töötava, seisatud ja kustutatud masina puhul: tööaeg, ketas, avalik IP, snapshot ja andmeliiklus" xmlns="http://www.w3.org/2000/svg">
