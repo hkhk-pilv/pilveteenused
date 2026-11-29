@@ -8,7 +8,7 @@ tags:
 
 # Praktikum: roll, Session Manager ja varukoopia
 
-Esimeses praktikumis tegid veebiserveri `veeb-1`, aga masinasse sisse ei pääsenud. Nüüd lisad masinale IAM-rolli ja avad terminali Session Manageriga, ilma SSH-võtme ja avatud pordita 22. Masinas vaatad nagu tavalises Linuxi serveris, mis seal töötab. Lõpus teed kettast varukoopia ja seiskad masina järgmise kohtumiseni.
+Esimeses praktikumis tegid konsoolis masina `veeb-1`, aga masinasse sisse ei pääsenud. Nüüd lisad masinale IAM-rolli ja avad terminali Session Manageriga, ilma SSH-võtme ja avatud pordita 22. Terminalis paigaldad veebiserveri ja avad lehe brauseris. Lõpus teed kettast varukoopia ja seiskad masina järgmise kohtumiseni.
 
 Kõik teed konsoolis piirkonnas `eu-north-1` (Stockholm).
 
@@ -44,12 +44,12 @@ Kõik teed konsoolis piirkonnas `eu-north-1` (Stockholm).
 
 ## Algseis ja tulemus
 
-Masin `veeb-1` ja turvagrupp `veeb-sg` on olemas ja leht avaneb.
+Masin `veeb-1` ja turvagrupp `veeb-sg` on esimesest praktikumist olemas.
 
 Sinu ülesanne:
 
 - luua IAM-roll `veeb-roll` ja lisada see masinale;
-- avada Session Manageriga terminal ja salvestada käskude väljund faili `logid/02-ssm.txt`;
+- avada Session Manageriga terminal, paigaldada nginx ja salvestada käskude väljund faili `logid/02-ssm.txt`;
 - teha masina kettast snapshot;
 - seisata masin järgmiseks kohtumiseks.
 
@@ -97,28 +97,56 @@ Masinas töötav SSM Agent märkab rolli mõne minuti jooksul. Kui pärast 5 min
 
 ### 1.3 Terminal brauseris
 
-Vali masin, vajuta **Connect**, vahelehel **Session Manager** vajuta **Connect**. Avanenud terminal on tavaline Linuxi kest.
+Vali masin, vajuta **Connect**, vahelehel **Session Manager** vajuta **Connect**. Avaneb Linuxi terminal brauseris. See on sama terminal nagu DevOps Lite'i masinates, ainult SSH-d pole vaja.
+
+Vaata kõigepealt, kes sa oled ja mis masinas töötab:
 
 ```bash
 whoami
-sudo systemctl status nginx --no-pager | head -3
+cat /etc/os-release | head -2
 sudo systemctl status amazon-ssm-agent --no-pager | head -3
 df -h /
-sudo tail -5 /var/log/cloud-init-output.log
-sudo tail -3 /var/log/nginx/access.log
 ```
 
 ??? success "Oodatav tulemus"
-    Kasutaja on `ssm-user`. Teenused `nginx` ja `amazon-ssm-agent` on olekus `active (running)`. Ketas on 8 GB. cloud-init logi lõpus on rida `Cloud-init ... finished`. nginx'i logis on sinu brauseri päringud.
-
-Kopeeri terminali väljund (vali tekst ja `Ctrl+C`) ja salvesta see oma arvutis faili `02-ssm.txt`.
+    Kasutaja on `ssm-user`, süsteem Amazon Linux 2023, teenus `amazon-ssm-agent` on olekus `active (running)` ja ketas on 8 GB.
 
 ??? warning "Kui Connect nupp on hall või näitab viga"
     - Oota veel 2–3 minutit ja proovi uuesti.
     - Kontrolli masina vahelehel **Security**, et **IAM Role** on `veeb-roll`.
     - Masin vajab väljaminevat ühendust internetti. Turvagrupi **Outbound rules** peab lubama kõike (vaikimisi lubab).
 
-### 1.4 Kes masinas käis
+### 1.4 Veebiserver
+
+Nüüd teed masinast veebiserveri. Amazon Linux kasutab paketihaldurit `dnf` nagu AlmaLinux.
+
+```bash
+sudo dnf install -y nginx
+echo "<h1>Tere pilvest!</h1><p>$(hostname)</p>" | sudo tee /usr/share/nginx/html/index.html
+sudo systemctl enable --now nginx
+sudo systemctl status nginx --no-pager | head -3
+curl -s localhost
+```
+
+??? success "Oodatav tulemus"
+    nginx on olekus `active (running)` ja `curl` näitab lehte, kus on „Tere pilvest!“ ja masina hostinimi.
+
+Ava brauseris `http://<avalik-IP>`. Turvagrupp `veeb-sg` lubab porti 80 juba esimesest praktikumist.
+
+??? success "Oodatav tulemus"
+    Brauseris on sama leht.
+
+??? warning "Kui leht ei avane"
+    Mõtle enne vihjete avamist: päring läbib brauseri, turvagrupi ja masina. Kus neist võib see peatuda?
+
+    ??? tip "Vihjed"
+        - Brauser asendas `http://` väärtusega `https://`. Kirjuta aadressi algusesse `http://`.
+        - Avalik IP muutus, kui masin oli vahepeal seisatud. Vaata uus aadress vahelehelt **Details**.
+        - Vahelehel **Security** peab grupis olema reegel `HTTP`, port 80, allikas `0.0.0.0/0`.
+
+Vali terminalis kogu väljund hiirega, kopeeri (`Ctrl+C`) ja salvesta oma arvutis faili `02-ssm.txt`.
+
+### 1.5 Kes masinas käis
 
 Ava **Systems Manager → Session Manager → Session history**. Seal on sinu seanss, kasutaja ja aeg. Sama info on CloudTrailis, mis salvestab kõik AWS-i API kutsed.
 
