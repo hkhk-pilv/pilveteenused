@@ -81,14 +81,28 @@ nav:
     - Kodutöö: k01/kodutoo.md
   - K2 · Salvestus, andmebaasid ja saladused:
     - Kava: k02/index.md
+    - Loeng: k02/loeng.md
+    - Praktikum: k02/lab.md
+    - Kodutöö: k02/kodutoo.md
   - K3 · Võrk ja kõrge käideldavus:
     - Kava: k03/index.md
+    - Loeng: k03/loeng.md
+    - Praktikum: k03/lab.md
+    - Kodutöö: k03/kodutoo.md
   - K4 · Azure:
     - Loeng: k04/loeng.md
+    - Praktikum: k04/lab.md
+    - Kodutöö: k04/kodutoo.md
   - K5 · Haldus käsurealt ja taristu koodina:
     - Kava: k05/index.md
+    - Loeng: k05/loeng.md
+    - Praktikum: k05/lab.md
+    - Kodutöö: k05/kodutoo.md
   - K6 · Opereerimine, kulu ja pakkuja valik:
     - Kava: k06/index.md
+    - Loeng: k06/loeng.md
+    - Praktikum: k06/lab.md
+    - Kodutöö: k06/kodutoo.md
 
 extra_css:
 - stylesheets/extra.css
