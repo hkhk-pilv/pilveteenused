@@ -71,6 +71,7 @@ nav:
 - Kursus:
   - Avaleht: index.md
   - AWS-i konto: aws-konto.md
+  - Kolm pilve kõrvuti: kolm-pilve.md
 - Kohtumised:
   - K1 · Mis on pilv:
     - Loeng: k01/loeng.md
