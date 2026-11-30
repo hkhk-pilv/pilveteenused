@@ -23,12 +23,12 @@ Free plani saab ainult uus klient. Kui sul on kunagi olnud AWS-i konto, loe enne
 AWS-i konto luuakse **AWS Builder ID** kaudu. Builder ID on sinu isiklik profiil ja AWS-i konto on selle all üks projekt.
 
 1. Ava <https://aws.amazon.com/free/> ja vajuta **Create a free account**.
-2. Kirjuta lahtrisse **Email** oma e-posti aadress ja vajuta **Continue with email**. Teine võimalus on logida sisse Google'i, GitHubi või Apple'i kontoga.
-3. Kinnita e-post koodiga, mis tuleb kirjaga. AWS teatab, et Builder ID on loodud, ja jätkab konto loomisega.
+2. Vali **Continue with Google** ja logi sisse oma kooli Google'i kontoga. Nii kaitseb AWS-i kontot kooli konto kaheastmeline kinnitamine ja eraldi parooli pole vaja. Kui kooli Google'i kontot pole, kirjuta lahtrisse **Email** oma e-posti aadress ja vajuta **Continue with email**.
+3. E-postiga registreerudes kinnita aadress koodiga, mis tuleb kirjaga. AWS teatab, et Builder ID on loodud, ja jätkab konto loomisega.
 4. Sisesta kontaktandmed: **Country or Region** on Estonia, aadress tuleb kirjutada käsitsi (**Enter address manually**) ja telefoni ette vali `+372`. Kinnita telefoninumber SMS-iga.
 5. Kui AWS küsib makseviisi, sisesta kaart. Seda kasutatakse ainult isiku kontrolliks ja Free planil sealt raha ei võeta. Enamikult uutelt kasutajatelt makseviisi ei küsita.
 
-Konto valmimisel avaneb AWS-i konsool. Esimene aken pakub koodiagendi ühendamist (**Get started by connecting your agent**). Seda pole vaja: sulge aken paremal üleval ristiga.
+Konto valmimisel avaneb AWS-i konsool. AWS annab kontole ehk projektile automaatse nime, näiteks „Dream It Ship It“, ja paneb selle sinu lähimasse regiooni Stockholmi. Esimene aken pakub koodiagendi ühendamist (**Get started by connecting your agent**). Seda pole vaja: sulge aken paremal üleval ristiga.
 
 ## 2. Kontrolli, et plaan on Free
 
@@ -75,7 +75,7 @@ Eelarvehäire saadab e-kirja, kui midagi hakkab raha kulutama. See ei peata mida
 
 ??? success "Oodatav tulemus"
 
-    **Budgets** all on kaks eelarvet. Zero spend budget võib saata esimese kirja juba samal päeval. See on oodatud: kiri tähendab, et häire töötab.
+    **Budgets** all on kaks eelarvet. Zero spend budget võib saata esimese kirja juba samal päeval. See on oodatud: kiri tähendab, et häire töötab. Eelarve loomise eest annab AWS 20 dollarit krediiti juurde, krediidi jääk on nüüd 120 dollarit.
 
 ## 6. Regioon
 
