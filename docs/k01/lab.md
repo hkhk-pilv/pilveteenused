@@ -67,7 +67,22 @@ Enne masina loomist vaatad, kus ja millest masina saab teha. Kõik valikud, mida
 
 ### 2.1 Regioonid ja tsoonid
 
-Regioon on kirjas brauseri aadressiribal: `eu-north-1` on Stockholm. Iga regioon on eraldi ja konsool näitab korraga ainult ühe regiooni ressursse.
+Regioon on kirjas brauseri aadressiribal: `eu-north-1` on Stockholm. Ava konsooli alt vasakult **CloudShell** ja vaata, milliseid regioone AWS-il on ja kas sa pääsed neisse ([regioonid ja tsoonid](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)):
+
+```bash
+aws ec2 describe-regions --query 'Regions[].RegionName' --output table
+aws ec2 describe-instances --region eu-north-1 --query 'length(Reservations)'
+aws ec2 describe-instances --region eu-central-1 --query 'length(Reservations)'
+```
+
+??? success "Oodatav tulemus"
+    Esimene käsk näitab umbes 17 regiooni, Stockholm `eu-north-1` ja Frankfurt `eu-central-1` nende seas. Stockholmi päring vastab numbriga. Frankfurdi päring annab vea `UnauthorizedOperation`.
+
+??? question "Kontrolli ennast"
+    Miks ei pääse sa Frankfurdi regiooni, kuigi see on olemas?
+
+    ??? success "Vastus"
+        Uus Free plani konto on AWS-i organisatsioonis, mille poliitika (SCP) lubab kasutada ainult ühte regiooni. Ettevõtted teevad sama: näiteks lubatakse ainult ELi regioonid, et isikuandmed ei satuks kogemata EList välja. See on regioonide ja SCP-poliitika koht, mida töökohas sageli seadistatakse.
 
 Ava **EC2 → Dashboard** ja leia paremalt **Zones** või **Service health**. Mitu käideldavustsooni on regioonis `eu-north-1` ja mis nimed neil on ([regioonid ja tsoonid](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html))?
 
