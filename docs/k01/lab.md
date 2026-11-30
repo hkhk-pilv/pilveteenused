@@ -7,7 +7,7 @@ tags:
 
 # Praktikum: esimene masin konsoolis
 
-Täna lood AWS-i veebikonsoolis oma esimese virtuaalmasina `veeb-1`. Käsurida põhiosas vaja ei ole. Vaatad, kust masina saab, millest see koosneb, mida see maksab ja mis juhtub, kui seda seisata. Proovid masina suuruse muutmist, lisaketast ja automaatset taastamist.
+Täna lood AWS-i veebikonsoolis oma esimese virtuaalmasina `veeb-1`, logid sellesse SSH-ga ja haldad seda edasi CloudShellis käsurealt. Vaatad, kust masina saab, millest see koosneb, mida see maksab ja mis juhtub, kui seda seisata. Proovid masina suuruse muutmist, lisaketast ja automaatset taastamist.
 
 ## Algseis ja tulemus
 
@@ -23,12 +23,10 @@ Sinu ülesanne:
 - kontrollida kontot: kaheastmeline kinnitamine, eelarvehäired ja regioon;
 - leida konsoolist regioonid, tsoonid, masina tüübid ja Free plani jääk;
 - luua masin `veeb-1` ja turvagrupp `veeb-sg` ning lisada sildid;
-- jälgida masinat süsteemilogi, olekukontrollide ja graafikutega;
-- seisata ja käivitada masin;
-- muuta masina suurust, lisada kustutamise kaitse, lisaketas ja taastamise alarm;
-- teha ekraanipilt masinate loendist ja laadida see GitHubi faili `logid/01-masinad.png`.
-
-Esitad ühe faili: ekraanipildi `logid/01-masinad.png`. Automaatkontroll kontrollib, et see on olemas ja on PNG-pilt.
+- leida masin CloudShellis siltide järgi ja vaadata selle olekut;
+- logida SSH-ga oma arvutist sisse ja sulgeda siis port 22;
+- muuta käsurealt masina suurust, lisada kustutamise kaitse, lisaketas ja taastamise alarm;
+- esitada CloudShellis tehtud tõend `logid/01-masinad.txt`.
 
 ??? abstract "Õpiväljundid"
     1. Seadistad AWS-i konto nii, et igapäevane töö ei käi root-kasutajaga ja kulu on jälgitav.
@@ -159,7 +157,7 @@ Ava **EC2**, vasakult **Instances**, ja vajuta **Launch instance**. Joonisel 3.1
 - **Name**: `veeb-1`;
 - **Application and OS Images**: **Amazon Linux 2023**, vaikimisi valik;
 - **Instance type**: `t3.micro`;
-- **Key pair name**: jäta tühjaks. Kui vajutad lõpus **Launch instance**, küsib AWS hüpikaknas võtme kohta: vali **Proceed without key pair** ja vajuta uuesti **Launch instance**. SSH-võtit pole vaja, masinasse saad järgmises praktikumis brauseri kaudu;
+- **Key pair name**: vajuta **Create new key pair**, nimi `veeb-voti`, tüüp **ED25519**, vorming **.pem**. Brauser laadib alla faili `veeb-voti.pem`: see on sinu privaatne võti ja seda ei saa hiljem uuesti alla laadida. Osas 5 logid sellega SSH-ga sisse;
 - **Default AWS service access**: jäta märkimata. See annaks masinale kohe valmis IAM-rolli. Praktikumis 2 teed rolli ise ja näed, mis juhtub, kui rolli pole;
 - **Network settings**: vajuta **Edit**. **Auto-assign public IP**: **Enable**. Vali **Create security group**, nimi `veeb-sg`, kirjeldus „Veebiserver“. Eemalda SSH reegel ja lisa reegel **HTTP**, allikas **Anywhere**. Õppimiseks sobib see nii, töökohas kasutatakse HTTPS-i (port 443) ja vajadusel piiratakse allikaid. Järgmises praktikumis paned masinasse veebiserveri ja siis on port 80 juba lahti;
 - ülejäänu jäta vaikimisi.
@@ -237,104 +235,259 @@ Vali `veeb-1`, vaheleht **Tags → Manage tags** ja lisa:
 ??? success "Oodatav tulemus"
     Masinal on neli silti: `Name` ja kolm uut. **Instances** loendis saad otsinguribal filtreerida näiteks `Keskkond = test`.
 
-## Osa 4 · Masina jälgimine
+## Osa 4 · CloudShell: masin käsurealt
 
-Masinasse sisse veel ei saa: SSH-võtit pole ja port 22 on kinni. Konsool näitab siiski palju.
+Konsoolis tegid masina klõpsudega. Edasine töö käib käsureal, nagu süsteemiadministraatori igapäevatöö. **CloudShell** on brauseris töötav Linuxi terminal, kus AWS CLI on juba sinu kasutajaga sisse logitud ([CloudShell](https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html)). Ava see konsooli alt vasakult nupuga **CloudShell**.
 
-### 4.1 Süsteemilogi ja ekraanipilt
+### 4.1 Leia masin siltide järgi
 
-Vali `veeb-1` ja **Actions → Monitor and troubleshoot → Get system log**. Logi on see, mida masin kirjutab käivitumisel ekraanile. Leia logist Amazon Linuxi versioon ja rida, kus `cloud-init` lõpetab. Siis vali **Get instance screenshot**.
+Ühes kontos võib olla sadu masinaid. Neid otsitakse siltide järgi, mitte ID järgi. Salvesta masina andmed muutujatesse ja faili `k01.env`, sest CloudShell võib vahepeal sulguda.
+
+```bash
+mkdir -p ~/k01/logid && cd ~/k01
+ID=$(aws ec2 describe-instances --filters Name=tag:Name,Values=veeb-1 Name=instance-state-name,Values=running \
+  --query 'Reservations[0].Instances[0].InstanceId' --output text)
+SG=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].SecurityGroups[0].GroupId' --output text)
+IP=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
+printf 'ID=%s\nSG=%s\nIP=%s\n' $ID $SG $IP | tee k01.env
+aws ec2 describe-instances --filters Name=tag:Kursus,Values=pilveteenused \
+  --query 'Reservations[].Instances[].[Tags[?Key==`Name`]|[0].Value,InstanceId,InstanceType,State.Name,Placement.AvailabilityZone,PublicIpAddress]' \
+  --output table | tee logid/01-masinad.txt
+```
+
+Võti `--query` valib JSON-vastusest vajalikud väljad ja `--output table` teeb neist tabeli. Kui CloudShell vahepeal sulgub, loe muutujad tagasi käsuga `source ~/k01/k01.env`.
 
 ??? success "Oodatav tulemus"
-    Logi lõpus on rida `Cloud-init ... finished at ...`. Ekraanipildil on Linuxi sisselogimisaken, nagu oleks masinal monitor ([masinale ei pääse ligi](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshoot-unreachable-instance.html)).
+    `k01.env` failis on masina ID `i-0…`, turvagrupi ID `sg-0…` ja avalik IP. Tabelis on rida `veeb-1`, `t3.micro`, `running`, tsoon ja IP.
 
-### 4.2 Olekukontrollid ja mõõdikud
+??? warning "Kui ID on `None`"
+    Masinal pole silti `Name=veeb-1` või masin ei tööta. Kontrolli konsoolis nime ja olekut.
 
-Ava vaheleht **Status and alarms**, siis **Monitoring**. Vaata graafikuid **CPU utilization** ja **Network in**. Andmed tulevad viieminutilise viivitusega ([mõõdikud](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html)).
+### 4.2 Olek ja süsteemilogi
+
+```bash
+aws ec2 describe-instance-status --instance-ids $ID \
+  --query 'InstanceStatuses[0].[SystemStatus.Status,InstanceStatus.Status]' --output text
+aws ec2 get-console-output --instance-id $ID --latest --output text | tail -20
+```
+
+??? success "Oodatav tulemus"
+    Esimene käsk näitab `ok ok`. Teine näitab masina käivituse viimaseid ridu, nagu oleks masinal monitor: kerneli teated ja `cloud-init` lõpp.
 
 ??? question "Kontrolli ennast"
-    Mis vahe on **System status check** ja **Instance status check** vahel?
+    Mis vahe on **System status** ja **Instance status** vahel?
 
     ??? success "Vastus"
-        System status check kontrollib AWS-i poolt: füüsilist serverit ja võrku. Kui see ebaõnnestub, on viga pakkuja poolel ja aitab masina seiskamine ja käivitamine, sest siis kolib masin teise serverisse. Instance status check kontrollib sinu operatsioonisüsteemi: näiteks täis ketast või vigast seadistust.
+        System status kontrollib AWS-i poolt: füüsilist serverit ja võrku. Kui see ebaõnnestub, aitab masina seiskamine ja käivitamine, sest siis kolib masin teise serverisse. Instance status kontrollib sinu operatsioonisüsteemi, näiteks täis ketast või vigast seadistust.
 
-## Osa 5 · Seiskamine ja käivitamine
+## Osa 5 · SSH oma arvutist
 
+Linuxi serverisse logitakse tavaliselt SSH-ga. Selleks on vaja avatud porti 22 ja võtmepaari: avalik võti on masinas, privaatne võti on sinu arvutis failis `veeb-voti.pem` (samm 3.1). Selle osa teed oma arvuti terminalis, mitte CloudShellis.
 
-Kirjuta üles masina avalik IP. Vali **Instance state → Stop instance**, oota olekut **Stopped**, siis **Start instance** ([masina elutsükkel](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)).
+### 5.1 Ava port 22 ainult endale
 
-**Mõtle enne:** mis on pärast käivitamist teistsugune?
-
-??? success "Oodatav tulemus"
-    Avalik IP on uus. Masina ID, ketas, tsoon ja sildid on samad. Sellepärast ei anta kasutajale masina IP-d, vaid nimi või koormusjaoturi aadress (praktikum 2).
-
-## Osa 6 · Suurus, kaitse ja lisaketas
-
-### 6.1 Masina suuruse muutmine
-
-Kui masinal jääb mälu väheks, saab tüüpi muuta ilma uut masinat tegemata. Selleks peab masin seisma ([suuruse muutmine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html)).
-
-1. Seiska `veeb-1`.
-2. **Actions → Instance settings → Change instance type**, vali `t3.small` ja vajuta **Change**.
-3. Käivita masin ja vaata vahelehelt **Details**, mis tüüp on.
-4. Muuda tüüp tagasi `t3.micro`-ks samamoodi.
+Port 22 kõigile lahti olla ei tohi: robotid proovivad seda pidevalt. Ava konsoolis **EC2 → Security Groups → veeb-sg → Edit inbound rules → Add rule**: **Type** `SSH`, **Source** **My IP**. Vajuta **Save rules**.
 
 ??? success "Oodatav tulemus"
-    Pärast käivitamist on tüüp `t3.small`, masina ID ja ketas on samad. Tagasi muutmisel jälle `t3.micro`.
+    Turvagrupis on kaks reeglit: HTTP kõikjalt ja SSH ainult sinu aadressilt kujul `x.x.x.x/32`. `/32` tähendab täpselt ühte aadressi.
+
+### 5.2 Logi sisse
+
+Privaatne võti peab olema loetav ainult sulle, muidu SSH keeldub seda kasutamast. Vali masin, vajuta **Connect**, vaheleht **SSH client**: seal on sinu masina jaoks valmis käsk ([SSH-ga ühendamine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html)).
+
+=== "Linux, macOS, WSL"
+
+    ```bash
+    mkdir -p ~/.ssh && mv ~/Downloads/veeb-voti.pem ~/.ssh/
+    chmod 400 ~/.ssh/veeb-voti.pem
+    ssh -i ~/.ssh/veeb-voti.pem ec2-user@<avalik-IP>
+    ```
+
+=== "Windows PowerShell"
+
+    Windowsis on SSH klient olemas, eraldi programmi pole vaja.
+
+    ```powershell
+    Move-Item $HOME\Downloads\veeb-voti.pem $HOME\.ssh\
+    icacls $HOME\.ssh\veeb-voti.pem /inheritance:r /grant:r "$($env:USERNAME):R"
+    ssh -i $HOME\.ssh\veeb-voti.pem ec2-user@<avalik-IP>
+    ```
+
+Esimesel ühendusel küsib SSH, kas usaldad masinat: kirjuta `yes`.
+
+??? success "Oodatav tulemus"
+    Viip muutub kujule `[ec2-user@ip-172-31-… ~]$`. Oled masinas.
+
+??? warning "Kui ühendus ei õnnestu"
+    - `Permission denied (publickey)`: vale võtmefail või vale kasutaja. Amazon Linuxi kasutaja on `ec2-user`.
+    - `UNPROTECTED PRIVATE KEY FILE`: faili õigused on liiga laiad, korda `chmod 400` või `icacls` käsku.
+    - `Connection timed out`: port 22 pole sinu aadressile lahti. Kooli võrgus võib port 22 väljapoole olla kinni, siis kasuta CloudShelli (vihje allpool).
+
+??? tip "Vihje: SSH CloudShellist ajutise võtmega"
+    Kui oma arvutist ei saa, logi sisse CloudShellist. **EC2 Instance Connect** saadab masinale ajutise võtme, mis kehtib 60 sekundit ([EC2 Instance Connect](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-eic.html)). Ava port 22 CloudShelli aadressile (`curl -s https://checkip.amazonaws.com`) ja käivita:
+
+    ```bash
+    ssh-keygen -t ed25519 -f ~/.ssh/k01 -N '' -q
+    aws ec2-instance-connect send-ssh-public-key --instance-id $ID --instance-os-user ec2-user --ssh-public-key file://~/.ssh/k01.pub
+    ssh -i ~/.ssh/k01 ec2-user@$IP
+    ```
+
+### 5.3 Vaata masinat seestpoolt
+
+Masin saab enda kohta andmeid **metaandmete teenusest** aadressil `169.254.169.254`, mis vastab ainult masina seest. Esimene päring küsib lühiajalise võtme, järgmised kasutavad seda ([metaandmed](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html)).
+
+```bash
+whoami; hostname; uptime
+df -h /; free -m; ip -br addr
+T=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 60")
+for k in instance-id instance-type placement/availability-zone public-ipv4 local-ipv4; do
+  echo "$k: $(curl -s -H "X-aws-ec2-metadata-token: $T" http://169.254.169.254/latest/meta-data/$k)"
+done
+exit
+```
+
+??? success "Oodatav tulemus"
+    Kasutaja on `ec2-user`, ketas 8 GB, mälu umbes 900 MB. `ip` näitab ainult privaatset aadressi `172.31.…`. Metaandmetes on sama ID, tüüp, tsoon ja avalik IP, mida nägid konsoolis.
 
 ??? question "Kontrolli ennast"
-    Miks ei saa töötava masina tüüpi muuta?
+    Miks ei ole avalik IP masina enda võrguliidesel?
 
     ??? success "Vastus"
-        Uus tüüp tähendab teist füüsilist serverit, kus on rohkem protsessoreid ja mälu. Masin tuleb peatada, et AWS saaks selle teise serverisse käivitada. Seda nimetatakse **vertikaalseks skaleerimiseks**. Masinate lisamine on **horisontaalne skaleerimine**, seda teed järgmises praktikumis.
+        Masinal on ainult privaatne aadress. Avaliku aadressi tõlgib AWS-i võrk privaatseks (NAT). Masin teab oma avalikku aadressi ainult metaandmetest.
+
+### 5.4 Sulge port 22
+
+Kui töö masinas on tehtud, eemalda konsoolis turvagrupist `veeb-sg` SSH reegel. Kontrolli CloudShellis:
+
+```bash
+aws ec2 describe-security-groups --group-ids $SG --query 'SecurityGroups[0].IpPermissions[].FromPort' --output text | tee -a logid/01-masinad.txt
+```
+
+??? success "Oodatav tulemus"
+    Ainult `80`. Port 22 on jälle kinni.
+
+??? question "Kontrolli ennast"
+    SSH-ga sisselogimiseks oli vaja avada port, teada oma IP-d ja hoida võtmefaili. Mis juhtub, kui serveriruumis on 30 serverit ja 5 administraatorit?
+
+    ??? success "Vastus"
+        Igal serveril peab olema iga administraatori võti ja port 22 lubatud kõigilt administraatorite aadressidelt. Kui keegi lahkub või võtmefail läheb kaotsi, tuleb võtmed kõigis serverites vahetada. Järgmises praktikumis teed sama ilma avatud pordi ja võtmeta, Session Manageriga.
+
+## Osa 6 · Masina haldus käsurealt
+
+### 6.1 Seiska, muuda suurust, käivita
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 330" role="img" aria-label="EC2 masina elutsükkel: pending, running, stopping, stopped, shutting-down ja terminated; running ja stopped vahel Stop ja Start" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="20" width="110" height="44" rx="6"/><text class="b" x="65.0" y="47.0" text-anchor="middle">AMI</text>
+<line class="a" x1="120" y1="42" x2="158" y2="42" marker-end="url(#lxa)"/><text class="s" x="139.0" y="36.0" text-anchor="middle">Launch</text>
+<rect class="box" x="160" y="20" width="120" height="44" rx="6"/><text class="b" x="220.0" y="47.0" text-anchor="middle">pending</text>
+<line class="a" x1="220" y1="64" x2="220" y2="98" marker-end="url(#lxa)"/>
+<rect class="ok" x="160" y="100" width="120" height="44" rx="6"/><text class="b" x="220.0" y="119.0" text-anchor="middle">running</text><text class="s" x="220.0" y="135.0" text-anchor="middle">maksab</text>
+<line class="a" x1="280" y1="122" x2="338" y2="122" marker-end="url(#lxa)"/><text class="s" x="309.0" y="116.0" text-anchor="middle">Stop</text>
+<rect class="box" x="340" y="100" width="120" height="44" rx="6"/><text class="b" x="400.0" y="127.0" text-anchor="middle">stopping</text>
+<line class="a" x1="460" y1="122" x2="518" y2="122" marker-end="url(#lxa)"/>
+<rect class="hi" x="520" y="100" width="150" height="44" rx="6"/><text class="b" x="595.0" y="119.0" text-anchor="middle">stopped</text><text class="s" x="595.0" y="135.0" text-anchor="middle">ketas maksab</text>
+<path class="a" d="M 595 100 V 42 H 282" marker-end="url(#lxa)"/>
+<text class="s" x="440" y="36" text-anchor="middle">Start</text>
+<line class="a" x1="220" y1="144" x2="220" y2="178" marker-end="url(#lxa)"/><text class="s" x="220.0" y="155.0" text-anchor="middle">Terminate</text>
+<rect class="box" x="160" y="180" width="120" height="44" rx="6"/><text class="b" x="220.0" y="207.0" text-anchor="middle">shutting-down</text>
+<line class="a" x1="220" y1="224" x2="220" y2="248" marker-end="url(#lxa)"/>
+<rect class="bad" x="160" y="250" width="120" height="44" rx="6"/><text class="b" x="220.0" y="269.0" text-anchor="middle">terminated</text><text class="s" x="220.0" y="285.0" text-anchor="middle">ei maksa</text>
+<path class="a" d="M 595 144 V 272 H 282" marker-end="url(#lxa)"/>
+<text class="s" x="440" y="266" text-anchor="middle">Terminate</text>
+<text class="s" x="10" y="320" text-anchor="start">Seisatud masina saab uuesti käivitada, kustutatud masinat mitte.</text>
+</svg>
+<figcaption>Joonis 6.1. Masina olekud (Talvik, 2026).</figcaption>
+</figure>
+
+
+Masina tüüpi saab muuta ainult seisatud masinal. Avalik IP muutub seiskamisel, sellepärast küsid selle pärast uuesti ([suuruse muutmine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html), [masina elutsükkel](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)).
+
+```bash
+aws ec2 stop-instances --instance-ids $ID --query 'StoppingInstances[0].CurrentState.Name' --output text
+aws ec2 wait instance-stopped --instance-ids $ID
+aws ec2 modify-instance-attribute --instance-id $ID --instance-type t3.small
+aws ec2 start-instances --instance-ids $ID --query 'StartingInstances[0].CurrentState.Name' --output text
+aws ec2 wait instance-running --instance-ids $ID
+aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].[InstanceType,PublicIpAddress]' --output text
+```
+
+??? success "Oodatav tulemus"
+    Tüüp on `t3.small` ja avalik IP on teine kui enne. Masina ID ja ketas on samad.
+
+Muuda tüüp samamoodi tagasi `t3.micro`-ks: seiska, `modify-instance-attribute` väärtusega `t3.micro`, käivita. `t3.small` ei kuulu Free plani tasuta tüüpide hulka.
+
+??? question "Kontrolli ennast"
+    Mis on vertikaalne ja mis horisontaalne skaleerimine?
+
+    ??? success "Vastus"
+        Vertikaalne on suurem masin, nagu siin: vajab seiskamist. Horisontaalne on rohkem masinaid koormusjaoturi taga, seda teed järgmises praktikumis.
 
 ### 6.2 Kaitse kogemata kustutamise eest
 
-Vali `veeb-1` ja **Actions → Instance settings → Change termination protection**, märgi **Enable** ja salvesta. Proovi nüüd masinat kustutada: **Instance state → Terminate instance** ([kustutamise kaitse](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingDisableAPITermination.html)).
+```bash
+aws ec2 modify-instance-attribute --instance-id $ID --disable-api-termination
+aws ec2 terminate-instances --instance-ids $ID
+```
 
 ??? success "Oodatav tulemus"
-    AWS annab vea, et masinal on kustutamise kaitse. Masin jääb tööle. Kaitse jääb sisse, sest `veeb-1` on vaja järgmistes kohtumistes.
+    Teine käsk annab vea `OperationNotPermitted`: masinal on kustutamise kaitse. Kaitse jääb sisse, sest `veeb-1` on vaja järgmistes praktikumides. Välja lülitab selle `--no-disable-api-termination`.
 
 ### 6.3 Lisaketas
 
-Andmed hoitakse tavaliselt operatsioonisüsteemist eraldi kettal. Siis saab ketta teise masinasse tõsta või eraldi varundada ([ketta loomine](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-volume.html)).
+Andmed hoitakse operatsioonisüsteemist eraldi kettal. Ketas peab olema masinaga samas tsoonis ([ketta loomine](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-volume.html)).
 
-1. Vaata `veeb-1` vahelehelt **Details** tema tsoon.
-2. Ava **EC2 → Volumes → Create volume**. Tüüp `gp3`, suurus `2` GiB, **Availability Zone** sama mis `veeb-1`-l. Lisa silt `Name` = `veeb-andmed`.
-3. Vali uus ketas ja **Actions → Attach volume**, masin `veeb-1`.
+```bash
+AZ=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].Placement.AvailabilityZone' --output text)
+VOL=$(aws ec2 create-volume --availability-zone $AZ --size 2 --volume-type gp3 \
+  --tag-specifications 'ResourceType=volume,Tags=[{Key=Name,Value=veeb-andmed},{Key=Kursus,Value=pilveteenused}]' \
+  --query VolumeId --output text)
+echo "VOL=$VOL" >> k01.env
+aws ec2 wait volume-available --volume-ids $VOL
+aws ec2 attach-volume --volume-id $VOL --instance-id $ID --device /dev/sdf --query State --output text
+```
 
 ??? success "Oodatav tulemus"
-    Ketas `veeb-andmed` on olekus **In-use**. Masina vahelehel **Storage** on kaks ketast. Järgmises praktikumis vormindad selle terminalis ja võtad kasutusele.
+    `attaching`. Konsoolis on masina vahelehel **Storage** nüüd kaks ketast. Järgmises praktikumis vormindad lisaketta ja võtad kasutusele.
 
 ??? question "Kontrolli ennast"
-    Proovi teha ketas teises tsoonis ja lisada see `veeb-1`-le. Mis juhtub ja miks?
+    Mis juhtub, kui lood ketta teises tsoonis kui masin?
 
     ??? success "Vastus"
-        Teises tsoonis ketast masinate loendis ei pakuta. EBS-ketas on ühes tsoonis ja seda saab lisada ainult sama tsooni masinale. Teise tsooni saab ketta viia snapshot'i kaudu (praktikum 2).
+        `attach-volume` annab vea. EBS-ketas on ühes tsoonis ja seda saab lisada ainult sama tsooni masinale. Teise tsooni saab ketta viia snapshot'i kaudu.
 
 ### 6.4 Masin taastab end ise
 
-Kui füüsiline server, millel masin töötab, läheb katki, ebaõnnestub **System status check**. Alarm võib siis masina automaatselt teise serverisse taastada ([alarmi tegevused](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UsingAlarmActions.html)).
+Kui füüsiline server, millel masin töötab, läheb katki, ebaõnnestub **System status check**. CloudWatchi alarm taastab masina siis automaatselt teises serveris ([taastamine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html)).
 
-Vali `veeb-1`, vaheleht **Status and alarms → Manage CloudWatch alarms → Create an alarm**:
-
-- **Alarm action**: **Recover**;
-- **Alarm thresholds**: **Status check failed: system**, 2 järjestikust perioodi 1 minut;
-- **Alarm name**: `veeb-1-taastamine`.
+```bash
+aws cloudwatch put-metric-alarm --alarm-name veeb-1-taastamine \
+  --namespace AWS/EC2 --metric-name StatusCheckFailed_System --dimensions Name=InstanceId,Value=$ID \
+  --statistic Maximum --period 60 --evaluation-periods 2 --threshold 1 --comparison-operator GreaterThanOrEqualToThreshold \
+  --alarm-actions arn:aws:automate:eu-north-1:ec2:recover
+aws cloudwatch describe-alarms --alarm-names veeb-1-taastamine --query 'MetricAlarms[0].[AlarmName,StateValue]' --output text
+```
 
 ??? success "Oodatav tulemus"
-    **CloudWatch → Alarms** all on `veeb-1-taastamine` olekus **OK**. Kümme alarmi on Free planil tasuta.
+    `veeb-1-taastamine OK` või esimestel minutitel `INSUFFICIENT_DATA`. Kümme alarmi on Free planil tasuta.
 
-## Osa 7 · Ekraanipilt
+## Osa 7 · Tõend ja seiskamine
 
-Lisa masinate loendisse veerg **Availability Zone**, kui seda pole (hammasrattaikoon tabeli kohal). Tee ekraanipilt loendist, kus on näha `veeb-1`, tema olek, tsoon ja tüüp. Windowsis teeb ekraanipildi klahvikombinatsioon ++win+shift+s++.
+Lisa tõendisse masina praegune olek ja seiska masin järgmiseks praktikumiks:
 
-Ava **Billing and Cost Management → Free plan** ja vaata, kui palju krediiti kulus. Masin `veeb-1` jääb järgmiseks praktikumiks alles. Kui täna rohkem ei jätka, seiska see: **Instance state → Stop instance**.
+```bash
+aws ec2 describe-instances --instance-ids $ID \
+  --query 'Reservations[0].Instances[0].[InstanceType,State.Name,BlockDeviceMappings[].DeviceName]' --output text | tee -a logid/01-masinad.txt
+aws ec2 stop-instances --instance-ids $ID --query 'StoppingInstances[0].CurrentState.Name' --output text
+```
+
+Ava **Billing and Cost Management → Free plan** ja vaata, kui palju krediiti kulus. Seisatud masin ei maksa tööaja eest, ketas maksab edasi.
 
 ## Töö esitamine
 
-Esitad ekraanipildi `01-masinad.png`. Kuidas repositoorium tekib ja kuidas faili üles laadida, on lehel [Töö esitamine](../esitamine.md).
-
+Esitad faili `logid/01-masinad.txt`. Laadi see CloudShellist alla (**Actions → Download file**, tee `k01/logid/01-masinad.txt`) ja üles oma repositooriumi kausta `logid`, vaata [Töö esitamine](../esitamine.md). Automaatkontroll otsib failist masinat `veeb-1` tüübiga `t3.micro`, turvagrupi porti `80` ilma pordita `22` ja kahte ketast.
 
 Tulemuse näed Classroom 50-s.
 
