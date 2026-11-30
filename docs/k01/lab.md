@@ -97,7 +97,7 @@ Ava **EC2 → Instance Types**. Otsi `t3.micro` ja `t3.large` ning võrdle vCPU-
     Mitu korda kallim on `t3.large` kui `t3.micro` ja mitu korda rohkem on tal mälu?
 
     ??? success "Vastus"
-        `t3.micro` on 2 vCPU ja 1 GiB, `t3.large` 2 vCPU ja 8 GiB. Hind on umbes 8 korda suurem, sama palju kui mälu. Protsessoreid on mõlemal kaks.
+        `t3.micro` on 2 vCPU ja 1 GiB, Linuxiga 0,0108 dollarit tunnis. `t3.large` on 2 vCPU ja 8 GiB, 0,0864 dollarit tunnis (Stockholm, november 2026). Hind on 8 korda suurem, sama palju kui mälu. Protsessoreid on mõlemal kaks. Veerus **Free tier** on `t3.micro` juures `true` ja `t3.large` juures `false`: Free planiga saab kasutada ainult väikseid tüüpe. Windowsiga on hind peaaegu kaks korda suurem, sest selles on Windowsi litsents.
 
 ### 2.3 Free plan ja kulu
 
