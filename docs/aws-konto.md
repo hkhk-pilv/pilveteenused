@@ -60,7 +60,7 @@ AWS-i kontoga saab käivitada masinaid, mis maksavad raha. Kui keegi saab sinu p
 
 Uuel kontol ei logi sa sisse root-kasutajana ja eraldi IAM-kasutajat `admin` pole vaja. Builder ID kaudu sisse logides saad rolli `AccountFullAccessRole`, millel on kontol kõik õigused peale arvelduse ja organisatsiooni seadete. Rolli võtmed on ajutised ja sinu sisselogimist kaitseb Google'i või Builder ID kaheastmeline kinnitamine.
 
-AWS on uutel kontodel IAM-kasutajatele konsooli parooli andmise keelanud. Kui proovid `admin` kasutajale parooli anda, tuleb veateade, mis viitab SCP-poliitikale (service control policy). See on ootuspärane.
+Uus konto on AWS-i hallatud organisatsioonis, mille poliitikad (SCP, [service control policy](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)) piiravad, mida kontol teha saab. Meie proovis novembris 2026 keelas SCP IAM-kasutajale konsooli parooli andmise ja teiste regioonide kasutamise. Kui proovid `admin` kasutajale parooli anda, tuleb veateade, mis viitab SCP-poliitikale. See on ootuspärane. Free plani ametlikud piirangud on [Free plani juhendis](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html).
 
 ??? success "Oodatav tulemus"
     Konsooli paremas ülanurgas on projekti nimi ja sinu nimi. CloudShellis näitab `aws sts get-caller-identity` rida `assumed-role/AccountFullAccessRole`.

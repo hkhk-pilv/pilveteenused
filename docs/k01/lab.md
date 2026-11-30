@@ -82,7 +82,7 @@ aws ec2 describe-instances --region eu-central-1 --query 'length(Reservations)'
     Miks ei pääse sa Frankfurdi regiooni, kuigi see on olemas?
 
     ??? success "Vastus"
-        Uus Free plani konto on AWS-i organisatsioonis, mille poliitika (SCP) lubab kasutada ainult ühte regiooni. Ettevõtted teevad sama: näiteks lubatakse ainult ELi regioonid, et isikuandmed ei satuks kogemata EList välja. See on regioonide ja SCP-poliitika koht, mida töökohas sageli seadistatakse.
+        Uus Free plani konto on AWS-i organisatsioonis, mille poliitika (SCP) lubab kasutada ainult ühte regiooni. Ettevõtted teevad sama: näiteks lubatakse ainult ELi regioonid, et isikuandmed ei satuks kogemata EList välja. AWS-i dokumentatsioonis on see üks SCP näidistest ([SCP-poliitikad](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html), [näide: regioonide piiramine](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_general.html)). Free plani piirangud on kirjas [Free plani juhendis](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) ja [KKK-s](https://aws.amazon.com/free/free-tier-faqs/). Seda, et uus konto lubab ainult ühte regiooni, AWS seal otse ei ütle: see on meie proovi tulemus novembris 2026.
 
 Ava **EC2 → Dashboard** ja leia paremalt **Zones** või **Service health**. Mitu käideldavustsooni on regioonis `eu-north-1` ja mis nimed neil on ([regioonid ja tsoonid](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html))?
 
