@@ -69,11 +69,14 @@ Igapäevaseks tööks teed eraldi kasutaja. Root'iga logid sisse ainult siis, ku
 
 Juhend piltidega: [IAM-kasutaja loomine](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html).
 
+!!! warning "Tähelepanu: kui IAM-kasutajale ei saa konsooli parooli anda"
+    Builder ID kaudu loodud uutel kontodel võib AWS keelata IAM-kasutajale konsooli parooli ja veateade viitab organisatsiooni SCP-poliitikale. Sel juhul jäta IAM-kasutaja vahele ja logi edaspidi sisse Builder ID-ga, nagu konto loomisel. Kontrolli, et Builder ID-l või Google'i kontol on kaheastmeline kinnitamine sees. Masinate õigused annad praktikumides niikuinii IAM-rollidega.
+
 Logi välja ja logi sisse kasutajana `admin` aadressilt, mille 5. sammus üles kirjutasid.
 
 ??? success "Oodatav tulemus"
 
-    Konsooli paremas ülanurgas on `admin @ <konto number>`.
+    Konsooli paremas ülanurgas on `admin @ <konto number>`. Kui IAM-kasutajat teha ei saanud, on seal sinu Builder ID nimi.
 
 ## 5. Eelarvehäired
 

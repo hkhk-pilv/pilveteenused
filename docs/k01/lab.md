@@ -55,7 +55,7 @@ Kui masin ei tööta ja põhjust ei leia, kustuta see ja tee uuesti sama nimega.
 
 Kui tegid konto juba kodus, kontrolli siin ainult tulemust. Kui ei teinud, tee [AWS-i konto juhend](../aws-konto.md) nüüd läbi.
 
-1. Konsooli paremas ülanurgas on `admin @ <konto-number>`, mitte root-kasutaja e-posti aadress.
+1. Konsooli paremas ülanurgas on `admin @ <konto-number>` või sinu Builder ID nimi, kui konto ei luba IAM-kasutajale konsooli parooli ([konto juhend](../aws-konto.md#4-tee-iam-kasutaja)).
 
     ??? warning "Kui sisse logitud on root-kasutaja"
         Logi välja ja logi sisse aadressilt, mille kirjutasid üles IAM-kasutaja loomisel (**Console sign-in URL**). Kui aadress kadus, leiad selle root-kasutajana **IAM** avalehelt, rida **Sign-in URL for IAM users**.
