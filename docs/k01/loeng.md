@@ -865,11 +865,56 @@ Pilve taga on andmekeskused kindlates kohtades. **Regioon** on geograafiline pii
 
 Kui masinad on kahes tsoonis, töötab teenus edasi ka siis, kui ühes andmekeskuses kaob vool. Ka suurtel pakkujatel on olnud mitmetunniseid katkestusi, mis on peatanud terve regiooni teenused. Seepärast hoitakse olulisi süsteeme mitmes tsoonis ja kõige olulisemaid mitmes regioonis. Regiooni valid nelja küsimuse järgi: kui kaugel on kasutajad, kus tohivad andmed seaduse järgi asuda, kas vajalik teenus on seal olemas ja mis on hind. Eestis ühelgi kolmest suurest regiooni ei ole. Lähimad on Stockholm (AWS `eu-north-1`, Azure Sweden Central) ja Soome (Google `europe-north1`). Dokumentatsioon: [AWS-i regioonid ja tsoonid](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html).
 
-??? question "Kontrolli ennast"
-    Lõid praktikumis masina regioonis `eu-north-1`. Järgmisel päeval avad konsooli, aga loendis masinat ei ole. Mis on kõige tõenäolisem põhjus?
+### Mitu regiooni
+
+Suured ettevõtted kasutavad korraga mitut regiooni. Põhjusi on kolm:
+
+- **Rike.** Kui terves regioonis on katkestus, töötab rakendus edasi teises regioonis, näiteks Euroopa asemel USA-s.
+- **Kasutajate lähedus.** Ameerika kasutaja saab vastuse kiiremini USA regioonist kui Stockholmist.
+- **Hind.** Sama masin maksab regiooniti erinevalt. USA regioonid on tavaliselt odavamad kui Euroopa omad, mõni Aasia regioon on kallim ([EC2 hinnad regiooniti](https://aws.amazon.com/ec2/pricing/on-demand/)).
+
+<figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
+<svg viewBox="0 0 690 280" role="img" aria-label="Rakendus kahes regioonis: Stockholmis põhikoht kahes tsoonis, Virginias koopia; DNS suunab kasutajad lähimasse või töötavasse regiooni" xmlns="http://www.w3.org/2000/svg">
+<style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
+<defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="10" y="20" width="300" height="150" rx="10"/>
+<text class="b" x="160" y="42" text-anchor="middle">Regioon eu-north-1 · Stockholm</text>
+<rect class="ok" x="30" y="60" width="125" height="50" rx="6"/><text class="b" x="92.5" y="82.0" text-anchor="middle">Tsoon a</text><text class="s" x="92.5" y="98.0" text-anchor="middle">veeb-1</text>
+<rect class="ok" x="165" y="60" width="125" height="50" rx="6"/><text class="b" x="227.5" y="82.0" text-anchor="middle">Tsoon b</text><text class="s" x="227.5" y="98.0" text-anchor="middle">veeb-2</text>
+<text class="s" x="160" y="140" text-anchor="middle">põhikoht, kasutajad Euroopas</text>
+<rect class="box" x="380" y="20" width="300" height="150" rx="10"/>
+<text class="b" x="530" y="42" text-anchor="middle">Regioon us-east-1 · Virginia</text>
+<rect class="hi" x="400" y="60" width="125" height="50" rx="6"/><text class="b" x="462.5" y="82.0" text-anchor="middle">Tsoon a</text><text class="s" x="462.5" y="98.0" text-anchor="middle">koopia</text>
+<rect class="hi" x="535" y="60" width="125" height="50" rx="6"/><text class="b" x="597.5" y="82.0" text-anchor="middle">Tsoon b</text><text class="s" x="597.5" y="98.0" text-anchor="middle">koopia</text>
+<text class="s" x="530" y="140" text-anchor="middle">varu, kasutajad Ameerikas</text>
+<line class="a d" x1="310" y1="85" x2="378" y2="85" marker-end="url(#lxa)"/>
+<text class="s" x="345" y="75" text-anchor="middle">andmed</text>
+<rect class="box" x="220" y="195" width="250" height="46" rx="6"/><text class="b" x="345.0" y="215.0" text-anchor="middle">DNS: üks nimi</text><text class="s" x="345.0" y="231.0" text-anchor="middle">suunab lähimasse või töötavasse</text>
+<line class="a" x1="300" y1="195" x2="160" y2="172" marker-end="url(#lxa)"/>
+<line class="a" x1="390" y1="195" x2="530" y2="172" marker-end="url(#lxa)"/>
+<text class="s" x="345" y="268" text-anchor="middle">Kui terve Euroopa regioon on maas, suunab DNS kasutajad teise regiooni.</text>
+</svg>
+<figcaption>Joonis 5.2. Rakendus mitmes regioonis (Talvik, 2026).</figcaption>
+</figure>
+
+
+Mitme regiooniga rakendus on keerulisem ja kallim: andmed tuleb hoida mõlemas kohas ja regioonide vaheline andmeliiklus maksab. Andmete asukoha nõuded kehtivad ka siis: isikuandmeid ei tohi ilma lisatagatisteta EList välja viia (osa 11). Sageli piisab kahest regioonist ELi sees, näiteks Stockholm ja Frankfurt. AWS-i taastestrateegiad on kirjas [taaste juhendis](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html), regioonide kaart [AWS-i lehel](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/). Mitme regiooni taastet teed K6-s.
+
+??? question "Kontrolli ennast: üks või mitu regiooni?"
+    1. Eesti e-pood, kõik kliendid Eestis.
+    2. Mängufirma, mängijad Euroopas ja Ameerikas.
+    3. Pank, mille teenus ei tohi seista kauem kui mõni minut.
 
     ??? success "Vastus"
-        Konsoolis on valitud teine regioon. Konsool näitab ainult valitud regiooni ressursse.
+        1. Üks regioon kahe tsooniga, sest kliendid on ühes kohas ja kahest tsoonist piisab andmekeskuse rikke vastu.
+        2. Kaks regiooni, Euroopa ja USA, et vastus jõuaks mängijateni kiiresti.
+        3. Kaks regiooni ELi sees, sest terve regiooni rike ei tohi teenust peatada ja andmed peavad jääma ELi.
+
+??? question "Kontrolli ennast"
+    Lõid masina regioonis `eu-north-1`. Järgmisel päeval näitab konsool regioonis `eu-central-1` tühja loendit. Kas masin on kadunud?
+
+    ??? success "Vastus"
+        Ei. Konsool näitab ainult valitud regiooni ressursse ja masin on Stockholmis.
 
 ### Andmekeskus
 
@@ -889,7 +934,7 @@ Iga regioon koosneb andmekeskustest. **Andmekeskus** on ruum, hoone või terve k
 <rect class="box" x="460" y="130" width="200" height="56" rx="6"/><text class="b" x="560.0" y="155.0" text-anchor="middle">Turve</text><text class="s" x="560.0" y="171.0" text-anchor="middle">uksed, kaamerad, tulekustutus</text>
 <text class="s" x="345" y="220" text-anchor="middle">Ülemine rida töötleb andmeid. Alumine rida hoiab ülemise töös.</text>
 </svg>
-<figcaption>Joonis 5.2. Mis on andmekeskuses (Talvik, 2026).</figcaption>
+<figcaption>Joonis 5.3. Mis on andmekeskuses (Talvik, 2026).</figcaption>
 </figure>
 
 Andmekeskuse serverit saab kasutada mitmel viisil. Mida rohkem haldab andmekeskuse omanik, seda vähem tööd jääb sulle ja seda vähem saad ise valida.
@@ -926,7 +971,7 @@ Andmekeskuse serverit saab kasutada mitmel viisil. Mida rohkem haldab andmekesku
 <text class="s" x="601" y="135" text-anchor="middle">API ja konsool</text>
 <text class="s" x="601" y="155" text-anchor="middle">maksad kasutuse eest</text>
 </svg>
-<figcaption>Joonis 5.3. Kus server võib asuda (Talvik, 2026).</figcaption>
+<figcaption>Joonis 5.4. Kus server võib asuda (Talvik, 2026).</figcaption>
 </figure>
 
 ??? note "Tabel 5.1. Andmekeskuste liigid"
