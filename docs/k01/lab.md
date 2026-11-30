@@ -164,6 +164,19 @@ Ava **EC2**, vasakult **Instances**, ja vajuta **Launch instance**. Joonisel 3.1
 - **Network settings**: vajuta **Edit**. **Auto-assign public IP**: **Enable**. Vali **Create security group**, nimi `veeb-sg`, kirjeldus „Veebiserver“. Eemalda SSH reegel ja lisa reegel **HTTP**, allikas **Anywhere**. Õppimiseks sobib see nii, töökohas kasutatakse HTTPS-i (port 443) ja vajadusel piiratakse allikaid. Järgmises praktikumis paned masinasse veebiserveri ja siis on port 80 juba lahti;
 - ülejäänu jäta vaikimisi.
 
+??? info "Mis on plokis Advanced details"
+    Enamik välju jääb vaikimisi. Mõned on seotud loenguga:
+
+    | Väli | Mis see on | Praktikumis |
+    |---|---|---|
+    | **IAM instance profile** | masina roll | tühi, rolli lisad praktikumis 2 |
+    | **Credit specification** | `t3` masin võib lühiajaliselt kasutada rohkem protsessorit. **Unlimited** lubab seda piiramatult lisatasu eest, **Standard** mitte | vali **Standard**, siis lisatasu ei teki |
+    | **Purchasing option** | hinnamudel: vaikimisi On-Demand, **Spot instances** on odavam, aga AWS võib masina ära võtta (loengu osa 6) | jäta **None** |
+    | **Detailed CloudWatch monitoring** | mõõdikud iga minuti asemel iga 5 minuti järel, maksab lisaks | jäta valimata |
+    | **Tenancy** | kas masin jagab füüsilist serverit teistega (**Shared**) või on serveris üksi (**Dedicated**, kallis) | jäta vaikimisi |
+    | **Termination protection** | kaitse kogemata kustutamise eest | lülitad sisse sammus 6.2 |
+    | **User data** | skript, mille masin käivitab esimesel käivitusel | tühi, vaata lisaülesannet 1 |
+
 Vajuta **Launch instance**. Juhend piltidega: [EC2 masina käivitamine](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html).
 
 ??? success "Oodatav tulemus"
