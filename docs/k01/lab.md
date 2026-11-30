@@ -159,7 +159,8 @@ Ava **EC2**, vasakult **Instances**, ja vajuta **Launch instance**. Joonisel 3.1
 - **Name**: `veeb-1`;
 - **Application and OS Images**: **Amazon Linux 2023**, vaikimisi valik;
 - **Instance type**: `t3.micro`;
-- **Key pair**: **Proceed without a key pair**. Masinasse saad järgmises praktikumis brauseri kaudu;
+- **Key pair name**: ava rippmenüü ja vali **Proceed without a key pair**. SSH-võtit pole vaja, masinasse saad järgmises praktikumis brauseri kaudu;
+- **Default AWS service access**: jäta märkimata. See annaks masinale kohe valmis IAM-rolli. Praktikumis 2 teed rolli ise ja näed, mis juhtub, kui rolli pole;
 - **Network settings**: vajuta **Edit**. **Auto-assign public IP**: **Enable**. Vali **Create security group**, nimi `veeb-sg`, kirjeldus „Veebiserver“. Eemalda SSH reegel ja lisa reegel **HTTP**, allikas **Anywhere**. Õppimiseks sobib see nii, töökohas kasutatakse HTTPS-i (port 443) ja vajadusel piiratakse allikaid. Järgmises praktikumis paned masinasse veebiserveri ja siis on port 80 juba lahti;
 - ülejäänu jäta vaikimisi.
 
