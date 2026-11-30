@@ -239,7 +239,7 @@ Nüüd on `veeb-1` töötav veebiserver. Teed sellest malli ehk oma **AMI**, mal
 2. Ava **EC2 → AMIs** ja oota, kuni olek on **Available**, see võtab paar minutit.
 
 ??? success "Oodatav tulemus"
-    Loendis on `veeb-mall`. Selle juurde tekkis ka snapshot (**EC2 → Snapshots**).
+    Loendis on `veeb-mall`. Selle juurde tekkis kaks snapshot'i (**EC2 → Snapshots**), sest mall sisaldab ka lisaketast `veeb-andmed`.
 
 ### 2.2 Teine server teises tsoonis
 
@@ -304,7 +304,7 @@ for i in 1 2 3 4; do curl -s http://<jaoturi-DNS-nimi>; echo; done
 Seiska `veeb-1` ja värskenda jaoturi lehte.
 
 ??? success "Oodatav tulemus"
-    Mõne sekundi pärast vastab ainult `veeb-2`. Sihtgrupis on `veeb-1` olekus **unused** või **unhealthy**. Kasutaja jaoks leht töötab edasi. Käivita `veeb-1` uuesti.
+    Seiskamise ajal võib üks päring anda vea 502, siis vastab ainult `veeb-2`. Sihtgrupis on `veeb-1` olekus **unused** või **unhealthy**. Kasutaja jaoks leht töötab edasi. Käivita `veeb-1` uuesti.
 
 ??? question "Kontrolli ennast"
     Kumb on parem: üks suur masin või kaks väikest eri tsoonides koormusjaoturi taga? Millal on ikkagi mõistlik üks masin?
@@ -334,7 +334,7 @@ Masina ketas on eraldi EBS-ressurss. Snapshot on ketta koopia, millest saab hilj
 
 ## Osa 4 · Koristus ja masin seisma
 
-Kustuta `veeb-alb`, `veeb-tg` ja `veeb-2`. Siis vali `veeb-1` ja **Instance state → Stop instance**. Masin, roll, turvagrupp, mall ja snapshot jäävad alles järgmiseks kohtumiseks. Seisatud masin ei maksa tööaja eest, ainult ketta eest.
+Kustuta `veeb-alb`, siis `veeb-tg` (sihtgrupi saab kustutada alles siis, kui jaotur on kadunud) ja `veeb-2`. Mallist tehtud masina lisaketas ei kustu koos masinaga: ava **EC2 → Volumes**, leia olekus **Available** 2 GiB ketas ja kustuta see. Siis vali `veeb-1` ja **Instance state → Stop instance**. Masin, roll, turvagrupp, mall ja snapshot jäävad alles järgmiseks kohtumiseks. Seisatud masin ei maksa tööaja eest, ainult ketta eest.
 
 ## Töö esitamine
 
