@@ -20,7 +20,7 @@ Sul on AWS-i konto Free planiga ja brauser. Midagi ei pea oma arvutisse paigalda
 
 Sinu ülesanne:
 
-- teha konto valmis: MFA, IAM-kasutaja `admin`, eelarvehäired ja regioon;
+- kontrollida kontot: kaheastmeline kinnitamine, eelarvehäired ja regioon;
 - leida konsoolist regioonid, tsoonid, masina tüübid ja Free plani jääk;
 - luua masin `veeb-1` ja turvagrupp `veeb-sg` ning lisada sildid;
 - jälgida masinat süsteemilogi, olekukontrollide ja graafikutega;
@@ -55,10 +55,7 @@ Kui masin ei tööta ja põhjust ei leia, kustuta see ja tee uuesti sama nimega.
 
 Kui tegid konto juba kodus, kontrolli siin ainult tulemust. Kui ei teinud, tee [AWS-i konto juhend](../aws-konto.md) nüüd läbi.
 
-1. Konsooli paremas ülanurgas on `admin @ <konto-number>` või sinu Builder ID nimi, kui konto ei luba IAM-kasutajale konsooli parooli ([konto juhend](../aws-konto.md#4-tee-iam-kasutaja)).
-
-    ??? warning "Kui sisse logitud on root-kasutaja"
-        Logi välja ja logi sisse aadressilt, mille kirjutasid üles IAM-kasutaja loomisel (**Console sign-in URL**). Kui aadress kadus, leiad selle root-kasutajana **IAM** avalehelt, rida **Sign-in URL for IAM users**.
+1. Konsooli paremas ülanurgas on projekti nimi ja sinu nimi. CloudShellis näitab `aws sts get-caller-identity` rida `assumed-role/AccountFullAccessRole`.
 
 2. **Billing and Cost Management** näitab kaarti **Free plan** krediidi ja päevade jäägiga.
 3. **Budgets** all on kaks eelarvet: null kulu eelarve, mis teatab esimesest sendist, ja kuueelarve 10 dollarit ([konto juhend](../aws-konto.md)).
@@ -358,7 +355,7 @@ Tulemuse näed Classroom 50-s.
     ```
 
     ??? success "Oodatav tulemus"
-        Väljundis `Arn` lõpeb `:user/admin` ja regioon on `eu-north-1`.
+        Väljundis `Arn` on `assumed-role/AccountFullAccessRole` ja regioon on `eu-north-1`.
 
     ??? warning "Kui regioon on tühi või muu"
         Vali konsooli paremas ülanurgas **Europe (Stockholm)** ja ava CloudShell uuesti. CloudShell töötab regioonis, mis oli valitud selle avamisel.

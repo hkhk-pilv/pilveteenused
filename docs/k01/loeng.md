@@ -1080,21 +1080,21 @@ Uus AWS-i konto saab tasuta plaani **Free plan**: 100 dollarit krediiti, ülesan
 ## 7. Konto ja õigused
 
 
-**Põhiidee.** Root-kasutaja on konto omanik, igapäevaseks tööks tehakse eraldi kasutaja.
+**Põhiidee.** Igapäevane töö käib piiratud õigustega, mitte konto omanikuna.
 
-Konto loomisel tekib **root-kasutaja**, kes saab kontoga teha kõike ja kelle õigusi ei saa piirata. Root'iga logid sisse ainult konto seadete ja arvete jaoks. Igapäevaseks tööks teed **IAM**-kasutaja, kelle õigusi saab muuta ja kelle saab vajaduse korral kustutada. Mõlemal on teine kinnitusviis (**MFA**): paroolile lisaks küsitakse koodi telefonist.
+Igal kontol on **root-kasutaja**, kes saab teha kõike ja kelle õigusi ei saa piirata. Vanematel kontodel logiti root'iga sisse e-posti ja parooliga ning igapäevaseks tööks tehti eraldi **IAM**-kasutaja. Uutel Builder ID kontodel logid sisse Google'i või Builder ID-ga ja saad rolli `AccountFullAccessRole`: igapäevane töö käib rolliga ja root'iga sa ei tööta. Mõlemal juhul kaitseb sisselogimist teine kinnitusviis (**MFA**): paroolile lisaks küsitakse koodi telefonist.
 
-AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptoraha kaevandamiseks. MFA ja eelarvehäired on seepärast esimene asi, mida uuel kontol teed. Täpsed sammud on [AWS-i konto juhendis](../aws-konto.md). Dokumentatsioon: [root-kasutaja parimad tavad](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html), [IAM-i turvasoovitused](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html).
+AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptoraha kaevandamiseks. Kaheastmeline kinnitamine ja eelarvehäired on seepärast esimene asi, mida uuel kontol teed. Täpsed sammud on [AWS-i konto juhendis](../aws-konto.md). Dokumentatsioon: [root-kasutaja parimad tavad](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html), [IAM-i turvasoovitused](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html).
 
 <figure style="max-width:690px;margin:.8em auto" class="lx" markdown="0">
-<svg viewBox="0 0 690 180" role="img" aria-label="Root-kasutaja on ainult konto ja arvelduse jaoks; igapäevaseks tööks on IAM-kasutaja admin; masinad saavad õigused IAM-rolliga" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 690 180" role="img" aria-label="Root-kasutaja on ainult konto ja arvelduse jaoks; igapäevane töö käib sisselogimise rolliga; masinad saavad õigused IAM-rolliga" xmlns="http://www.w3.org/2000/svg">
 <style>.lx svg{width:100%;height:auto;font-family:var(--md-text-font-family,sans-serif)}.lx .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}.lx .hi{fill:var(--md-primary-fg-color);fill-opacity:.16;stroke:var(--md-primary-fg-color);stroke-width:1.5}.lx .ok{fill:#2e7d32;fill-opacity:.14;stroke:#2e7d32;stroke-width:1.3}.lx .bad{fill:#c62828;fill-opacity:.12;stroke:#c62828;stroke-width:1.3}.lx .t{fill:var(--md-default-fg-color);font-size:15px;font-weight:700}.lx .b{fill:var(--md-default-fg-color);font-size:14.5px;font-weight:600}.lx .s{fill:var(--md-default-fg-color--light);font-size:13px}.lx .c{fill:var(--md-default-fg-color);font-size:12.5px;font-family:var(--md-code-font-family,monospace)}.lx .w{fill:var(--md-accent-fg-color);font-size:13.5px;font-weight:700}.lx .a{stroke:var(--md-default-fg-color--light);stroke-width:1.5;fill:none}.lx .d{stroke-dasharray:4 3}.lx .h{fill:var(--md-default-fg-color--light)}</style>
 <defs><marker id="lxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="bad" x="10" y="30" width="170" height="70" rx="6"/><text class="b" x="95.0" y="62.0" text-anchor="middle">Root-kasutaja</text><text class="s" x="95.0" y="78.0" text-anchor="middle">e-post, kõik õigused</text>
 <text class="s" x="95" y="120" text-anchor="middle">MFA, kasutad ainult</text>
 <text class="s" x="95" y="136" text-anchor="middle">arvelduse ja konto jaoks</text>
 <line class="a" x1="180" y1="65" x2="228" y2="65" marker-end="url(#lxa)"/><text class="s" x="204.0" y="59.0" text-anchor="middle">loob</text>
-<rect class="hi" x="230" y="30" width="170" height="70" rx="6"/><text class="b" x="315.0" y="62.0" text-anchor="middle">IAM-kasutaja admin</text><text class="s" x="315.0" y="78.0" text-anchor="middle">igapäevane töö, MFA</text>
+<rect class="hi" x="230" y="30" width="170" height="70" rx="6"/><text class="b" x="315.0" y="62.0" text-anchor="middle">Sinu sisselogimine</text><text class="s" x="315.0" y="78.0" text-anchor="middle">igapäevane töö, MFA</text>
 <line class="a" x1="400" y1="50" x2="458" y2="30" marker-end="url(#lxa)"/>
 <line class="a" x1="400" y1="80" x2="458" y2="100" marker-end="url(#lxa)"/>
 <rect class="ok" x="460" y="10" width="220" height="50" rx="6"/><text class="b" x="570.0" y="32.0" text-anchor="middle">IAM-roll masinale</text><text class="s" x="570.0" y="48.0" text-anchor="middle">ajutised võtmed</text>
@@ -1108,7 +1108,7 @@ AWS-i kontolt varastatud parooliga käivitatakse sageli kallid masinad krüptora
     Mis on kolm esimest asja, mida uuel AWS-i kontol teed, ja miks?
 
     ??? success "Vastus"
-        Lülitad root-kasutajale sisse MFA, sest varastatud parooliga tehakse kalleid masinaid. Seadistad kuluhoiatuse, et näha ootamatut kulu kohe. Teed igapäevaseks tööks IAM-kasutaja `admin`, sest root'i õigusi ei saa piirata.
+        Lülitad sisselogimisele sisse kaheastmelise kinnitamise, sest varastatud parooliga tehakse kalleid masinaid. Seadistad kuluhoiatuse, et näha ootamatut kulu kohe. Kontrollid, et igapäevane töö ei käi root'iga, sest root'i õigusi ei saa piirata.
 
 **Kokkuvõte.** Esimene asi uuel kontol on MFA ja kuluhoiatus.
 
@@ -1347,4 +1347,4 @@ Kõigepealt nõuded: mida rakendus vajab, kui palju see tohib maksta ja kus andm
     | AWS, Azure, Google Cloud | Samad põhiteenused eri nimedega |
     | Regioon ja AZ | Regioonid on eraldi, tsoonid regiooni sees kaitsevad andmekeskuse rikke eest |
     | Kulu | Töötav masin, ketas, avalik IP ja andmeliiklus. Kustutatud ressurss ei maksa |
-    | Root ja IAM | Root ainult seadete jaoks, igapäevane töö IAM-kasutajana, mõlemal MFA |
+    | Root ja IAM | Root ainult konto seadete jaoks, igapäevane töö rolliga, sisselogimisel MFA |

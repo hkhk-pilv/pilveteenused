@@ -56,27 +56,14 @@ AWS-i kontoga saab käivitada masinaid, mis maksavad raha. Kui keegi saab sinu p
     2. Vajuta konsoolis paremal üleval konto nimele, seejärel vasakul all oma nime kõrval kolmele täpile ja vali **Manage security and sign-in**.
     3. Lisa **Authenticator app**, skaneeri QR-kood telefoniga ja sisesta kood.
 
-## 4. Tee IAM-kasutaja
+## 4. Kuidas sa kontol töötad
 
-Igapäevaseks tööks teed eraldi kasutaja. Root'iga logid sisse ainult siis, kui on vaja arveid või konto seadeid vaadata.
+Uuel kontol ei logi sa sisse root-kasutajana ja eraldi IAM-kasutajat `admin` pole vaja. Builder ID kaudu sisse logides saad rolli `AccountFullAccessRole`, millel on kontol kõik õigused peale arvelduse ja organisatsiooni seadete. Rolli võtmed on ajutised ja sinu sisselogimist kaitseb Google'i või Builder ID kaheastmeline kinnitamine.
 
-1. Ava otsingust **IAM**, vasakult **Users** ja vajuta **Create user**.
-2. Nimi `admin`. Märgi **Provide user access to the AWS Management Console** ja vali **I want to create an IAM user**.
-3. Vali oma parool ja eemalda märge **Users must create a new password at next sign-in**.
-4. Järgmisel lehel vali **Attach policies directly** ja märgi `AdministratorAccess`.
-5. Vajuta **Create user**. Kirjuta üles **Console sign-in URL**: selle aadressiga logid edaspidi sisse.
-6. Ava kasutaja `admin`, vahekaart **Security credentials**, ja lisa ka sellele MFA nagu 3. sammus.
-
-Juhend piltidega: [IAM-kasutaja loomine](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html).
-
-!!! warning "Tähelepanu: kui IAM-kasutajale ei saa konsooli parooli anda"
-    Builder ID kaudu loodud uutel kontodel võib AWS keelata IAM-kasutajale konsooli parooli ja veateade viitab organisatsiooni SCP-poliitikale. Sel juhul jäta IAM-kasutaja vahele ja logi edaspidi sisse Builder ID-ga, nagu konto loomisel. Kontrolli, et Builder ID-l või Google'i kontol on kaheastmeline kinnitamine sees. Masinate õigused annad praktikumides niikuinii IAM-rollidega.
-
-Logi välja ja logi sisse kasutajana `admin` aadressilt, mille 5. sammus üles kirjutasid.
+AWS on uutel kontodel IAM-kasutajatele konsooli parooli andmise keelanud. Kui proovid `admin` kasutajale parooli anda, tuleb veateade, mis viitab SCP-poliitikale (service control policy). See on ootuspärane.
 
 ??? success "Oodatav tulemus"
-
-    Konsooli paremas ülanurgas on `admin @ <konto number>`. Kui IAM-kasutajat teha ei saanud, on seal sinu Builder ID nimi.
+    Konsooli paremas ülanurgas on projekti nimi ja sinu nimi. CloudShellis näitab `aws sts get-caller-identity` rida `assumed-role/AccountFullAccessRole`.
 
 ## 5. Eelarvehäired
 
@@ -100,5 +87,5 @@ Konto on valmis. Edasi tee [1. kohtumise praktikumi](k01/lab.md) järgi.
 
 AWS-i tingimuste järgi ei saa Free plani see, kellel on või on olnud AWS-i konto. Siis on kaks võimalust:
 
-1. **Kasuta oma vana kontot.** Tee sellel samm 3 kuni 5: MFA, IAM-kasutaja ja eelarvehäired. Praktikumides töötab väike masin korraga umbes tund ja kulu on mõni sent. Kustuta praktikumi lõpus kõik, nagu juhend ütleb.
+1. **Kasuta oma vana kontot.** Tee sellel MFA root-kasutajale, IAM-kasutaja igapäevaseks tööks ja eelarvehäired. Praktikumides töötab väike masin korraga umbes tund ja kulu on mõni sent. Kustuta praktikumi lõpus kõik, nagu juhend ütleb.
 2. **Kui vana kontot enam pole või seda ei saa kasutada,** anna enne esimest kohtumist õpetajale teada. Ära tee kontot teise inimese nimele.
