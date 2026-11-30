@@ -79,7 +79,7 @@ Eelarvehäire saadab e-kirja, kui midagi hakkab raha kulutama. See ei peata mida
 
 ## 6. Regioon
 
-Vali konsooli paremast ülanurgast regiooniks **Europe (Stockholm) eu-north-1**. Kõik kursuse tööd käivad selles regioonis.
+Kõik kursuse tööd käivad regioonis **Europe (Stockholm) `eu-north-1`**. Uus konto on projekti kaupa ja regioon on kirjas konsooli aadressis (`…eu-north-1.console.aws.amazon.com/…?region=eu-north-1`). Regiooni valikut paremas ülanurgas uues konsoolis ei ole. Kui aadressis on muu regioon, anna õpetajale teada.
 
 Konto on valmis. Edasi tee [1. kohtumise praktikumi](k01/lab.md) järgi.
 

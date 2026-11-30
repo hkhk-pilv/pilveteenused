@@ -59,7 +59,7 @@ Kui tegid konto juba kodus, kontrolli siin ainult tulemust. Kui ei teinud, tee [
 
 2. **Billing and Cost Management** näitab kaarti **Free plan** krediidi ja päevade jäägiga.
 3. **Budgets** all on kaks eelarvet: null kulu eelarve, mis teatab esimesest sendist, ja kuueelarve 10 dollarit ([konto juhend](../aws-konto.md)).
-4. Regioon paremas ülanurgas on **Europe (Stockholm) eu-north-1**.
+4. Brauseri aadressis on regioon `eu-north-1`.
 
 ## Osa 2 · Konsool ja regioon
 
@@ -67,10 +67,7 @@ Enne masina loomist vaatad, kus ja millest masina saab teha. Kõik valikud, mida
 
 ### 2.1 Regioonid ja tsoonid
 
-Ava konsooli paremast ülanurgast regioonide loend. Vali korraks **Europe (Frankfurt)** ja ava **EC2 → Instances**. Siis vali tagasi **Europe (Stockholm)**.
-
-??? success "Oodatav tulemus"
-    Frankfurdis on masinate loend tühi, kuigi sul on Stockholmis masinaid. Iga regioon on eraldi ja konsool näitab korraga ainult ühe regiooni ressursse.
+Regioon on kirjas brauseri aadressiribal: `eu-north-1` on Stockholm. Iga regioon on eraldi ja konsool näitab korraga ainult ühe regiooni ressursse.
 
 Ava **EC2 → Dashboard** ja leia paremalt **Zones** või **Service health**. Mitu käideldavustsooni on regioonis `eu-north-1` ja mis nimed neil on ([regioonid ja tsoonid](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html))?
 
