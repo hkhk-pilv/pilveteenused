@@ -170,6 +170,8 @@ Ava brauseris `http://<avalik-IP>`. Turvagrupp `veeb-sg` lubab porti 80 juba esi
 ??? success "Oodatav tulemus"
     Brauseris on sama leht.
 
+Pane aadress oma repositooriumi, siis näeb laboritahvel, kas su leht vastab. Ava repositoorium, vali **Add file → Create new file**, nimeks `url.txt` ja sisuks üks rida: `http://<avalik-IP>`. Vajuta **Commit changes**. Kui avalik IP muutub, muuda ka see rida.
+
 ??? warning "Kui leht ei avane"
     Mõtle enne vihjete avamist: päring läbib brauseri, turvagrupi ja masina. Kus neist võib see peatuda?
 
@@ -298,6 +300,8 @@ for i in 1 2 3 4; do curl -s http://<jaoturi-DNS-nimi>; echo; done
 
 ??? success "Oodatav tulemus"
     Leht näitab vaheldumisi `veeb-1` ja `veeb-2` hostinime. **Target Groups → veeb-tg → Targets** all on mõlemad olekus **healthy**.
+
+Lisa repositooriumi faili `url.txt` teine rida jaoturi aadressiga: `http://<jaoturi-DNS-nimi>`. Laboritahvel näitab siis, mitu serverit jaoturi taga vastab, ka rikkekatse ajal.
 
 ### 2.5 Rikkekatse
 
