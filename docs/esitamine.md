@@ -24,7 +24,7 @@ Repositoorium on privaatne: seda näed ainult sina ja õpetaja.
 
 1. Ava oma repositoorium ja seal kaust `logid`.
 2. Vali **Add file → Upload files**.
-3. Lohista fail aknasse, näiteks `01-masinad.png`. Failinimi peab olema täpselt see, mida juhend ütleb.
+3. Lohista fail aknasse, näiteks `01-masinad.txt`. Failinimi peab olema täpselt see, mida juhend ütleb.
 4. Vajuta **Commit changes**.
 
 Faili võid üles laadida mitu korda. Arvesse läheb viimane versioon enne tähtaega.
@@ -41,7 +41,7 @@ Tähtaeg ja punktid on Classroom 50-s.
     ```bash
     git clone git@github.com:hkhk-pilv/<sinu-repositooriumi-nimi>.git k01
     cd k01
-    cp ~/Downloads/01-masinad.png logid/
+    cp ~/Downloads/01-masinad.txt logid/
     git add logid
     git commit -m "K1"
     git push

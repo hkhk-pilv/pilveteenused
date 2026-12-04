@@ -487,7 +487,17 @@ Ava **Billing and Cost Management → Free plan** ja vaata, kui palju krediiti k
 
 ## Töö esitamine
 
-Esitad faili `logid/01-masinad.txt`. Laadi see CloudShellist alla (**Actions → Download file**, tee `k01/logid/01-masinad.txt`) ja üles oma repositooriumi kausta `logid`, vaata [Töö esitamine](../esitamine.md). Automaatkontroll otsib failist masinat `veeb-1` tüübiga `t3.micro`, turvagrupi porti `80` ilma pordita `22` ja kahte ketast.
+Esitad faili `logid/01-masinad.txt`. Laadi see CloudShellist alla (**Actions → Download file**, tee `k01/logid/01-masinad.txt`) ja üles oma repositooriumi kausta `logid`, vaata [Töö esitamine](../esitamine.md).
+
+Praktikum 1 annab 20 punkti 60-st. Automaatkontroll otsib failist:
+
+| Kontroll | Punktid | Kust see tuleb |
+|---|---|---|
+| fail `logid/01-masinad.txt` on olemas | 5 | |
+| masin `veeb-1` tüübiga `t3.micro` ja turvagrupis ainult port `80` | 10 | osad 4.1 ja 5.4 |
+| masinal on kaks ketast | 5 | osad 6.3 ja 7 |
+
+Laboritahvlil on praktikum 1 vahelehel **P1**. Kui kontroll on punane, näitab vihje, mis failist puudub.
 
 Tulemuse näed Classroom 50-s.
 

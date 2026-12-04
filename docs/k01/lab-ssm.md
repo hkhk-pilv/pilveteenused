@@ -132,6 +132,8 @@ Masinas töötav SSM Agent märkab rolli mõne minuti jooksul. Kui pärast 5 min
 
 Vali masin, vajuta **Connect**, vahelehel **Session Manager** vajuta **Connect**. Avaneb Linuxi terminal brauseris. See on sama Linuxi terminal nagu SSH-ga, ainult võtit ja avatud porti pole vaja.
 
+Tee oma arvutis tühi tekstifail `02-ssm.txt` ja hoia see lahti. Selle praktikumi osades 1.3, 1.4, 1.5 ja 2.4 märgid terminalis käskude väljundi, kopeerid selle ja kleebid faili lõppu. Brauseri terminal ei jäta väljundit alles, kui seanss sulgub.
+
 Vaata kõigepealt, kes sa oled ja mis masinas töötab:
 
 ```bash
@@ -140,6 +142,8 @@ cat /etc/os-release | head -2
 sudo systemctl status amazon-ssm-agent --no-pager | head -3
 df -h /
 ```
+
+Kopeeri väljund faili `02-ssm.txt`.
 
 ??? success "Oodatav tulemus"
     Kasutaja on `ssm-user`, süsteem Amazon Linux 2023, teenus `amazon-ssm-agent` on olekus `active (running)` ja ketas on 8 GB.
@@ -180,7 +184,7 @@ Pane aadress oma repositooriumi, siis näeb laboritahvel, kas su leht vastab. Av
         - Avalik IP muutus, kui masin oli vahepeal seisatud. Vaata uus aadress vahelehelt **Details**.
         - Vahelehel **Security** peab grupis olema reegel `HTTP`, port 80, allikas `0.0.0.0/0`.
 
-Märgi terminalis kogu väljund, kopeeri (`Ctrl+C`) ja salvesta oma arvutis faili `02-ssm.txt`.
+Märgi terminalis selle osa väljund, kopeeri (`Ctrl+C`) ja kleebi faili `02-ssm.txt` lõppu.
 
 ### 1.5 Lisaketas kasutusele
 
@@ -194,6 +198,8 @@ sudo mount /dev/nvme1n1 /andmed
 echo "/dev/nvme1n1 /andmed xfs defaults,nofail 0 2" | sudo tee -a /etc/fstab
 df -h /andmed
 ```
+
+Kopeeri väljund faili `02-ssm.txt` lõppu.
 
 ??? success "Oodatav tulemus"
     `lsblk` näitab kahte ketast: `nvme0n1` (8G, süsteem) ja `nvme1n1` (2G). Lõpus on `/andmed` umbes 2 GB suurune.
@@ -348,13 +354,19 @@ Enne esitamist kontrolli:
 - [ ] snapshot `veeb-1-k1` on olekus **Completed**, mall `veeb-mall` on **Available**;
 - [ ] `veeb-alb`, `veeb-tg` ja `veeb-2` on kustutatud, `veeb-1` on **Stopped**.
 
-Fail `02-ssm.txt` läheb repositooriumi kausta `logid`, vaata [Töö esitamine](../esitamine.md). Automaatkontroll otsib failist:
+Laadi fail `02-ssm.txt` oma repositooriumi kausta `logid`: **Add file → Upload files**, vaata [Töö esitamine](../esitamine.md). Kui laadid hiljem parandatud faili, kirjutab see vana üle.
 
-- `ssm-user` (käsk `whoami`);
-- nginx `active (running)` ja „Tere pilvest“ (käsud `systemctl status` ja `curl localhost`);
-- lisaketas `/andmed` (käsk `df -h /andmed`);
-- jaoturi päringutest kaks erinevat hostinime, mis algavad `ip-`.
+Praktikum 2 annab 40 punkti 60-st. Automaatkontroll otsib failist:
 
+| Kontroll | Punktid | Käsk | Osa |
+|---|---|---|---|
+| `ssm-user` | 10 | `whoami` | 1.3 |
+| nginx `active (running)` | 10 | `systemctl status nginx` | 1.4 |
+| „Tere pilvest“ | 10 | `curl -s localhost` | 1.4 |
+| `/andmed` | 5 | `df -h /andmed` | 1.5 |
+| kaks erinevat hostinime, mis algavad `ip-` | 5 | jaoturi `curl` tsükkel | 2.4 |
+
+Laboritahvlil on praktikum 2 vahelehel **P2**. Seal on ka kontroll, kas su leht vastab aadressil, mille kirjutasid faili `url.txt`.
 
 Tulemuse näed Classroom 50-s.
 
