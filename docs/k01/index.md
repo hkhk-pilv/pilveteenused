@@ -19,13 +19,14 @@ Tee selles järjekorras:
 4. [Praktikum 2 · Session Manager ja veebiserver](lab-ssm.md)
 5. [Kodutöö](kodutoo.md)
 
-## Klassis, 180 minutit
+## Klassis, 185 minutit
 
 | Tegevus | Minutit |
 |---|---|
 | Loeng 1, osad 1, 3, 5 ja 8 | 50 |
-| Praktikum 1 | 60 |
 | Loeng 2 | 15 |
+| Paus | 10 |
+| Praktikum 1 | 55 |
 | Praktikum 2 kuni koormusjaoturini | 45 |
 | Kokkuvõte | 10 |
 
