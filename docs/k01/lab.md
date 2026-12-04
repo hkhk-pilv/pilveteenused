@@ -475,25 +475,41 @@ aws cloudwatch describe-alarms --alarm-names veeb-1-taastamine --query 'MetricAl
 
 ## Osa 7 · Tõend ja seiskamine
 
-Lisa tõendisse masina praegune olek ja seiska masin järgmiseks praktikumiks:
+Tõendi fail tehakse ühe käsuga uuesti, masina praeguse seisu järgi. See käsk töötab ka siis, kui CloudShell vahepeal sulgus, sest leiab masina nime järgi:
 
 ```bash
-aws ec2 describe-instances --instance-ids $ID \
-  --query 'Reservations[0].Instances[0].[InstanceType,State.Name,BlockDeviceMappings[].DeviceName]' --output text | tee -a logid/01-masinad.txt
+mkdir -p ~/k01/logid && cd ~/k01
+ID=$(aws ec2 describe-instances --filters Name=tag:Name,Values=veeb-1 Name=instance-state-name,Values=running \
+  --query 'Reservations[0].Instances[0].InstanceId' --output text)
+SG=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].SecurityGroups[0].GroupId' --output text)
+{
+  aws ec2 describe-instances --filters Name=tag:Kursus,Values=pilveteenused \
+    --query 'Reservations[].Instances[].[Tags[?Key==`Name`]|[0].Value,InstanceId,InstanceType,State.Name,Placement.AvailabilityZone,PublicIpAddress]' \
+    --output table
+  aws ec2 describe-security-groups --group-ids $SG --query 'SecurityGroups[0].IpPermissions[].FromPort' --output text
+  aws ec2 describe-instances --instance-ids $ID \
+    --query 'Reservations[0].Instances[0].[InstanceType,State.Name,BlockDeviceMappings[].DeviceName]' --output text
+} | tee logid/01-masinad.txt
+```
+
+??? success "Oodatav tulemus"
+    Tabelis on rida `veeb-1`, `t3.micro`, `running`. Selle all on eraldi rida `80`, siis `t3.micro running` ja kaks ketast, näiteks `/dev/xvda /dev/sdf`.
+
+??? warning "Kui ID on `None`"
+    Masin ei tööta. Käivita see konsoolis (**Instance state → Start instance**) ja tee käsk uuesti.
+
+??? warning "Kui real on `22` või ketast on üks"
+    Port 22 on veel lahti: tee osa 5.4. Lisaketas puudub: tee osa 6.3. Siis tee tõendi käsk uuesti.
+
+Seiska masin järgmiseks praktikumiks:
+
+```bash
 aws ec2 stop-instances --instance-ids $ID --query 'StoppingInstances[0].CurrentState.Name' --output text
 ```
 
 Ava **Billing and Cost Management → Free plan** ja vaata, kui palju krediiti kulus. Seisatud masin ei maksa tööaja eest, ketas maksab edasi.
 
 ## Töö esitamine
-
-Enne allalaadimist vaata, et fail on terviklik:
-
-```bash
-cd ~/k01 && cat logid/01-masinad.txt
-```
-
-Failis peab olema kolm osa: tabel masinaga `veeb-1` (osa 4.1), eraldi rida `80` (osa 5.4) ja rida `t3.micro stopped` või `running` koos kahe kettaga, näiteks `/dev/xvda /dev/sdf` (osa 7). Kui mõni osa puudub, tee `cd ~/k01 && source k01.env` ja käivita selle osa käsk uuesti.
 
 Esitad faili `logid/01-masinad.txt`. Laadi see CloudShellist alla (**Actions → Download file**, tee `k01/logid/01-masinad.txt`) ja üles oma repositooriumi kausta `logid`, vaata [Töö esitamine](../esitamine.md).
 
@@ -502,7 +518,7 @@ Praktikum 1 annab 20 punkti 60-st. Automaatkontroll otsib failist:
 | Kontroll | Punktid | Kust see tuleb |
 |---|---|---|
 | fail `logid/01-masinad.txt` on olemas | 5 | |
-| masin `veeb-1` tüübiga `t3.micro` ja turvagrupis ainult port `80` | 10 | osad 4.1 ja 5.4 |
+| masin `veeb-1` tüübiga `t3.micro` ja turvagrupis ainult port `80` | 10 | osad 3 ja 5.4 |
 | masinal on kaks ketast | 5 | osad 6.3 ja 7 |
 
 Laboritahvlil on praktikum 1 vahelehel **P1**. Kui kontroll on punane, näitab vihje, mis failist puudub.

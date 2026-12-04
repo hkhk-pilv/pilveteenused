@@ -132,8 +132,6 @@ Masinas töötav SSM Agent märkab rolli mõne minuti jooksul. Kui pärast 5 min
 
 Vali masin, vajuta **Connect**, vahelehel **Session Manager** vajuta **Connect**. Avaneb Linuxi terminal brauseris. See on sama Linuxi terminal nagu SSH-ga, ainult võtit ja avatud porti pole vaja.
 
-Tee oma arvutis tühi tekstifail `02-ssm.txt` ja hoia see lahti. Selle praktikumi osades 1.3, 1.4, 1.5 ja 2.4 märgid terminalis käskude väljundi, kopeerid selle ja kleebid faili lõppu. Brauseri terminal ei jäta väljundit alles, kui seanss sulgub.
-
 Vaata kõigepealt, kes sa oled ja mis masinas töötab:
 
 ```bash
@@ -142,8 +140,6 @@ cat /etc/os-release | head -2
 sudo systemctl status amazon-ssm-agent --no-pager | head -3
 df -h /
 ```
-
-Kopeeri väljund faili `02-ssm.txt`.
 
 ??? success "Oodatav tulemus"
     Kasutaja on `ssm-user`, süsteem Amazon Linux 2023, teenus `amazon-ssm-agent` on olekus `active (running)` ja ketas on 8 GB.
@@ -184,8 +180,6 @@ Pane aadress oma repositooriumi, siis näeb laboritahvel, kas su leht vastab. Av
         - Avalik IP muutus, kui masin oli vahepeal seisatud. Vaata uus aadress vahelehelt **Details**.
         - Vahelehel **Security** peab grupis olema reegel `HTTP`, port 80, allikas `0.0.0.0/0`.
 
-Märgi terminalis selle osa väljund, kopeeri (`Ctrl+C`) ja kleebi faili `02-ssm.txt` lõppu.
-
 ### 1.5 Lisaketas kasutusele
 
 Esimeses praktikumis lisasid masinale 2 GiB ketta `veeb-andmed`. Linux näeb seda, aga sellel pole veel failisüsteemi ([ketta kasutusele võtmine](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-using-volumes.html)).
@@ -198,8 +192,6 @@ sudo mount /dev/nvme1n1 /andmed
 echo "/dev/nvme1n1 /andmed xfs defaults,nofail 0 2" | sudo tee -a /etc/fstab
 df -h /andmed
 ```
-
-Kopeeri väljund faili `02-ssm.txt` lõppu.
 
 ??? success "Oodatav tulemus"
     `lsblk` näitab kahte ketast: `nvme0n1` (8G, süsteem) ja `nvme1n1` (2G). Lõpus on `/andmed` umbes 2 GB suurune.
@@ -298,12 +290,6 @@ echo "<h1>Tere pilvest!</h1><p>$(hostname)</p>" | sudo tee /usr/share/nginx/html
 2. **EC2 → Load Balancers → Create load balancer → Application Load Balancer**: nimi `veeb-alb`, **Internet-facing**, vali vähemalt kaks tsooni, kus su masinad on. Turvagrupp `veeb-sg`. Kuulaja HTTP 80 suunab sihtgruppi `veeb-tg`.
 3. Oota, kuni olek on **Active** (paar minutit), ja ava jaoturi **DNS name** brauseris. Värskenda lehte mitu korda.
 
-Tõend jaoturi kohta tee `veeb-1` terminalis ja lisa väljund faili `02-ssm.txt`:
-
-```bash
-for i in 1 2 3 4; do curl -s http://<jaoturi-DNS-nimi>; echo; done
-```
-
 ??? success "Oodatav tulemus"
     Leht näitab vaheldumisi `veeb-1` ja `veeb-2` hostinime. **Target Groups → veeb-tg → Targets** all on mõlemad olekus **healthy**.
 
@@ -321,6 +307,27 @@ Seiska `veeb-1` ja värskenda jaoturi lehte.
 
     ??? success "Vastus"
         Kaks masinat eri tsoonides talub masina ja tsooni riket ning masinaid saab ükshaaval uuendada. Üks masin on odavam ja lihtsam, see sobib testimiseks või süsteemile, mille katkestus ei ole kriitiline.
+
+### 2.6 Tõend
+
+Tõend tehakse ühe korraga, enne koristust, kui jaotur veel töötab. Ava `veeb-1` terminal (**Connect → Session Manager**). Kirjuta esimesele reale oma jaoturi DNS-nimi ja käivita kogu plokk:
+
+```bash
+ALB=<jaoturi-DNS-nimi>
+whoami
+systemctl status nginx --no-pager | head -3
+curl -s localhost
+df -h /andmed
+for i in 1 2 3 4; do curl -s http://$ALB; echo; done
+```
+
+Märgi terminalis kogu väljund hiirega, kopeeri see ja salvesta oma arvutis faili `02-ssm.txt`.
+
+??? success "Oodatav tulemus"
+    `ssm-user`, nginx `active (running)`, leht „Tere pilvest!“, `/andmed` umbes 2 GB ja jaoturi päringutes kaks erinevat hostinime `ip-…`.
+
+??? warning "Kui `/andmed` puudub"
+    Pärast rikkekatset käivitus masin uuesti. Kui ketas ei ühendunud, on rida failis `/etc/fstab` vigane. Vaata osa 1.5 ja tee `sudo mount -a`.
 
 !!! warning "Tähelepanu: koormusjaotur maksab tunni kaupa"
     Kustuta lõpus `veeb-alb`, sihtgrupp `veeb-tg` ja masin `veeb-2`. Mall `veeb-mall` ja `veeb-1` jäävad alles, K3-s ehitad sama taristu oma võrku.
@@ -360,11 +367,11 @@ Praktikum 2 annab 40 punkti 60-st. Automaatkontroll otsib failist:
 
 | Kontroll | Punktid | Käsk | Osa |
 |---|---|---|---|
-| `ssm-user` | 10 | `whoami` | 1.3 |
-| nginx `active (running)` | 10 | `systemctl status nginx` | 1.4 |
-| „Tere pilvest“ | 10 | `curl -s localhost` | 1.4 |
-| `/andmed` | 5 | `df -h /andmed` | 1.5 |
-| kaks erinevat hostinime, mis algavad `ip-` | 5 | jaoturi `curl` tsükkel | 2.4 |
+| `ssm-user` | 10 | `whoami` | 2.6 |
+| nginx `active (running)` | 10 | `systemctl status nginx` | 2.6 |
+| „Tere pilvest“ | 10 | `curl -s localhost` | 2.6 |
+| `/andmed` | 5 | `df -h /andmed` | 2.6 |
+| kaks erinevat hostinime, mis algavad `ip-` | 5 | jaoturi `curl` tsükkel | 2.6 |
 
 Laboritahvlil on praktikum 2 vahelehel **P2**. Seal on ka kontroll, kas su leht vastab aadressil, mille kirjutasid faili `url.txt`.
 
