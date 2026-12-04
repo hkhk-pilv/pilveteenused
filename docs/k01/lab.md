@@ -255,7 +255,7 @@ aws ec2 describe-instances --filters Name=tag:Kursus,Values=pilveteenused \
   --output table | tee logid/01-masinad.txt
 ```
 
-Võti `--query` valib JSON-vastusest vajalikud väljad ja `--output table` teeb neist tabeli. Kui CloudShell vahepeal sulgub, loe muutujad tagasi käsuga `source ~/k01/k01.env`.
+Võti `--query` valib JSON-vastusest vajalikud väljad ja `--output table` teeb neist tabeli. Kui CloudShell vahepeal sulgub, alustab uus seanss kodukaustast ja muutujad on tühjad. Mine tagasi kausta ja loe muutujad uuesti: `cd ~/k01 && source k01.env`. Muidu ei lähe järgmiste käskude väljund faili `logid/01-masinad.txt`.
 
 ??? success "Oodatav tulemus"
     `k01.env` failis on masina ID `i-0…`, turvagrupi ID `sg-0…` ja avalik IP. Tabelis on rida `veeb-1`, `t3.micro`, `running`, tsoon ja IP.
@@ -486,6 +486,14 @@ aws ec2 stop-instances --instance-ids $ID --query 'StoppingInstances[0].CurrentS
 Ava **Billing and Cost Management → Free plan** ja vaata, kui palju krediiti kulus. Seisatud masin ei maksa tööaja eest, ketas maksab edasi.
 
 ## Töö esitamine
+
+Enne allalaadimist vaata, et fail on terviklik:
+
+```bash
+cd ~/k01 && cat logid/01-masinad.txt
+```
+
+Failis peab olema kolm osa: tabel masinaga `veeb-1` (osa 4.1), eraldi rida `80` (osa 5.4) ja rida `t3.micro stopped` või `running` koos kahe kettaga, näiteks `/dev/xvda /dev/sdf` (osa 7). Kui mõni osa puudub, tee `cd ~/k01 && source k01.env` ja käivita selle osa käsk uuesti.
 
 Esitad faili `logid/01-masinad.txt`. Laadi see CloudShellist alla (**Actions → Download file**, tee `k01/logid/01-masinad.txt`) ja üles oma repositooriumi kausta `logid`, vaata [Töö esitamine](../esitamine.md).
 
